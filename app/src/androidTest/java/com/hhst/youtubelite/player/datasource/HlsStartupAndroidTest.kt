@@ -39,7 +39,7 @@ class HlsStartupAndroidTest {
         val variants = formats.map { HlsMultivariantPlaylist.Variant(Uri.parse("https://example.com/${it.id}.m3u8"),
             it, null, null, null, null, null, null) }
         val master = HlsMultivariantPlaylist("https://example.com/master.m3u8", emptyList(), variants,
-            emptyList(), emptyList(), emptyList(), emptyList(), null, emptyList(), true, emptyMap(), emptyList())
+            emptyList(), emptyList(), emptyList(), emptyList(), null, emptyList(), true, emptyMap(), emptyList(), null)
         val ordered = startVariantFirst(master, 20_000_000, select = { pool, estimate ->
             PlaybackStartup.selectFormat(pool, estimate, parameters, ::support)
         }) as HlsMultivariantPlaylist
