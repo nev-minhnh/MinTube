@@ -20,8 +20,8 @@ within each country. Non-technical users must be able to use it.
 
 ## 1. App networking map (verified in repo)
 
-Every YouTube-facing stack is OkHttp 4.12.0. No `DefaultHttpDataSource` or `OkHttpDataSource` is used. Media3
-1.10.1 reads through the app's own `YoutubeHttpDataSource` on an OkHttp `Call.Factory`. MSC (`HydeYYHH:MediaServiceCore v1.0.0`)
+Every YouTube-facing stack is OkHttp 5.5.1. No `DefaultHttpDataSource` or `OkHttpDataSource` is used. Media3
+1.11.1 reads through the app's own `YoutubeHttpDataSource` on an OkHttp `Call.Factory`. MSC (`HydeYYHH:MediaServiceCore v1.0.0`)
 has no transport of its own: it calls the `com.liskovsoft.youtubeapi.videoinfo.V2.HttpClient` interface,
 which `MediaClient` implements on the injected OkHttp client.
 

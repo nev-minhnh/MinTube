@@ -461,12 +461,7 @@ class YoutubeHttpDataSource private constructor(
 
         fun setSlowInitialReadListener(value: (() -> Unit)?) = apply { onSlowInitialRead = value }
 
-        fun setOpenTimeoutMs(value: Long) = apply {
-            require(value > 0)
-            openTimeoutMs = value
-            // The per-address connect timeout is derived from the open budget.
-            timedCallFactory = null
-        }
+        fun setOpenTimeoutMs(value: Long) = apply { require(value > 0); openTimeoutMs = value }
 
         // Required by the Factory interface but unused: every request's headers
         // come from DataSpec.httpRequestHeaders, so factory-level defaults have
@@ -506,13 +501,7 @@ class YoutubeHttpDataSource private constructor(
                 timedCallFactory?.let { return it }
                 val base = callFactory as? OkHttpClient ?: return callFactory
                 return base.newBuilder()
-                    // One unreachable address must not use the whole open budget: try the
-                    // families alternately, each with a connect timeout that leaves room for the next.
-                    .dns(InterleavedDns(base.dns))
-                    .connectTimeout(
-                        InterleavedDns.routeConnectTimeoutMs(openTimeoutMs, connectTimeoutMs.toLong()),
-                        TimeUnit.MILLISECONDS,
-                    )
+                    .connectTimeout(connectTimeoutMs.toLong(), TimeUnit.MILLISECONDS)
                     .readTimeout(readTimeoutMs.toLong(), TimeUnit.MILLISECONDS)
                     .callTimeout(0L, TimeUnit.MILLISECONDS)
                     .apply { mediaRequests?.let { followRedirects(false); followSslRedirects(false); addInterceptor(it.interceptor()) } }
