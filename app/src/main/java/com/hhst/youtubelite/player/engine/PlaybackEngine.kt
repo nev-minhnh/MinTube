@@ -731,7 +731,11 @@ class PlaybackEngine(
         // apply here. The remembered quality is re-applied after resolve.
         speedHoldActive = false
         skipSeekInProgress = false
-        sponsorSkip.reset()
+        // Sponsor opt-outs and fired skips belong to the video, not to one attached source.
+        // A recovery reload of the same video (route change, 403 refresh, retry) must keep
+        // them: dropping them re-armed a segment the user had cancelled or seeked back into,
+        // and re-fired a skip when the reload resumed just before a segment's end.
+        if (videoId != _snapshot.value.videoId) sponsorSkip.reset()
         trackSelector.parameters = trackSelector.parameters.buildUpon()
             .clearOverridesOfType(C.TRACK_TYPE_AUDIO)
             .setPreferredAudioLanguage(null)

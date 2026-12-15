@@ -60,5 +60,18 @@ class PlaybackTelemetry : AnalyticsListener {
     override fun onAudioDecoderInitialized(eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) = event(eventTime, "audio_decoder", mapOf("decoder" to decoderName, "duration_ms" to initializationDurationMs))
     override fun onVideoCodecError(eventTime: AnalyticsListener.EventTime, videoCodecError: Exception) = event(eventTime, "video_codec_error", failure = videoCodecError)
     override fun onAudioCodecError(eventTime: AnalyticsListener.EventTime, audioCodecError: Exception) = event(eventTime, "audio_codec_error", failure = audioCodecError)
+    // A/V sync evidence: where each seek landed, video frames dropped to catch up with the audio
+    // clock, how early/late frames were released on average, and audio starvation.
+    override fun onPositionDiscontinuity(eventTime: AnalyticsListener.EventTime, oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
+        if (reason == Player.DISCONTINUITY_REASON_SEEK || reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT)
+            event(eventTime, "seek", mapOf("from_ms" to oldPosition.positionMs, "to_ms" to newPosition.positionMs, "reason" to reason))
+    }
+    override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) =
+        event(eventTime, "dropped_frames", mapOf("count" to droppedFrames, "elapsed_ms" to elapsedMs, "position_ms" to eventTime.eventPlaybackPositionMs))
+    override fun onVideoFrameProcessingOffset(eventTime: AnalyticsListener.EventTime, totalProcessingOffsetUs: Long, frameCount: Int) {
+        if (frameCount > 0) event(eventTime, "frame_release_offset", mapOf("average_us" to totalProcessingOffsetUs / frameCount, "frames" to frameCount))
+    }
+    override fun onAudioUnderrun(eventTime: AnalyticsListener.EventTime, bufferSize: Int, bufferSizeMs: Long, elapsedSinceLastFeedMs: Long) =
+        event(eventTime, "audio_underrun", mapOf("buffer_ms" to bufferSizeMs, "since_feed_ms" to elapsedSinceLastFeedMs, "position_ms" to eventTime.eventPlaybackPositionMs))
     override fun onPlayerError(eventTime: AnalyticsListener.EventTime, error: PlaybackException) = event(eventTime, "playback_error", mapOf("error_code" to error.errorCode, "position_ms" to eventTime.eventPlaybackPositionMs), error)
 }

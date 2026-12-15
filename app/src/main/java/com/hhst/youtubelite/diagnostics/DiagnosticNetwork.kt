@@ -25,6 +25,12 @@ import java.util.concurrent.atomic.AtomicBoolean
 object DiagnosticNetwork {
     data class Policy(val acceptedStatuses: Set<Int> = emptySet())
     private val active = ConcurrentHashMap<Call, Trace>()
+    /** Address family only ("v4"/"v6"): the address itself stays out of diagnostics. */
+    internal fun family(address: InetAddress?): String? = when (address) {
+        is java.net.Inet6Address -> "v6"
+        is java.net.Inet4Address -> "v4"
+        else -> null
+    }
     fun install(builder: OkHttpClient.Builder): OkHttpClient.Builder = builder
         .eventListenerFactory { call -> Trace(call).also { active[call] = it }.listener }
         .addInterceptor(Interceptor { chain ->
@@ -79,6 +85,8 @@ object DiagnosticNetwork {
         @Volatile private var expected: Long? = null
         @Volatile private var responseFields = emptyMap<String, Any?>()
         private var connectAt: Long? = null
+        /** Family of the address being (or last) connected: which family a stalled request waits on. */
+        @Volatile private var addressFamily: String? = null
         private var dnsAt: Long? = null
         private var tlsAt: Long? = null
         private var requestSentAt: Long? = null
@@ -103,7 +111,7 @@ object DiagnosticNetwork {
         fun state(): Map<String, Any?> = resource + responseFields + mapOf("request_id" to context.requestId,
             "operation_id" to context.operationId, "phase" to phase, "http_status" to status,
             "bytes_read" to bytes, "expected_bytes" to expected, "last_progress_ms" to lastProgress.takeIf { bytes > 0 },
-            "duration_ms" to (SystemClock.elapsedRealtime() - started))
+            "ip_family" to addressFamily, "duration_ms" to (SystemClock.elapsedRealtime() - started))
         private fun phase(name: String, fields: Map<String, Any?> = emptyMap()) {
             phase = name
             AppLog.detail(AppLog.Category.NETWORK, "request.$name", state() + fields, context)
@@ -151,9 +159,14 @@ object DiagnosticNetwork {
             }
             override fun dnsStart(call: Call, domainName: String) { dnsAt = SystemClock.elapsedRealtime(); phase("dns_start") }
             override fun dnsEnd(call: Call, domainName: String, inetAddressList: List<InetAddress>) = phase("dns_end",
-                mapOf("address_count" to inetAddressList.size, "dns_ms" to dnsAt?.let { SystemClock.elapsedRealtime() - it }))
+                mapOf("address_count" to inetAddressList.size,
+                    "ipv6_count" to inetAddressList.count { it is java.net.Inet6Address },
+                    "first_family" to family(inetAddressList.firstOrNull()),
+                    "dns_ms" to dnsAt?.let { SystemClock.elapsedRealtime() - it }))
             override fun connectStart(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy) {
-                connectAt = SystemClock.elapsedRealtime(); phase("connect_start", mapOf("proxy_type" to proxy.type().name))
+                connectAt = SystemClock.elapsedRealtime()
+                addressFamily = family(inetSocketAddress.address)
+                phase("connect_start", mapOf("proxy_type" to proxy.type().name))
             }
             override fun connectEnd(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy, protocol: Protocol?) {
                 val duration = connectAt?.let { SystemClock.elapsedRealtime() - it }
