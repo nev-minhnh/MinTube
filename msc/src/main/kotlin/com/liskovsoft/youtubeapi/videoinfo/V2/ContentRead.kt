@@ -12,8 +12,8 @@ internal val contentRenderers = mapOf("videoRenderer" to "video", "gridVideoRend
 
 // Modern cards expose localized display strings instead of viewCountText/publishedTimeText.
 // Compile these once per process, and keep the original server text when identifying a field.
-private val contentViewWords = Regex("(?iu)(\\bviews?\\b|\\bwatching\\b|次观看|次觀看|观看次数|觀看次數|次播放|回視聴|回再生|조회수|visualizaciones|vistas|visualizações|vues|aufrufe|просмотр|مشاهدة)")
-private val contentAgeWords = Regex("(?iu)(\\bago\\b|\\bstreamed\\b|\\bpremiered\\b|\\bpublished\\b|\\byesterday\\b|\\btoday\\b|(?:秒|分钟|分鐘|小时|小時|天|周|週|个月|個月|月|年|時間|日|週間|か月|분|시간|일|주|개월|년)\\s*(?:前|전)|\\bhace\\b|\\bvor\\b|\\bil y a\\b|\\bhá\\b|\\batrás\\b|\\bназад\\b|\\bfa\\b|قبل)")
+private val contentViewWords = Regex("(?iu)(\\bviews?\\b|\\bwatching\\b|次观看|次觀看|观看次数|觀看次數|次播放|回視聴|回再生|조회수|visualizaciones|vistas|visualizações|vues|aufrufe|просмотр|مشاهدة|lượt xem|người đang xem|\\bditonton\\b|\\bpenayangan\\b)")
+private val contentAgeWords = Regex("(?iu)(\\bago\\b|\\bstreamed\\b|\\bpremiered\\b|\\bpublished\\b|\\byesterday\\b|\\btoday\\b|(?:秒|分钟|分鐘|小时|小時|天|周|週|个月|個月|月|年|時間|日|週間|か月|분|시간|일|주|개월|년)\\s*(?:前|전)|\\bhace\\b|\\bvor\\b|\\bil y a\\b|\\bhá\\b|\\batrás\\b|\\bназад\\b|\\bfa\\b|قبل|trước|\\bhôm qua\\b|\\bhôm nay\\b|\\blalu\\b)")
 private val contentDuration = Regex("[0-9]+(?::[0-5][0-9]){1,2}")
 
 private fun String.isContentViewCount() =
@@ -100,6 +100,7 @@ internal fun contentItems(root: Json, parsedCache: MutableMap<Json.Obj, MediaIte
             authorArtwork = first.authorArtwork ?: item.authorArtwork,
             viewCount = first.viewCount?.takeIf(String::isNotBlank) ?: item.viewCount,
             published = first.published?.takeIf(String::isNotBlank) ?: item.published,
+            membersOnly = first.membersOnly || item.membersOnly,
         )
     }
     return unique.values.toList()
@@ -245,7 +246,22 @@ private fun contentItem(type: String, item: Json.Obj): MediaItem? {
             val tag = panel.path("identifier")?.text("tag")
             val params = panel.path("globalConfiguration")?.text("params")
             if (tag.isNullOrBlank() || params.isNullOrBlank()) null else MenuEndpoint(tag, params)
-        } else null, authorArtwork = authorArtwork)
+        } else null, authorArtwork = authorArtwork, membersOnly = item.isMembersOnly())
+}
+
+/**
+ * Members-only cards carry a badge whose style or icon enum names it ("BADGE_STYLE_TYPE_MEMBERS_ONLY",
+ * icon "SPONSORSHIP_STAR"); the badge text is localized, the enums are not. Menus are not badges, so a
+ * "Join" menu entry cannot mark an ordinary video. (MinTube)
+ */
+internal fun Json.Obj.isMembersOnly(): Boolean {
+    fun marked(value: String?) = value != null && (value.contains("MEMBERS_ONLY") || value.contains("SPONSORSHIP_STAR"))
+    return objects("metadataBadgeRenderer").any { marked(it.text("style")) || marked(it.obj("icon")?.text("iconType")) } ||
+        objects("badgeViewModel").any { badge ->
+            marked(badge.text("badgeStyle")) || marked(badge.text("iconName")) ||
+                badge.objects("icon").any { marked(it.text("iconType")) || marked(it.text("iconName")) } ||
+                badge.objects("sources").any { marked(it.path("clientResource")?.text("imageName")) }
+        }
 }
 
 private val PAGE_GROUP_NAMES = setOf("shelfRenderer", "richShelfRenderer", "itemSectionRenderer")

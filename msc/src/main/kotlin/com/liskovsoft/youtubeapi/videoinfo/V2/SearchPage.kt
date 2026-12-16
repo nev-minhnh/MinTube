@@ -7,7 +7,9 @@ data class MediaItem @JvmOverloads constructor(val kind: String, val id: String,
     val authorThumbnail: String? = null, val viewCount: String? = null, val published: String? = null, val videoCountText: String? = null,
     val menuEndpoint: MenuEndpoint? = null, val hasNewContent: Boolean = false, val authorArtwork: Artwork? = null,
     /** Native community-post content for kind=post. Content images remain separate from the author avatar. */
-    val post: PostItem? = null)
+    val post: PostItem? = null,
+    /** Card carries a channel-members-only badge (style/icon enum, independent of the UI language). MinTube. */
+    val membersOnly: Boolean = false)
 data class MediaGroup @JvmOverloads constructor(val title: String?, val items: List<MediaItem>, val nextKey: String?, val actions: List<PageAction> = emptyList())
 data class SearchPage @JvmOverloads constructor(val items: List<MediaItem>, val groups: List<MediaGroup>, val nextKey: String?,
     val messages: List<String> = emptyList(), val actions: List<PageAction> = emptyList(),

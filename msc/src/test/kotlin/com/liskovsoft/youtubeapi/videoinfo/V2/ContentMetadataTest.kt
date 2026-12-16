@@ -74,4 +74,40 @@ class ContentMetadataTest {
         assertNull(unknown.videoCountText)
     }
 
+
+    // --- MinTube additions ---
+
+    private fun videoLockup(rows: String, extra: String = "") = searchPage("""{"contents":[{"lockupViewModel":{
+        "contentId":"abcdefghijk","contentType":"LOCKUP_CONTENT_TYPE_VIDEO",
+        "metadata":{"lockupMetadataViewModel":{"title":{"content":"Title"},
+        "metadata":{"contentMetadataViewModel":{"metadataRows":[$rows]}}}}$extra,
+        "rendererContext":{"commandContext":{"onTap":{"innertubeCommand":{"watchEndpoint":{"videoId":"abcdefghijk"}}}}}
+    }}]}""").items.single()
+
+    /** MinTube report: with hl=vi no card had a view count or an age, because neither word was recognised. */
+    @Test fun vietnameseStatsAreRecognised() {
+        val item = videoLockup("""{"metadataParts":[{"text":{"content":"ĐAM MÊ CÔNG NGHỆ",
+            "commandRuns":[{"onTap":{"innertubeCommand":{"browseEndpoint":{"browseId":"UCabc"}}}}]}}]},
+            {"metadataParts":[{"text":{"content":"12 N lượt xem"}},{"text":{"content":"4 tháng trước"}}]}""")
+        assertEquals("12 N lượt xem", item.viewCount)
+        assertEquals("4 tháng trước", item.published)
+        for (text in listOf("12 N lượt xem", "3 ngày trước", "Đã phát trực tiếp 2 giờ trước")) {
+            val stats = videoLockup("""{"metadataParts":[{"text":{"content":"$text"}}]}""")
+            assertNotEquals(text, stats.author)
+        }
+        assertEquals("1,2 Tr lượt xem", videoLockup("""{"metadataParts":[{"text":{"content":"1,2 Tr lượt xem"}}]}""").viewCount)
+        assertEquals("Hôm qua", videoLockup("""{"metadataParts":[{"text":{"content":"Hôm qua"}}]}""").published)
+    }
+
+    @Test fun membersOnlyBadgesAreFlaggedWhateverTheLanguage() {
+        val video = searchPage("""{"contents":[{"videoRenderer":{"videoId":"abcdefghijk","title":{"simpleText":"T"},
+            "badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_MEMBERS_ONLY","label":"Chỉ dành cho hội viên"}}]}}]}""").items.single()
+        assertTrue(video.membersOnly)
+        val lockup = videoLockup("""{"badges":[{"badgeViewModel":{"badgeText":"Members only","badgeStyle":"BADGE_MEMBERS_ONLY","iconName":"SPONSORSHIP_STAR"}}]}""")
+        assertTrue(lockup.membersOnly)
+        assertFalse(videoLockup("""{"metadataParts":[{"text":{"content":"2.5K views"}}]}""").membersOnly)
+        val ordinary = searchPage("""{"contents":[{"videoRenderer":{"videoId":"abcdefghijk","title":{"simpleText":"T"},
+            "badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_SIMPLE","label":"New"}}]}}]}""").items.single()
+        assertFalse(ordinary.membersOnly)
+    }
 }
