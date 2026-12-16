@@ -265,7 +265,10 @@ class PlaybackEngine(
     private val trackSelector = DefaultTrackSelector(context)
 
     private val player: ExoPlayer = ExoPlayer.Builder(context)
-        .setRenderersFactory(PlaybackRenderersFactory(context).setEnableDecoderFallback(true))
+        // Stock renderers (1.0.18): the custom Opus input-skipping audio renderer was the only
+        // non-standard piece between a seek and the audio clock, and seeks/SponsorBlock skips
+        // left audio ahead of the picture on several phones.
+        .setRenderersFactory(androidx.media3.exoplayer.DefaultRenderersFactory(context).setEnableDecoderFallback(true))
         .setTrackSelector(trackSelector)
         .setLoadControl(defaultLoadControl())
         .setAudioAttributes(
@@ -766,10 +769,13 @@ class PlaybackEngine(
         try {
             val extraction = if (reExtract) extractor.extractFresh(videoId, diagnosticContext = context)
                 else extractor.extract(videoId, demand = playbackDemand(), diagnosticContext = context)
-            val stream = withContext(Dispatchers.IO) { extraction.stream.await() }
+            val extracted = withContext(Dispatchers.IO) { extraction.stream.await() }
             val metadata = withContext(Dispatchers.IO) { extraction.metadata.await() }
             coroutineContext.ensureActive()
             if (!stillCurrent(generation)) return
+            // Direct reads were refused past the first minute recently: start on the HLS manifest.
+            val stream = if (!metadata.isLive && !extracted.hlsUrl.isNullOrBlank() && DirectReadWindow.limited())
+                DirectReadWindow.manifestOnly(extracted).also { playerLog("direct_window_hls_start", emptyMap()) } else extracted
 
             muxedFallbackActive = false
             AppLog.event(AppLog.Category.PLAYER, "extraction_complete", mapOf("format_count" to stream.formats.size, "has_hls" to !stream.hlsUrl.isNullOrBlank(), "has_dash" to !stream.dashUrl.isNullOrBlank()), context = context)
@@ -1933,6 +1939,21 @@ class PlaybackEngine(
             return
         }
 
+        // A refused direct read (the ~1 min pot-less window) is not cured by fresh direct URLs.
+        // Play the HLS manifest issued with the same response instead, once per attempt.
+        if (reason?.rejection != null && stream != null && metadata != null && !metadata.isLive) {
+            if (DirectReadWindow.onManifest(stream)) {
+                DirectReadWindow.noteHlsRefused()
+            } else if (!stream.hlsUrl.isNullOrBlank() && attempt?.tryHlsFallback() == true) {
+                DirectReadWindow.noteDirectRefused()
+                val manifest = DirectReadWindow.manifestOnly(stream)
+                playerLog("recovery_hls_fallback", mapOf("position_ms" to player.currentPosition))
+                currentStream = manifest
+                rebuildAtCurrentPosition(manifest, metadata, startMs = player.currentPosition, reloadCast = true)
+                return
+            }
+        }
+
         // Refresh the source once with the current session and tokens. A transport failure
         // is evidence about the connection, so it must not reset tokens or blame a client.
         if (reason?.needsLightRefresh == true) {
@@ -2381,6 +2402,8 @@ class PlaybackEngine(
             "format_count" to stream?.formats?.size, "light_refreshes" to (attempt?.lightRefreshes ?: 0),
             "full_refreshes" to (attempt?.fullRefreshes ?: 0), "full_renewals" to (attempt?.fullRenewals ?: 0),
             "backup_attempted" to (attempt?.backupAttempted ?: false),
+            "hls_fallback" to (attempt?.hlsFallbackAttempted ?: false),
+            "on_hls_manifest" to (currentStream?.let(DirectReadWindow::onManifest) ?: false),
             "muxed_fallback" to muxedFallbackActive,
             "recovery_history" to attempt?.history.orEmpty(),
             "error_code" to ((error as? PlaybackException)?.errorCode ?: resolution?.error?.kind?.name),
