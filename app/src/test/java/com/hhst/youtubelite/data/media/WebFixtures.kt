@@ -23,7 +23,7 @@ internal object WebFixtures {
             "contents" to JsonArray(listOf(obj("itemSectionRenderer" to obj("contents" to JsonArray(items))))))
         if (groups.isNotEmpty()) list["subMenu"] = obj("searchSubMenuRenderer" to obj("button" to obj("buttonRenderer" to
             obj("command" to obj("openPopupAction" to obj("popup" to obj("searchFilterOptionsDialogRenderer" to
-                obj("groups" to JsonArray(groups))))))))))
+                obj("groups" to JsonArray(groups)))))))))
         return JsonObject(root + ("contents" to obj("sectionListRenderer" to JsonObject(list)))).toString()
     }
 }
