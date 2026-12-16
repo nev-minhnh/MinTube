@@ -54,6 +54,33 @@ internal class PlaybackAttempt(val videoId: String) {
         return true
     }
 
+    /** Full refreshes granted again after a healthy run; see [tryFullRefresh] (position, time). */
+    var fullRenewals = 0
+        private set
+    private var lastFullPositionMs = -1L
+    private var lastFullAtMs = -1L
+
+    /**
+     * Same budget as [tryFullRefresh], renewed (with the backup that follows it) once playback has
+     * run healthily since the last full refresh: at least [HEALTHY_RUN_MS] further into the media AND
+     * of wall time. A source that only rejects later reads (the ~64 s window of pot-less adaptive
+     * URLs, a session flagged mid-video) then gets a fresh extraction instead of ending the video,
+     * while one that is refused again at once still stops after one try. [MAX_FULL_RENEWALS] bounds
+     * the stalls a video that keeps hitting the window can cause.
+     */
+    fun tryFullRefresh(positionMs: Long, nowMs: Long): Boolean {
+        if (fullRefreshes >= MAX_FULL_REFRESHES && fullRenewals < MAX_FULL_RENEWALS && lastFullPositionMs >= 0 &&
+            positionMs - lastFullPositionMs >= HEALTHY_RUN_MS && nowMs - lastFullAtMs >= HEALTHY_RUN_MS) {
+            fullRefreshes = 0
+            backupAttempted = false
+            fullRenewals++
+        }
+        if (!tryFullRefresh()) return false
+        lastFullPositionMs = positionMs
+        lastFullAtMs = nowMs
+        return true
+    }
+
     /** A failed lookup still consumes the one backup after a full refresh. */
     fun tryBackup(): Boolean {
         if (fullRefreshes == 0 || backupAttempted) return false
@@ -76,6 +103,7 @@ internal class PlaybackAttempt(val videoId: String) {
         const val MAX_LIGHT_REFRESHES = 1
         const val HEALTHY_RUN_MS = 30_000L
         const val MAX_FULL_REFRESHES = 1
+        const val MAX_FULL_RENEWALS = 20
         const val MAX_HISTORY = 6
     }
 }

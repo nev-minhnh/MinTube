@@ -40,6 +40,39 @@ class PlaybackAttemptTest {
         assertFalse(attempt.tryLightRefresh(positionMs = 1_720_000, nowMs = 3_000_000))
     }
 
+    /**
+     * Owner report (v1.0.14, OPPO on 4G): VISIONOS was refused at start, the full refresh fell back to
+     * pot-less ANDROID_VR, which played to 60 s and was refused at its read window with no budget left.
+     */
+    @Test fun fullRefreshAndBackupRenewAfterHealthyPlaybackButNotForAnImmediateRepeat() {
+        val attempt = PlaybackAttempt("video-a")
+        assertTrue(attempt.tryFullRefresh(positionMs = 0, nowMs = 1_000_000))
+        assertTrue(attempt.tryBackup())
+        // Refused again straight away: no loop.
+        assertFalse(attempt.tryFullRefresh(positionMs = 4_000, nowMs = 1_005_000))
+        // Played a minute first: a fresh extraction, and its backup, are allowed again.
+        assertTrue(attempt.tryFullRefresh(positionMs = 59_993, nowMs = 1_062_000))
+        assertEquals(1, attempt.fullRenewals)
+        assertTrue(attempt.tryBackup())
+        // Progress alone (a seek forward) is not enough without wall time, and vice versa.
+        assertFalse(attempt.tryFullRefresh(positionMs = 200_000, nowMs = 1_070_000))
+        assertFalse(attempt.tryFullRefresh(positionMs = 70_000, nowMs = 2_000_000))
+    }
+
+    @Test fun fullRefreshRenewalsAreBounded() {
+        val attempt = PlaybackAttempt("video-a")
+        var position = 0L
+        var now = 0L
+        assertTrue(attempt.tryFullRefresh(position, now))
+        var granted = 0
+        repeat(40) {
+            position += 60_000; now += 60_000
+            if (attempt.tryFullRefresh(position, now)) granted++
+        }
+        assertEquals(20, granted)
+        assertEquals(20, attempt.fullRenewals)
+    }
+
     @Test fun backupIsOnlyAvailableAfterAFullRefreshAndStaysConsumedWithoutACandidate() {
         val attempt = PlaybackAttempt("video-a")
         assertFalse(attempt.tryBackup())
