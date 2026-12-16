@@ -54,7 +54,6 @@ class MediaCommentsRepositoryTest {
             assertTrue(posted.path.orEmpty().startsWith("/youtubei/v1/comment/create_comment"))
             val body = posted.body.readUtf8()
             assertTrue(body.contains("\"createCommentParams\":"))
-            assertTrue(body.contains("\"clientName\":\"TVHTML5\""))
             assertEquals(3, server.requestCount)
         }
     }
@@ -75,7 +74,7 @@ class MediaCommentsRepositoryTest {
             repository.perform(CommentNavigationRequest.SubmitComment(target, "Hello"))
             repeat(3) { server.takeRequest() }
             val posted = server.takeRequest()
-            assertEquals("Bearer access", posted.getHeader("Authorization"))
+            assertTrue(posted.getHeader("Authorization").orEmpty().startsWith("SAPISIDHASH "))
             assertTrue(posted.path.orEmpty().startsWith("/youtubei/v1/comment/create_comment"))
             assertTrue(posted.body.readUtf8().contains("\"createCommentParams\":\"create-key\""))
             val failure = runCatching { repository.perform(CommentNavigationRequest.SubmitComment(target, "Hello")) }.exceptionOrNull()

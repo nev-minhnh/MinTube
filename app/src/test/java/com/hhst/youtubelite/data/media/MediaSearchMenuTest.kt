@@ -59,7 +59,7 @@ class MediaSearchMenuTest {
         session = session.copy(accountId = "b", generation = 8)
         assertEquals("panel-token", repo.menu(result().copy(feedbackGeneration = 8)).notInterestedToken)
         assertEquals(4, calls.size)
-        assertTrue(calls.all { it.url.encodedPath.endsWith("/get_panel") && it.header("Authorization") == "Bearer access" })
+        assertTrue(calls.all { it.url.encodedPath.endsWith("/get_panel") && it.header("Authorization").orEmpty().startsWith("SAPISIDHASH ") })
     }
 
     @Test fun staleOrUnsignedMenusCancelInsteadOfReadingTheEndpoint() = runBlocking {
@@ -74,7 +74,7 @@ class MediaSearchMenuTest {
     @Test fun feedbackSendsTheCardsOwnTokenForTheCapturedGeneration() = runBlocking {
         val repo = repository()
         repo.feedback(result().copy(notInterestedToken = "dismiss-token"), SearchVideoMenuAction.NotInterested)
-        assertEquals("Bearer access", calls.single { it.url.encodedPath.endsWith("/feedback") }.header("Authorization"))
+        assertTrue(calls.single { it.url.encodedPath.endsWith("/feedback") }.header("Authorization").orEmpty().startsWith("SAPISIDHASH "))
     }
 
     @Test fun unsignedOrStaleOrTokenlessFeedbackNeverReachesTheServer() = runBlocking {

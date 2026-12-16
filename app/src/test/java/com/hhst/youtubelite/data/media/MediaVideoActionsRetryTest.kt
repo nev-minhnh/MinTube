@@ -223,7 +223,7 @@ class MediaVideoActionsRetryTest {
         val entered = CompletableDeferred<Unit>()
         val release = CountDownLatch(1)
         val client = client(context::get) { request ->
-            if (request.header("Authorization") == "Bearer access") {
+            if (request.header("Authorization").orEmpty().startsWith("SAPISIDHASH ")) {
                 entered.complete(Unit)
                 while (release.count > 0) try { release.await(2, TimeUnit.SECONDS) } catch (_: InterruptedException) { }
             }

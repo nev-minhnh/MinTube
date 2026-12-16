@@ -118,7 +118,7 @@ class MediaSearchNavigationTest {
         f.context = f.context.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fresh; SID=fresh"))
         f.repository.search("q", SearchFilters(type = SearchResultType.Playlists))
         assertEquals(listOf(null, "|Playlist"), f.params)
-        assertEquals("Bearer fresh", f.authorizations.last())
+        assertTrue(f.authorizations.last().orEmpty().startsWith("SAPISIDHASH "))
         val fallback = Fixture(f.context).apply { rejectFirst = true }
         fallback.repository.search("q", SearchFilters())
         fallback.repository.search("q", SearchFilters(type = SearchResultType.Playlists))

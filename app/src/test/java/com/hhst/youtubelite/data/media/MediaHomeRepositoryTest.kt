@@ -62,7 +62,7 @@ class MediaHomeRepositoryTest {
         val video = repo.loadHome("All").items.filterIsInstance<FeedItem.Video>().first()
         assertEquals("dismiss-token", video.notInterestedToken)
         repo.feedback(video, FeedMenuAction.NotInterested)
-        assertEquals("Bearer access", calls.single { it.url.encodedPath.endsWith("/feedback") }.header("Authorization"))
+        assertTrue(calls.single { it.url.encodedPath.endsWith("/feedback") }.header("Authorization").orEmpty().startsWith("SAPISIDHASH "))
         assertEquals(listOf("dismiss-target", "keep-target"), repo.loadHome("All").items.map { it.id })
     }
     @Test fun unconfirmedFeedbackFailsInsteadOfPretendingToHide() = runBlocking {

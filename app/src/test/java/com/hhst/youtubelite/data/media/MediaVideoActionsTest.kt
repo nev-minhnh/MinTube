@@ -86,7 +86,7 @@ class MediaVideoActionsTest {
             val read = server.takeRequest()
             assertTrue(write.path.orEmpty().endsWith("/like/like"))
             assertTrue(read.path.orEmpty().endsWith("/next"))
-            assertEquals("Bearer access", write.getHeader("Authorization"))
+            assertTrue(write.getHeader("Authorization").orEmpty().startsWith("SAPISIDHASH "))
             assertEquals(write.getHeader("Authorization"), read.getHeader("Authorization"))
             assertEquals(2, server.requestCount)
         }

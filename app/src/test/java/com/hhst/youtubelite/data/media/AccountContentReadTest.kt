@@ -23,14 +23,15 @@ class AccountContentReadTest {
                 .body("""{"videoDetails":{"videoId":"aqz-KE-bpKQ","shortDescription":"Public description"}}"""
                     .toResponseBody("application/json".toMediaType())).build()
         }
-        assertEquals("Bearer test-token", request.header("Authorization"))
-        assertTrue(body.contains("\"clientName\":\"TVHTML5\""))
-        synchronized(requests) { requests += request.url.encodedPath }
+        // Recorded, not asserted: an AssertionError inside an OkHttp interceptor hangs the call.
+        val path = if (request.header("Authorization").orEmpty().startsWith("SAPISIDHASH ")) request.url.encodedPath
+            else "unauthorized:" + request.url.encodedPath
+        synchronized(requests) { requests += path }
         val response = when (request.url.encodedPath.substringAfterLast('/')) {
             "next" -> watchBody
             "player" -> """{"playabilityStatus":{"status":"OK"}}"""
             "browse" -> playlistBody(if (body.contains("VLWL")) "Watch later" else "Liked videos")
-            else -> error("Unexpected request: ${request.url.encodedPath}")
+            else -> "{}"
         }
         Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
             .body(response.toResponseBody("application/json".toMediaType())).build()

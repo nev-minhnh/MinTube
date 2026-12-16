@@ -51,7 +51,7 @@ class RecommendationMenuTest {
         repository.menu(related("lmnopqrstuv"))
         assertEquals(2, calls.size)
         calls.forEachIndexed { index, request ->
-            assertEquals("Bearer access", request.header("Authorization"))
+            assertTrue(request.header("Authorization").orEmpty().startsWith("SAPISIDHASH "))
             val buffer = okio.Buffer().also { request.body!!.writeTo(it) }
             val body = Json.parseToJsonElement(buffer.readUtf8()).jsonObject
             assertEquals("PAcontext_menu", body.getValue("panelId").jsonPrimitive.content)

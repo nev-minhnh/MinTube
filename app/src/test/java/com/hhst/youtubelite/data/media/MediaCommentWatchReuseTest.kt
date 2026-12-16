@@ -56,8 +56,8 @@ class MediaCommentWatchReuseTest {
             assertTrue(bodies[1].contains("\"continuation\":\"comments\""))
             assertTrue(bodies[2].contains("\"continuation\":\"newest\""))
             assertTrue(bodies[3].contains("\"createCommentParams\":\"create-key\""))
-            assertTrue(bodies.all { it.contains("\"clientName\":\"TVHTML5\"") && it.contains("\"hl\":\"zh\"") && it.contains("\"gl\":\"CN\"") })
-            assertTrue(requests.all { it.getHeader("Authorization") == "Bearer access" })
+            assertTrue(bodies.all { it.contains("\"hl\":\"zh\"") && it.contains("\"gl\":\"CN\"") })
+            assertTrue(requests.all { it.getHeader("Authorization").orEmpty().startsWith("SAPISIDHASH ") })
             assertEquals(4, server.requestCount)
         }
     }

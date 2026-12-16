@@ -35,7 +35,7 @@ class MediaHomeMenuTest {
         session = session.copy(accountId = "b", generation = 8)
         assertEquals("token-4", repository.menu(video().copy(feedbackGeneration = 8)).notInterestedToken)
         assertEquals(4, requests.size)
-        assertTrue(requests.all { it.url.encodedPath.endsWith("/get_panel") && it.header("Authorization") == "Bearer access" })
+        assertTrue(requests.all { it.url.encodedPath.endsWith("/get_panel") && it.header("Authorization").orEmpty().startsWith("SAPISIDHASH ") })
         assertTrue(runCatching { repository.menu(video()) }.exceptionOrNull() is CancellationException)
         session = RequestContext(generation = 8)
         assertTrue(runCatching { repository.menu(video().copy(feedbackGeneration = 8)) }.exceptionOrNull() is CancellationException)
