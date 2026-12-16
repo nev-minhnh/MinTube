@@ -1911,6 +1911,9 @@ class PlaybackEngine(
             "applied" to (rejectedProfile != null), "client" to rejectedProfile?.name,
             "reason" to if (rejectedProfile != null) rejection.code else "unknown_or_stale_request_plan"))
         attempt?.recordRecovery(mapOf(
+            // Where each refusal happened: a repeat at ~60 s after every refresh means a
+            // position-bound read window, a later one a time-bound window.
+            "position_ms" to player.currentPosition,
             "reason" to reason?.name, "error_name" to error.errorCodeName, "client" to (rejectedProfile ?: invalidResponse?.client)?.name,
             "http_status" to (causes.filterIsInstance<HttpDataSource.InvalidResponseCodeException>().firstOrNull()?.responseCode ?: invalidResponse?.statusCode),
             "content_type" to invalidResponse?.contentType, "transport_method" to invalidResponse?.method,
@@ -1990,10 +1993,13 @@ class PlaybackEngine(
             }
         }
 
-        // One full session/token refresh, followed by one existing compatible backup.
+        // One full session/token refresh, followed by one existing compatible backup; both are
+        // granted again after a healthy run (see PlaybackAttempt.tryFullRefresh).
         if (reason?.rejection != null &&
-            videoId != null && attempt?.tryFullRefresh() == true
+            videoId != null && attempt?.tryFullRefresh(player.currentPosition, android.os.SystemClock.elapsedRealtime()) == true
         ) {
+            playerLog("recovery_full_refresh", mapOf("reason" to reason?.name, "position_ms" to player.currentPosition,
+                "renewals" to attempt.fullRenewals))
             muxedFallbackActive = false
             val position = player.currentPosition
             pendingExplicitStartMs = position
@@ -2335,6 +2341,10 @@ class PlaybackEngine(
         return appContext.getString(when {
             verification -> R.string.player_verification_required
             causes.any { it.message == "LIVE_STREAM_SOURCE_UNAVAILABLE" } -> R.string.player_live_unavailable
+            // Media still refused after every refresh and backup: YouTube is turning this network or
+            // session away (often a shared mobile-carrier address), so point at network/VPN/sign-in.
+            causes.any { (it as? HttpDataSource.InvalidResponseCodeException)?.responseCode == 403 } ->
+                R.string.player_verification_required
             else -> PlaybackNetworkMessage.resource(t, AndroidDiagnosticState.networkSnapshot()["connected"] as? Boolean)
                 ?: R.string.player_error
         })
@@ -2369,7 +2379,8 @@ class PlaybackEngine(
             "network_generation" to (plan?.session?.networkGeneration ?: resolution?.diagnostics?.networkGeneration),
             "hls_client" to stream?.hlsRequestPlan?.client?.name, "dash_client" to stream?.dashRequestPlan?.client?.name,
             "format_count" to stream?.formats?.size, "light_refreshes" to (attempt?.lightRefreshes ?: 0),
-            "full_refreshes" to (attempt?.fullRefreshes ?: 0), "backup_attempted" to (attempt?.backupAttempted ?: false),
+            "full_refreshes" to (attempt?.fullRefreshes ?: 0), "full_renewals" to (attempt?.fullRenewals ?: 0),
+            "backup_attempted" to (attempt?.backupAttempted ?: false),
             "muxed_fallback" to muxedFallbackActive,
             "recovery_history" to attempt?.history.orEmpty(),
             "error_code" to ((error as? PlaybackException)?.errorCode ?: resolution?.error?.kind?.name),
@@ -2380,9 +2391,12 @@ class PlaybackEngine(
             "transport_method" to invalidResponse?.method, "failed_client" to invalidResponse?.client?.name,
             "request_method" to request?.dataSpec?.httpMethodString,
             "request_position" to request?.dataSpec?.position, "request_length" to request?.dataSpec?.length,
-            "player_attempts" to resolution?.diagnostics?.attempts?.map { attempt ->
+            // A resolution failure carries its own attempts; a failure during playback uses the
+            // attempts behind the stream that was playing.
+            "player_attempts" to (resolution?.diagnostics?.attempts ?: stream?.playerAttempts?.takeIf { it.isNotEmpty() })?.map { attempt ->
                 mapOf("client" to attempt.client.name, "status" to attempt.status,
                     "outcome" to (attempt.error?.code ?: "PLAYABLE"), "duration_ms" to attempt.elapsedMs,
+                    "restriction" to attempt.restriction?.name,
                     "transport_cause" to attempt.error?.cause)
             },
         )

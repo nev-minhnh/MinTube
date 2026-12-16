@@ -112,6 +112,7 @@ class MscPlayback(
             // Cached loads may skip the script adapter that normally prepares this identity.
             if (value.client !in setOf(PlayerClient.VISIONOS, PlayerClient.ANDROID_VR)) task.webContext()
             val stream = mapStream(value, task.context)
+            stream.playerAttempts = task.attempts.takeLast(12)
             // A playable fallback (notably muxed HLS) can omit the audio catalog.
             // Catalog reads may probe one other client; startup never waits for it.
             if (context.catalog && !answer.live && stream.namedAudioTracks() < 2) {

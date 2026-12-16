@@ -108,6 +108,11 @@ class Stream(
     @Transient var manifests: List<Manifest> = emptyList(),
     /** Playback stats endpoints from the same successful player response; never persisted. */
     @Transient var tracking: PlayerTracking? = null,
+    /**
+     * The player-API clients tried for this extraction, in order, with each refusal. Lets a
+     * failure report taken minutes into playback say why earlier clients were skipped; never persisted.
+     */
+    @Transient var playerAttempts: List<com.liskovsoft.youtubeapi.videoinfo.V2.PlayerLoadAttempt> = emptyList(),
 ) {
     fun copyFrom(other: Stream) {
         formats = other.formats
@@ -118,6 +123,7 @@ class Stream(
         hlsRequestPlan = other.hlsRequestPlan
         manifests = other.manifests
         tracking = other.tracking
+        playerAttempts = other.playerAttempts
     }
 
     /** Keep the complete source context for an already extracted fallback, without another API call. */
