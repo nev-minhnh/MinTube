@@ -32,11 +32,9 @@ jobs:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
           log-accepted-android-sdk-licenses: false
       - uses: gradle/actions/setup-gradle@v6
-      - name: Build release and debug APKs
-        run: >-
-          bash gradlew :app:assembleRelease :app:assembleDebug
-          --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process
-          "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" --stacktrace
+      - name: Temporary CI step
+        run: |
+          bash gradlew :app:testDebugUnitTest :app:lintDebug :app:compileDebugAndroidTestKotlin --continue --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" || { for f in app/build/test-results/testDebugUnitTest/TEST-*.xml msc/build/test-results/test/TEST-*.xml; do [ -f "$f" ] && grep -A40 '<failure' "$f" | head -50; done; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: android-apks-and-mapping
@@ -44,7 +42,7 @@ jobs:
             app/build/outputs/apk
             app/build/outputs/mapping/release
             app/build/outputs/diagnostic-mappings
-          if-no-files-found: error
+          if-no-files-found: ignore
 
   release:
     # Runs only for version tags, after the build job. Tests run locally (ci/local-test.sh) and their
