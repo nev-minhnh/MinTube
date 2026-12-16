@@ -44,12 +44,22 @@ class PlaybackTelemetry : AnalyticsListener {
     override fun onPlaybackSuppressionReasonChanged(eventTime: AnalyticsListener.EventTime, playbackSuppressionReason: Int) = event(eventTime, "playback_suppression", mapOf("reason" to playbackSuppressionReason))
     override fun onIsPlayingChanged(eventTime: AnalyticsListener.EventTime, isPlaying: Boolean) = event(eventTime, "playing", mapOf("is_playing" to isPlaying))
     @Suppress("UNUSED_PARAMETER")
-    override fun onRenderedFirstFrame(eventTime: AnalyticsListener.EventTime, output: Any, renderTimeMs: Long) = event(eventTime, "first_frame", mapOf("render_time_ms" to renderTimeMs))
+    override fun onRenderedFirstFrame(eventTime: AnalyticsListener.EventTime, output: Any, renderTimeMs: Long) = event(eventTime, "first_frame", mapOf("render_time_ms" to renderTimeMs, "position_ms" to eventTime.eventPlaybackPositionMs))
+    private var audioAfterSeek = false
     override fun onAudioPositionAdvancing(eventTime: AnalyticsListener.EventTime, playoutStartSystemTimeMs: Long) {
+        if (audioAfterSeek) {
+            audioAfterSeek = false
+            event(eventTime, "audio_after_seek", mapOf("playout_time_ms" to playoutStartSystemTimeMs,
+                "wall_ms" to System.currentTimeMillis(), "position_ms" to eventTime.eventPlaybackPositionMs))
+        }
         val id = context(eventTime)?.operationId ?: return
         if (audioStarted.add(id)) event(eventTime, "first_audio", mapOf("playout_time_ms" to playoutStartSystemTimeMs))
         while (audioStarted.size > 32) audioStarted.remove(audioStarted.first())
     }
+    // A sink that had to re-anchor its clock, or was fed mis-stamped audio, reports it here.
+    override fun onAudioSinkError(eventTime: AnalyticsListener.EventTime, audioSinkError: Exception) =
+        event(eventTime, "audio_sink_error", mapOf("position_ms" to eventTime.eventPlaybackPositionMs,
+            "detail" to audioSinkError.message.orEmpty().take(200)), audioSinkError)
     override fun onTracksChanged(eventTime: AnalyticsListener.EventTime, tracks: Tracks) = event(eventTime, "tracks", mapOf("groups" to tracks.groups.take(16).map { group ->
         mapOf("type" to group.type, "adaptive" to group.isAdaptiveSupported, "tracks" to (0 until group.length).take(16).map { i ->
             format(group.getTrackFormat(i)) + mapOf("selected" to group.isTrackSelected(i), "support" to group.getTrackSupport(i)) })
@@ -64,7 +74,10 @@ class PlaybackTelemetry : AnalyticsListener {
     // clock, how early/late frames were released on average, and audio starvation.
     override fun onPositionDiscontinuity(eventTime: AnalyticsListener.EventTime, oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
         if (reason == Player.DISCONTINUITY_REASON_SEEK || reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT)
+        {
+            audioAfterSeek = true
             event(eventTime, "seek", mapOf("from_ms" to oldPosition.positionMs, "to_ms" to newPosition.positionMs, "reason" to reason))
+        }
     }
     override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) =
         event(eventTime, "dropped_frames", mapOf("count" to droppedFrames, "elapsed_ms" to elapsedMs, "position_ms" to eventTime.eventPlaybackPositionMs))
