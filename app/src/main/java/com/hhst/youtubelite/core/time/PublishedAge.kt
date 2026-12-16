@@ -95,6 +95,16 @@ object PublishedAges {
         }
     } catch (_: java.time.format.DateTimeParseException) { null }
 
+    /**
+     * Text worth storing for later: a real date becomes ISO `yyyy-MM-dd`, so a card read months
+     * later still shows the right age; relative text ("3 days ago") is kept as it was.
+     */
+    fun stableText(raw: String?, now: Instant = Instant.now()): String {
+        val text = raw.orEmpty().trim()
+        val date = parse(text, now)?.takeIf { it.exactDays != null }?.date
+        return date?.toString() ?: text
+    }
+
     /** YouTube's own text in the largest exact unit too: "24 hours" reads 1 day, "7 days" 1 week, "30 days" 1 month. */
     private fun normalized(count: Int, unit: PublishedAge.Unit): PublishedAge = when {
         unit == PublishedAge.Unit.Hour && count % 24 == 0 -> normalized(count / 24, PublishedAge.Unit.Day)

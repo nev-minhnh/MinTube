@@ -318,7 +318,7 @@ internal fun resolveChannel(id: String, context: RequestContext, http: HttpClien
     com.liskovsoft.youtubeapi.videoinfo.V2.resolveChannelId(id, context, http).requireValue()
 
 private fun MediaItem.channelVideo() = ChannelVideo(id, title.orEmpty(), viewCount.orEmpty(), published.orEmpty(),
-    duration.orEmpty(), thumbnail.orEmpty(), live)
+    duration.orEmpty(), thumbnail.orEmpty(), live, membersOnly = membersOnly)
 
 internal fun viewMagnitude(label: String?): Long {
     val match = Regex("([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([KMB]?)", RegexOption.IGNORE_CASE).find(label.orEmpty()) ?: return 0

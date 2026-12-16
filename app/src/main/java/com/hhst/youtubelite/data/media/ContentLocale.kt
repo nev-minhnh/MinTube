@@ -20,17 +20,16 @@ data class ContentLocale(val language: String, val region: String, val originalT
         const val FALLBACK_REGION = "US"
 
         /**
-         * [englishContent] keeps today's English requests; otherwise the app language
-         * ([appLanguageTag], empty for "follow the system") or [system] picks `hl`, falling
-         * back to English when YouTube has no such interface language, and the watch page
-         * prefers the creator's own title and description. [vietnamRegion] pins
+         * The app language ([appLanguageTag], empty for "follow the system") or [system] picks
+         * `hl`, falling back to English when YouTube has no such interface language, and the
+         * watch page prefers the creator's own title and description (MinTube 1.0.17 removed
+         * the "Translate titles to English" switch). [vietnamRegion] pins
          * `gl=VN`; otherwise the system country decides, falling back to US.
          */
-        fun resolve(englishContent: Boolean, vietnamRegion: Boolean, appLanguageTag: String, system: Locale): ContentLocale {
-            val language = if (englishContent) ENGLISH
-            else youtubeLanguage(appLanguageTag.takeIf(String::isNotBlank)?.let(Locale::forLanguageTag) ?: system)
+        fun resolve(vietnamRegion: Boolean, appLanguageTag: String, system: Locale): ContentLocale {
+            val language = youtubeLanguage(appLanguageTag.takeIf(String::isNotBlank)?.let(Locale::forLanguageTag) ?: system)
             val region = if (vietnamRegion) VIETNAM else youtubeRegion(system)
-            return ContentLocale(language, region, originalText = !englishContent)
+            return ContentLocale(language, region, originalText = true)
         }
 
         /** Maps a locale to one of YouTube's interface languages, or English. */

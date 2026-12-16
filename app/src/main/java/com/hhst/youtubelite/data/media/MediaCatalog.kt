@@ -172,7 +172,8 @@ internal fun homeFeed(items: List<MediaItem>): List<FeedItem> {
             rail = ArrayList()
         }
     }
-    for (item in items) when (item.kind) {
+    // Members-only videos are hidden from feeds and search; the channel page tags them instead.
+    for (item in items) if (!item.membersOnly) when (item.kind) {
         "short" -> rail += item.feedVideo()
         "video" -> {
             flushRail()
@@ -391,8 +392,8 @@ private fun com.liskovsoft.youtubeapi.videoinfo.V2.SearchPage.toSearchPage(query
         dontRecommendToken = dontRecommendToken()?.takeIf { signedIn },
         menuEndpoint = menuEndpoint?.takeIf { signedIn }?.let { FeedMenuEndpoint(it.panelId, it.params) },
         feedbackGeneration = context.generation.takeIf { signedIn })
-    return SearchPage(query, items.filter { it.kind == "video" }.map { it.result() },
+    return SearchPage(query, items.filter { it.kind == "video" && !it.membersOnly }.map { it.result() },
         items.filter { it.kind == "playlist" }.map(MediaItem::playlistSummary),
         items.filter { it.kind == "channel" }.map { SearchChannel(it.id, it.title.orEmpty(), "", "", it.thumbnail.orEmpty()) },
-        items.filter { it.kind == "short" }.map { it.result() }, nextKey)
+        items.filter { it.kind == "short" && !it.membersOnly }.map { it.result() }, nextKey)
 }

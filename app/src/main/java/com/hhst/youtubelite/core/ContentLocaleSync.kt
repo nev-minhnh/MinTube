@@ -12,8 +12,8 @@ import com.hhst.youtubelite.extension.PreferenceKeys
 import java.util.Locale
 
 /**
- * Keeps [MediaSession]'s request locale equal to the two content switches, the app
- * language and the device locale. The switches notify through [ExtensionManager]; the app
+ * Keeps [MediaSession]'s request locale equal to the Vietnam-region switch, the app
+ * language and the device locale. The switch notifies through [ExtensionManager]; the app
  * language (system-managed on API 33+) and the device locale have no listener here, so
  * every activity start and resume re-resolves. Unchanged values are a no-op.
  */
@@ -22,8 +22,7 @@ object ContentLocaleSync {
         val sync = { sync(app, preferences) }
         sync()
         preferences.addOnChangedListener { key ->
-            if (key == "*" || key == PreferenceKeys.CONTENT_LANGUAGE_ENGLISH ||
-                key == PreferenceKeys.TRENDING_REGION_VIETNAM || key == PreferenceKeys.APP_LANGUAGE) sync()
+            if (key == "*" || key == PreferenceKeys.TRENDING_REGION_VIETNAM || key == PreferenceKeys.APP_LANGUAGE) sync()
         }
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = sync()
@@ -39,7 +38,6 @@ object ContentLocaleSync {
     private fun sync(app: Application, preferences: ExtensionManager) {
         val system = ConfigurationCompat.getLocales(Resources.getSystem().configuration)[0] ?: Locale.getDefault()
         MediaSession.setContentLocale(ContentLocale.resolve(
-            englishContent = preferences.isEnabled(PreferenceKeys.CONTENT_LANGUAGE_ENGLISH),
             vietnamRegion = preferences.isEnabled(PreferenceKeys.TRENDING_REGION_VIETNAM),
             appLanguageTag = AppLocale.tag(app),
             system = system,

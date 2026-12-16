@@ -109,6 +109,15 @@ class PublishedAgeTest {
         assertEquals(168L, parse("7 days ago")?.hours)
     }
 
+    /** Local history stores a real date as ISO so it never goes stale; relative text stays as it was. */
+    @Test fun stableTextKeepsRealDatesAsIsoDays() {
+        val now = Instant.parse("2026-12-16T12:00:00Z")
+        assertEquals("2024-03-03", PublishedAges.stableText("Mar 3, 2024", now))
+        assertEquals("2026-08-10", PublishedAges.stableText("2026-08-10", now))
+        assertEquals("3 days ago", PublishedAges.stableText("3 days ago", now))
+        assertEquals("", PublishedAges.stableText(null, now))
+    }
+
     /** Owner rule (v1.0.17): an exact age reads in years, months and days, largest first (365-day year, 30-day month). */
     @Test fun exactAgesSplitIntoYearsMonthsAndDays() {
         assertEquals(Triple(0, 4, 8), PublishedAges.compoundParts(128))

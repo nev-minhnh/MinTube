@@ -160,7 +160,7 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
     }
 
     private fun subscriptionPage(filter: SubscriptionsFilter, channel: SubscribedChannel?, page: BrowsePage): SubscriptionsPage {
-        val videos = page.items.filter { it.kind == "video" }.map { item ->
+        val videos = page.items.filter { it.kind == "video" && !it.membersOnly }.map { item ->
             val video = item.feedVideo().let { it.copy(avatar = it.avatar ?: avatars?.cached(it.channelId)) }
             if (channel != null && (video.channelId.isBlank() || video.channelId == channel.channelId)) video.copy(channelId = channel.channelId,
                 author = video.author.ifBlank { channel.name }, avatar = video.avatar ?: channel.avatar) else video
@@ -287,7 +287,7 @@ class MediaExploreRepository(private val client: MediaClient) : ExploreRepositor
     private fun BrowsePage.toExplorePage(category: ExploreCategory): ExplorePage {
         // Shelves stay carousels; the flat list keeps the fallback grid useful.
         val sections = groups.mapNotNull { group ->
-            val videos = group.items.filter { it.kind == "video" }.map(MediaItem::feedVideo)
+            val videos = group.items.filter { it.kind == "video" && !it.membersOnly }.map(MediaItem::feedVideo)
             val playlists = group.items.displayablePlaylists()
             ExploreSection(group.title, videos, group.nextKey, playlists = playlists)
                 .takeIf { videos.isNotEmpty() || playlists.isNotEmpty() || group.nextKey != null }
