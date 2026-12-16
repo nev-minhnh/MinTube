@@ -59,7 +59,7 @@ class LibraryShelfRetryAndroidTest {
                     chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
                 }.build()
                 val repo = MediaLibraryRepository(MediaClient(transport) {
-                    RequestContext(accountId = "owner", accessToken = "fixture-access", generation = 7)
+                    RequestContext(accountId = "owner", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fixture-access; SID=fixture-access"), generation = 7)
                 })
                 val store = ViewModelStore()
                 val vm = withContext(Dispatchers.Main.immediate) {

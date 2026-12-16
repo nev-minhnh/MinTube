@@ -52,7 +52,7 @@ class SearchIdentityAndroidTest {
 
     @Test fun localRowsDiscardAnIdentityChangeWithoutThrowingIntoComposition() {
         val store = PreferenceStore.of(InstrumentationRegistry.getInstrumentation().targetContext, "search-local-identity-fixture")
-        val first = RequestContext(accountId = "first", accessToken = "access", generation = 7)
+        val first = RequestContext(accountId = "first", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
         var reads = 0
         val client = MediaClient(OkHttpClient.Builder().addInterceptor { error("unexpected request") }.build()) { first }
         try {
@@ -66,7 +66,7 @@ class SearchIdentityAndroidTest {
 
     @Test fun switchingIdentityDuringSuggestionsRejectsBothRemoteAndLocalRows() = runBlocking {
         val store = PreferenceStore.of(InstrumentationRegistry.getInstrumentation().targetContext, "search-identity-fixture")
-        val first = RequestContext(accountId = "first", accessToken = "access", generation = 7)
+        val first = RequestContext(accountId = "first", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
         val identity = AtomicReference(first)
         var calls = 0
         val client = MediaClient(OkHttpClient.Builder().addInterceptor { chain ->
@@ -90,7 +90,7 @@ class SearchIdentityAndroidTest {
 
     @Test fun mismatchedRequestIdentityNeverSendsASuggestionRequest() = runBlocking {
         val store = PreferenceStore.of(InstrumentationRegistry.getInstrumentation().targetContext, "search-preflight-fixture")
-        val first = RequestContext(accountId = "first", accessToken = "access", generation = 7)
+        val first = RequestContext(accountId = "first", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
         var calls = 0
         val client = MediaClient(OkHttpClient.Builder().addInterceptor { calls++; error("unexpected request") }.build()) {
             first.copy(accountId = "second", onBehalfOfUser = "second-channel")

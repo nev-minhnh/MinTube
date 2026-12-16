@@ -100,7 +100,7 @@ class PlaybackIdentityTest {
     @Test fun signedInVodStartsWithDirectFormatsBeforeTheWebTokenPath() {
         val clients = mutableListOf<String>()
         val playback = MscPlayback(solver, tokens, {
-            RequestContext(accessToken = "test-token", visitor = "persistent-visitor")
+            RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test-token; SID=test-token"), visitor = "persistent-visitor")
         })
         val task = context("page-visitor", respond = { _, body ->
             clients += Regex("\"clientName\"\\s*:\\s*\"([^\"]+)\"").find(String(body))!!.groupValues[1]
@@ -216,7 +216,7 @@ class PlaybackIdentityTest {
 
     @Test fun anAccountSessionCannotBecomeTheDeviceVisitor() {
         val adopted = mutableListOf<String?>()
-        val playback = MscPlayback(solver, tokens, { RequestContext(accessToken = "test-token", generation = 9) },
+        val playback = MscPlayback(solver, tokens, { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test-token; SID=test-token"), generation = 9) },
             { visitor, _ -> adopted += visitor })
         playback.requestContext(context("account-visitor"))
         assertTrue(adopted.isEmpty())

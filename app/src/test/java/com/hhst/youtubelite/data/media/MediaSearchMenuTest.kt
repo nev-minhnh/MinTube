@@ -26,7 +26,7 @@ class MediaSearchMenuTest {
         [{"listItemViewModel":{"rendererContext":{"commandContext":{"onTap":{"innertubeCommand":{"feedbackEndpoint":{
         "feedbackToken":"panel-token","uiActions":{"hideEnclosingContainer":true}}}}}}}}]}}}}}"""
 
-    private var session = RequestContext(accountId = "a", accessToken = "access", generation = 7)
+    private var session = RequestContext(accountId = "a", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
     private var now = 10L
     private val calls = mutableListOf<okhttp3.Request>()
 
@@ -82,7 +82,7 @@ class MediaSearchMenuTest {
         session = RequestContext(generation = 8)
         assertTrue(runCatching { repo.feedback(result().copy(feedbackGeneration = 8), SearchVideoMenuAction.NotInterested) }
             .exceptionOrNull() is SignInRequiredException)
-        session = RequestContext(accessToken = "access", generation = 8)
+        session = RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 8)
         assertTrue(runCatching { repo.feedback(result(), SearchVideoMenuAction.NotInterested) }
             .exceptionOrNull() is UnconfirmedActionException)
         assertTrue(runCatching { repo.feedback(result().copy(feedbackGeneration = 8), SearchVideoMenuAction.NotInterested) }

@@ -144,7 +144,7 @@ class ChatWebSignInActivity : ComponentActivity() {
                     val cookies = WebViewCompat.getProfile(browser).cookieManager.getCookie("https://www.youtube.com").orEmpty()
                     val session = WebSession(cookies, config.optInt("index", 0))
                     check(session.signedIn) { "chat_not_signed_in" }
-                    val context = native.copy(accessToken = null, webSession = session,
+                    val context = native.copy(webSession = session,
                         onBehalfOfUser = config.optString("delegate").ifBlank { null },
                         visitor = config.optString("visitor").ifBlank { null }, visitorCookie = null)
                     val (owner, active) = withContext(Dispatchers.IO) {
@@ -200,7 +200,7 @@ class ChatWebSignInActivity : ComponentActivity() {
     }
 
     /** Mint palette for this View-based chrome, following the in-app theme choice. */
-    private class ChromeColors(val background: Int, val panel: Int, val surface: Int, val ink: Int, val secondary: Int,
+    internal class ChromeColors(val background: Int, val panel: Int, val surface: Int, val ink: Int, val secondary: Int,
         val accent: Int, val onAccent: Int, val accentText: Int) {
         companion object {
             fun of(context: android.content.Context): ChromeColors {

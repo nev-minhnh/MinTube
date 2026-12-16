@@ -15,7 +15,7 @@ class ContentIdentityRepositoryTest {
         val request = chain.request()
         Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
             .body(reply(request.url.encodedPath.substringAfterLast('/'), request.header("Authorization") != null).toResponseBody()).build()
-    }.build(), { RequestContext(accessToken = "test-token", generation = 7) })
+    }.build(), { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test-token; SID=test-token"), generation = 7) })
 
     private val publicDetails = """{"videoDetails":{"videoId":"abcdefghijk","author":"Artist - Topic","channelId":"UCartist",
         "title":"Song","lengthSeconds":"221"},"microformat":{"playerMicroformatRenderer":{"publishDate":"2025-11-10T02:02:12-08:00"}},

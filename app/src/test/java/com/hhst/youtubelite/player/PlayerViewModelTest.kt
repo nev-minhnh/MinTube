@@ -23,13 +23,10 @@ import com.hhst.youtubelite.player.engine.PlaybackApi
 import com.hhst.youtubelite.player.engine.PlaybackSnapshot
 import com.hhst.youtubelite.player.service.PlaybackCommandRouter
 import com.hhst.youtubelite.player.surface.GestureMath.GestureZone
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccessToken
 import com.liskovsoft.youtubeapi.videoinfo.V2.Account
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccountToken
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpClient
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpReply
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpRequest
-import com.liskovsoft.youtubeapi.videoinfo.V2.SignInClient
 import com.yinnho.upnpcast.DLNACast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CompletableDeferred
@@ -359,48 +356,6 @@ class PlayerViewModelTest {
         assertTrue(viewModel.uiState.value.visible)
         assertEquals(watchId, viewModel.uiState.value.videoId)
         assertEquals(listOf(watchUrl), engine.playCalls)
-    }
-
-    @Test fun recoveringCredentialsActivatesTheAccountQueueWithoutRestartingPlayback() {
-        val originalFactory = MediaSession.tokenFactory
-        try {
-            MediaSession.initialize(MemoryAuthStore())
-            val http = object : HttpClient {
-                override fun execute(request: HttpRequest) =
-                    HttpReply(200, """{"access_token":"recovered","expires_in":3600}""", emptyMap())
-            }
-            MediaSession.tokenFactory = { initial, client -> AccountToken(initial, client, http) }
-            MediaSession.completeSignIn(SignInClient("id", "secret", "device"), AccessToken("", "refresh", 0),
-                listOf(Account("owner", "Owner", "", "", true, false, null)))
-            val generation = MediaSession.snapshot().generation
-            bindViewModel(ownerProvider = {
-                val context = MediaSession.snapshot()
-                QueueOwner.from(context.signedIn, context.accountId, context.onBehalfOfUser)
-            })
-            queue.setEnabled(true)
-            queue.add(QueueItem(watchId, watchUrl, "Device entry"))
-            viewModel.openVideo(watchId)
-            engine.settle(watchId)
-            viewModel.startPlaylist(listOf(QueueItem("ccccccccccc", VideoId.watchUrl("ccccccccccc"), "Device playlist")))
-            engine.settle("ccccccccccc")
-            assertTrue(viewModel.uiState.value.hasPrevious)
-            val plays = engine.playCalls.toList()
-
-            MediaSession.freshContext()
-
-            assertEquals(generation, MediaSession.snapshot().generation)
-            assertEquals(QueueOwner.account("owner"), viewModel.uiState.value.queueOwner)
-            assertTrue(viewModel.uiState.value.queueItems.isEmpty())
-            assertFalse(viewModel.uiState.value.hasPrevious)
-            assertEquals("ccccccccccc", viewModel.uiState.value.videoId)
-            assertEquals(plays, engine.playCalls)
-            viewModel.skipToPrevious()
-            assertEquals(plays, engine.playCalls)
-        } finally {
-            if (::viewModel.isInitialized) viewModel.viewModelScope.cancel()
-            MediaSession.tokenFactory = originalFactory
-            MediaSession.initialize(MemoryAuthStore())
-        }
     }
 
     @Test fun aRepeatedGenerationWithTheSameQueueOwnerKeepsTheBrowsingContext() {

@@ -82,7 +82,7 @@ class ContentBrowseReuseAndroidTest {
                 Log.i("MscContentReuse", "channel round=$round requests=7 duplicateHome=0 elapsedMs=${SystemClock.elapsedRealtime() - start}")
             }
             val opened = repository.channel("UCada")
-            context.set(identity.copy(accountId = "other", accessToken = "other-token", generation = 8))
+            context.set(identity.copy(accountId = "other", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=other-token; SID=other-token"), generation = 8))
             val before = server.requestCount
             repository.videos("UCada", opened)
             assertEquals(2, server.requestCount - before) // old-account endpoints must not be reused
@@ -132,7 +132,7 @@ class ContentBrowseReuseAndroidTest {
             assertEquals(3, server.requestCount - before) // no old-feed reuse on directory refresh
             repository.subscriptions(SubscriptionsFilter.All) // pair the just-refreshed directory
             repository.subscriptions(SubscriptionsFilter.All) // leave an unpaired feed
-            context.set(identity.copy(accountId = "brand", accessToken = "brand-token", generation = 8))
+            context.set(identity.copy(accountId = "brand", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=brand-token; SID=brand-token"), generation = 8))
             before = server.requestCount
             repository.subscribedChannelsPage()
             assertEquals(1, server.requestCount - before)

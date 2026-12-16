@@ -198,7 +198,9 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
         read: (RequestContext, HttpClient, SubscriptionsBrowse?) -> T): T {
         val attempt = client.readIdempotent { context, http ->
             if (!context.signedIn) throw MediaException(RequestError(RequestFailure.AUTH, "sign_in_required"))
-            if (context.accessToken == null) return@readIdempotent InitialRead.Value(read(context, http, null))
+            // Web-session reads are not shared between consumers (cookies can rotate between them);
+            // since MSC v1.0.1 every signed-in session is a web session.
+            if (context.webSession?.signedIn == true) return@readIdempotent InitialRead.Value(read(context, http, null))
             val ticket = initialBrowse.acquire(consumer, context)
             if (!ticket.owner) return@readIdempotent InitialRead.Waiting(ticket)
             val opened = try {

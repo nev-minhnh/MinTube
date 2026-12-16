@@ -30,7 +30,7 @@ class MediaSubscriptionsRepositoryTest {
                     {"videoRenderer":{"videoId":"other","channelId":"UCother","title":{"simpleText":"Other channel"}}}
                 ]}""".toResponseBody("application/json".toMediaType())).build()
         }.build()
-        val repo = MediaSubscriptionsRepository(MediaClient(http) { RequestContext(accessToken = "token") })
+        val repo = MediaSubscriptionsRepository(MediaClient(http) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=token; SID=token")) })
         val page = repo.channelSubscriptions(channel, SubscriptionsFilter.All)
         assertEquals(listOf("selected", "unlinked"), page.items.map { it.id })
         assertTrue(page.items.all { it.channelId == channel.channelId })

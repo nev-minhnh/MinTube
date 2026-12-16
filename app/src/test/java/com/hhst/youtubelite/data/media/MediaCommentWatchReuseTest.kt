@@ -15,7 +15,7 @@ import org.junit.Test
 class MediaCommentWatchReuseTest {
     private val videoId = "abcdefghijk"
     private val target = CommentTarget.Video(videoId)
-    private val context = RequestContext(accountId = "account", accessToken = "access", visitor = "visitor",
+    private val context = RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), visitor = "visitor",
         language = "zh", region = "CN", generation = 7)
 
     private fun client(server: MockWebServer) = MediaClient(OkHttpClient.Builder().addInterceptor { chain ->

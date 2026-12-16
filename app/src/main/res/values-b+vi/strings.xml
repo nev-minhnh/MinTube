@@ -822,4 +822,8 @@
     <string name="update_channel_name">Cập nhật ứng dụng</string>
     <string name="update_notification_title">MinTube %1$s đã sẵn sàng</string>
     <string name="update_notification_text">Chạm để xem thay đổi và cài đặt</string>
+    <string name="sign_in_web_close">Hủy đăng nhập</string>
+    <string name="sign_in_web_explanation">Đăng nhập tài khoản Google của bạn. MinTube chỉ giữ cookie phiên YouTube, được mã hóa trên thiết bị này.</string>
+    <string name="sign_in_web_failed">Không thể xác minh đăng nhập. Hãy kiểm tra kết nối rồi nhấn Tiếp tục lần nữa.</string>
+    <string name="sign_in_web_checking">Đang kiểm tra tài khoản YouTube…</string>
 </resources>

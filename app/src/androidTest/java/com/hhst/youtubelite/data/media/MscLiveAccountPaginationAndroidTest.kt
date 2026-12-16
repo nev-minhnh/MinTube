@@ -40,7 +40,7 @@ class MscLiveAccountPaginationAndroidTest {
             .put("identityExported", false).put("bodyStored", false)
             .put("mapping", "core_browse_with_app_playlist_and_all_subscriptions_id_mapping")
             .put("responseShapeAnalysisOutsideNetworkSample", true)
-        if (!initial.signedIn || initial.accessToken.isNullOrBlank()) {
+        if (!initial.signedIn || initial.webSession == null) {
             output.put("outcome", "oauth_session_required")
             DeviceEvidence.writeJson(FILE_NAME, output.toString(2))
             assumeTrue("The diagnostic requires the existing OAuth session", false)
@@ -50,7 +50,7 @@ class MscLiveAccountPaginationAndroidTest {
             args.getString("liveProxyHost")?.takeIf(String::isNotBlank),
             args.getString("liveProxyPort")?.toIntOrNull() ?: 7890, allowSignedIn = true) {
             MediaSession.freshContext().also { context ->
-                if (!context.signedIn || context.accessToken.isNullOrBlank() || context.ledgerScope() != initialScope)
+                if (!context.signedIn || context.webSession == null || context.ledgerScope() != initialScope)
                     throw MediaException(RequestError(RequestFailure.AUTH, "live_account_profile_changed"))
             }
         }

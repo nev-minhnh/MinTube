@@ -85,26 +85,12 @@ class MediaReadAndroidTest {
         }
     }
 
-    @Test fun nativeDeviceSignInLoadsACodeWithoutAnAccountWrite() {
-        assumeTrue(InstrumentationRegistry.getArguments().getString("network") == "1")
+    @Test fun webSignInOpensGoogleWithoutAnAccountWrite() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         androidx.test.core.app.ActivityScenario.launch<com.hhst.youtubelite.account.SignInActivity>(
-            android.content.Intent(context, com.hhst.youtubelite.account.SignInActivity::class.java)).use { host ->
-            var state: com.hhst.youtubelite.account.domain.SignInUiState? = null
-            val deadline = android.os.SystemClock.elapsedRealtime() + 60_000
-            while (android.os.SystemClock.elapsedRealtime() < deadline) {
-                host.onActivity {
-                    val model = androidx.lifecycle.ViewModelProvider(it)[com.hhst.youtubelite.account.presentation.SignInViewModel::class.java]
-                    state = model.uiState.value
-                }
-                if (state is com.hhst.youtubelite.account.domain.SignInUiState.Ready ||
-                    state is com.hhst.youtubelite.account.domain.SignInUiState.Error) break
-                Thread.sleep(100)
-            }
-            assertTrue("Device sign-in state: $state", state is com.hhst.youtubelite.account.domain.SignInUiState.Ready)
-            val ready = state as com.hhst.youtubelite.account.domain.SignInUiState.Ready
-            assertTrue(ready.userCode.isNotBlank())
-            assertTrue(ready.verificationUrl.startsWith("https://"))
+            android.content.Intent(context, com.hhst.youtubelite.account.SignInActivity::class.java)
+                .putExtra(ContentRepositories.EXTRA_FIXTURE_SCENE, true)).use { host ->
+            host.onActivity { assertTrue(it.currentUrl.orEmpty().startsWith("https://accounts.google.com/")) }
         }
     }
 

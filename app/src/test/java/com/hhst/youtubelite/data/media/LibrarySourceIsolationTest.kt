@@ -1,9 +1,8 @@
 package com.hhst.youtubelite.data.media
 
 import com.hhst.youtubelite.library.domain.HistoryEntry
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccessToken
 import com.liskovsoft.youtubeapi.videoinfo.V2.Account
-import com.liskovsoft.youtubeapi.videoinfo.V2.SignInClient
+import com.liskovsoft.youtubeapi.videoinfo.V2.WebSession
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.async
 import okhttp3.Interceptor
@@ -52,13 +51,10 @@ class LibrarySourceIsolationTest {
     }
 
     @After fun tearDown() {
-        MediaSession.tokenFactory = { initial, client -> com.liskovsoft.youtubeapi.videoinfo.V2.AccountToken(initial, client) }
         MediaSession.initialize(MemoryAuthStore())
     }
 
-    private fun signIn() = MediaSession.completeSignIn(SignInClient("id", "secret", "device"),
-        AccessToken("access", "refresh", 4_000_000_000_000),
-        listOf(Account("owner", "Owner", "owner@example.com", "", selected = true, disabled = false, pageId = null)))
+    private fun signIn() = MediaSession.installForTests(WebSession("SAPISID=test; SID=test", 0), listOf(Account("owner", "Owner", "owner@example.com", "", selected = true, disabled = false, pageId = null)))
 
     private fun repositories(): Triple<MediaLibraryRepository, MediaSaveRepository, MediaPlaylistRepository> {
         val client = MediaClient(OkHttpClient.Builder().addInterceptor(Recording(calls)).build()) { MediaSession.freshContext() }

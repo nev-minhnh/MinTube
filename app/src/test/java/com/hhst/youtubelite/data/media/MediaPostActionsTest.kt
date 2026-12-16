@@ -22,8 +22,8 @@ import java.util.concurrent.atomic.AtomicLong
 
 class MediaPostActionsTest {
     private val identity = PostIdentity("UCauthor", "Ugkx_post")
-    private val native = RequestContext(accountId = "account", accessToken = "oauth", generation = 7)
-    private val web = native.copy(accessToken = null, webSession = WebSession("SAPISID=fixture; SID=fixture"))
+    private val native = RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=oauth; SID=oauth"), generation = 7)
+    private val web = native.copy(webSession = WebSession("SAPISID=fixture; SID=fixture"))
     private fun html(status: String = "INDIFFERENT", id: String = identity.postId, prefix: String = "") = """<script>var ytInitialData = {
       "backstagePostRenderer":{"postId":"$id","authorEndpoint":{"browseEndpoint":{"browseId":"UCauthor"}},
         "contentText":{"simpleText":"Post"},"voteCount":{"simpleText":"10"},"voteStatus":"$status",
@@ -177,7 +177,7 @@ class MediaPostActionsTest {
         val repository = MediaPostRepository(client(context = { native.copy(generation = generation.get()) }) { path, body ->
             if (path.startsWith("/post/")) html(prefix = "${generation.get()}-")
             else { writes += body; """{"status":"STATUS_SUCCEEDED"}""" }
-        }) { it.copy(accessToken = null, webSession = web.webSession) }
+        }) { it.copy(webSession = web.webSession) }
         repository.post(identity)
         generation.incrementAndGet()
         repository.rate(identity, VideoRating.Like, VideoRating.None)
@@ -199,7 +199,7 @@ class MediaPostActionsTest {
         }) { path, _ ->
             if (path.startsWith("/post/")) { reads.incrementAndGet(); html() }
             else """{"status":"STATUS_SUCCEEDED"}"""
-        }) { it.copy(accessToken = null, webSession = web.webSession) }
+        }) { it.copy(webSession = web.webSession) }
         try {
             val old = async(Dispatchers.Default) { runCatching { repository.post(identity) } }
             assertTrue(captured.await(5, TimeUnit.SECONDS))

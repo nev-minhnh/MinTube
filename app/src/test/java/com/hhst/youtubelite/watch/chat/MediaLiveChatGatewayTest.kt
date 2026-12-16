@@ -13,9 +13,9 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MediaLiveChatGatewayTest {
-    private val native = RequestContext(accountId = "owner", accessToken = "oauth", generation = 1)
+    private val native = RequestContext(accountId = "owner", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=oauth; SID=oauth"), generation = 1)
     private fun store() = ChatWebSessionStore(MemoryAuthStore()).apply {
-        save(native, native.copy(accessToken = null, webSession = WebSession("SAPISID=test")))
+        save(native, native.copy(webSession = WebSession("SAPISID=test")))
     }
     private fun gateway(store: ChatWebSessionStore, respond: (Request) -> Pair<Int, String>): MediaLiveChatGateway {
         val http = OkHttpClient.Builder().addInterceptor { chain ->
@@ -70,7 +70,7 @@ class MediaLiveChatGatewayTest {
         try { gateway.send("chat", "params", "hello"); fail() }
         catch (_: ChatAuthorizationRequiredException) { }
         assertTrue(native.signedIn)
-        assertEquals("oauth", native.accessToken)
+        assertEquals("SAPISID=oauth; SID=oauth", native.webSession?.cookies)
         assertEquals(listOf("get_live_chat"), paths)
     }
 }

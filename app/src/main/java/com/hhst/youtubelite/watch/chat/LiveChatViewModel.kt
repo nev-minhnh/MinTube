@@ -11,8 +11,7 @@ import com.hhst.youtubelite.watch.domain.SignInRequiredException
 import com.liskovsoft.youtubeapi.videoinfo.V2.ChatPoller
 import com.liskovsoft.youtubeapi.videoinfo.V2.ChatPage
 import com.liskovsoft.youtubeapi.videoinfo.V2.RequestFailure
-import com.liskovsoft.youtubeapi.videoinfo.V2.sendChatMessage
-import com.liskovsoft.youtubeapi.videoinfo.V2.loadChat
+import com.liskovsoft.youtubeapi.videoinfo.V2.AccountSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -44,33 +43,43 @@ class MediaLiveChatGateway(
 ) : LiveChatGateway {
     override suspend fun listen(key: String, onPage: (ChatPage) -> Unit) {
         var generation: Long? = null
-        ChatPoller(key).use { poller ->
+        // MSC v1.0.1 binds a poller to one session; it is opened with the first read's context.
+        var poller: ChatPoller? = null
+        try {
             while (true) {
                 val page = client.read { context, http ->
                     if (generation != null && generation != context.generation) throw CancellationException("Session changed")
                     generation = context.generation
-                    poller.read(context, http).requireValue()
+                    val active = poller ?: ChatPoller(key, AccountSession(context)).also { poller = it }
+                    active.read(http).requireValue()
                 }
                 onPage(page)
                 if (page.nextKey == null) break
                 kotlinx.coroutines.delay(page.waitMs)
             }
+        } finally {
+            poller?.close()
         }
     }
 
     override suspend fun replay(key: String, positionMs: () -> Long, onPage: (ChatPage) -> Unit) {
         var generation: Long? = null
-        com.liskovsoft.youtubeapi.videoinfo.V2.ChatReplay(key).use { replay ->
+        var replay: com.liskovsoft.youtubeapi.videoinfo.V2.ChatReplay? = null
+        try {
             while (true) {
                 val page = client.read { context, http ->
                     if (generation != null && generation != context.generation) throw CancellationException("Session changed")
                     generation = context.generation
-                    replay.read(positionMs(), context, http).requireValue()
+                    val active = replay ?: com.liskovsoft.youtubeapi.videoinfo.V2.ChatReplay(key, AccountSession(context))
+                        .also { replay = it }
+                    active.read(positionMs(), http).requireValue()
                 }
                 onPage(page)
                 if (page.nextKey == null) break
                 kotlinx.coroutines.delay(REPLAY_POLL_MS)
             }
+        } finally {
+            replay?.close()
         }
     }
 
@@ -79,11 +88,16 @@ class MediaLiveChatGateway(
         try {
             client.write { context, http ->
                 if (!context.signedIn) throw SignInRequiredException()
-                val web = chatSessions?.context(context) ?: throw ChatAuthorizationRequiredException()
+                // Since MSC v1.0.1 the app's own sign-in is a web session, which can post directly;
+                // a separately authorized chat session still wins when one is stored.
+                val web = chatSessions?.context(context) ?: context.takeIf { it.webSession?.signedIn == true }
+                    ?: throw ChatAuthorizationRequiredException()
                 usedWebSession = true
-                val permission = loadChat(continuation, web, http).requireValue()
-                permission.postingRestriction?.takeIf { it.isNotBlank() }?.let { throw ChatPostingRestrictedException(it) }
-                sendChatMessage(permission.sendParams ?: key, text, web, http).requireValue().requireConfirmation()
+                ChatPoller(continuation, AccountSession(web)).use { poller ->
+                    val permission = poller.read(http).requireValue()
+                    permission.postingRestriction?.takeIf { it.isNotBlank() }?.let { throw ChatPostingRestrictedException(it) }
+                    poller.sender(key).requireValue().send(text, http).requireValue().requireConfirmation()
+                }
             }
         } catch (error: MediaException) {
             if (error.failure.kind == RequestFailure.AUTH) {

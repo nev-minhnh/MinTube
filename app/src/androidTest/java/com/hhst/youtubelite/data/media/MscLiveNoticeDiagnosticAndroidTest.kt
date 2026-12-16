@@ -30,13 +30,13 @@ class MscLiveNoticeDiagnosticAndroidTest {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("network") == "1" && args.getString("mscLiveNotice") == "1")
         val initial = MediaSession.snapshot()
-        assumeTrue("The diagnostic requires the existing OAuth account", !initial.accessToken.isNullOrBlank())
+        assumeTrue("The diagnostic requires the existing OAuth account", !initial.webSession == null)
         val initialScope = initial.ledgerScope()
         val probe = MscLiveNetworkProbe(GlobalContext.get().get<OkHttpClient>(),
             args.getString("liveProxyHost")?.takeIf(String::isNotBlank),
             args.getString("liveProxyPort")?.toIntOrNull() ?: 7890, allowSignedIn = true) {
             MediaSession.freshContext().also { context ->
-                if (context.accessToken.isNullOrBlank() || context.ledgerScope() != initialScope)
+                if (context.webSession == null || context.ledgerScope() != initialScope)
                     throw MediaException(RequestError(RequestFailure.AUTH, "live_account_profile_changed"))
             }
         }
@@ -104,7 +104,7 @@ class MscLiveNoticeDiagnosticAndroidTest {
             mapOf("Authorization" to "Bearer test-token", "X-Youtube-Client-Name" to "7"),
             """{"context":{"client":{"clientName":"TVHTML5","clientVersion":"7.0","hl":"en","gl":"GB","visitorData":"test-visitor"},
                 "user":{"onBehalfOfUser":"test-channel"}},"notificationsMenuRequestType":"NOTIFICATIONS_MENU_REQUEST_TYPE_INBOX"}""")
-        val web = withWebPosture(request, RequestContext(accessToken = "test-token", visitor = "test-visitor", region = "GB"))
+        val web = withWebPosture(request, RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test-token; SID=test-token"), visitor = "test-visitor", region = "GB"))
         val body = JSONObject(web.body)
         assertEquals("WEB", body.getJSONObject("context").getJSONObject("client").getString("clientName"))
         assertEquals("GB", body.getJSONObject("context").getJSONObject("client").getString("gl"))

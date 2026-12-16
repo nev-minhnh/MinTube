@@ -324,7 +324,7 @@ class PublicReadOverloadContractTest {
         val artwork = Artwork(listOf(ArtworkVariant("https://example.test/avatar", 88, 88)))
         val post = posts(jsonObject("""{"postRenderer":{"postId":"Ugkx_constructor","contentText":{"simpleText":"Native post"}}}""")!!, null).single()
         val args = listOf<Any?>("video", "video", "Title", "Author", "thumbnail", "2:00", "UCauthor", "PLlist", "params", endpoint,
-            listOf(action), 12L, 50, true, "player-params", "author-photo", "100 views", "Yesterday", "5 videos", menu, true, artwork, post)
+            listOf(action), 12L, 50, true, "player-params", "author-photo", "100 views", "Yesterday", "5 videos", menu, true, artwork, post, true)
         val invokedShapes = mutableSetOf<Int>()
         javaConstructors(MediaItem::class.java, args) { size, item ->
             invokedShapes += size
@@ -342,8 +342,9 @@ class PublicReadOverloadContractTest {
             assertEquals(if (size >= 22) artwork else null, item.authorArtwork)
             assertEquals(if (size >= 23) post else null, item.post)
             if (size >= 23) assertEquals("https://www.youtube.com/post/Ugkx_constructor", item.post!!.permalink)
+            assertEquals(size >= 24, item.membersOnly) // MinTube
         }
-        assertTrue(invokedShapes.containsAll(listOf(22, 23)))
+        assertTrue(invokedShapes.containsAll(listOf(22, 23, 24)))
         val item = searchPage("""{"videoRenderer":{"videoId":"video","title":{"simpleText":"Title"}}}""").items.single()
         javaConstructors(MediaGroup::class.java, listOf("Group", listOf(item), "next", listOf(action))) { size, group ->
             assertEquals("Group", group.title); assertEquals(listOf(item), group.items); assertEquals("next", group.nextKey)

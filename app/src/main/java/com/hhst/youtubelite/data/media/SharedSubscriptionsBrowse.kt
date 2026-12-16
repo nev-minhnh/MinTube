@@ -19,7 +19,7 @@ internal class SharedSubscriptionsBrowse(private val now: () -> Long) {
     private var pending: Pending? = null
 
     fun acquire(consumer: Consumer, context: RequestContext): Ticket {
-        val key = Key(context.accountId, context.accessToken, context.onBehalfOfUser, context.generation,
+        val key = Key(context.accountId, null, context.onBehalfOfUser, context.generation,
             context.visitor, context.language, context.region)
         val owner: Boolean
         val request: Pending

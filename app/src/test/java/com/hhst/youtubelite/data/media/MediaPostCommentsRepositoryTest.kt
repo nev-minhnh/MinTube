@@ -44,7 +44,7 @@ class MediaPostCommentsRepositoryTest {
             }
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("fixture")
                 .body(text.toResponseBody()).build()
-        }.build()) { RequestContext(accessToken = "oauth", generation = 7) }
+        }.build()) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=oauth; SID=oauth"), generation = 7) }
         val repository = MediaCommentsRepository(client)
         val target = CommentTarget.Post(PostIdentity("", "Ugkx_post"))
         val page = repository.comments(target, CommentSort.Newest, null)
