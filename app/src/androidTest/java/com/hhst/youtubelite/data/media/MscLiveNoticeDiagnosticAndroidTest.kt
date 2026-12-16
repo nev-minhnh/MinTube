@@ -30,7 +30,7 @@ class MscLiveNoticeDiagnosticAndroidTest {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("network") == "1" && args.getString("mscLiveNotice") == "1")
         val initial = MediaSession.snapshot()
-        assumeTrue("The diagnostic requires the existing OAuth account", !initial.webSession == null)
+        assumeTrue("The diagnostic requires a signed-in account", initial.webSession != null)
         val initialScope = initial.ledgerScope()
         val probe = MscLiveNetworkProbe(GlobalContext.get().get<OkHttpClient>(),
             args.getString("liveProxyHost")?.takeIf(String::isNotBlank),

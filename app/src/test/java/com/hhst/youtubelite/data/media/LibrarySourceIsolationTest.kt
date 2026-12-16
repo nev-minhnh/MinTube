@@ -136,7 +136,7 @@ class LibrarySourceIsolationTest {
         library.setHistoryPaused(false)
         assertEquals("no server call may fire while the app is anonymous", before, calls.size)
         assertEquals(listOf("seed"), local.playlist(LocalLibraryStore.WATCH_LATER)!!.entries.map { it.videoId })
-        assertEquals("refresh", sessionStore.read(MediaSession.KEY_REFRESH_TOKEN))
+        assertEquals("SAPISID=test; SID=test", sessionStore.read(MediaSession.KEY_WEB_COOKIES))
         MediaSession.setAnonymousMode(false)
         saves.saveWatchLater("srv-video")
         assertTrue(calls.size > before)
