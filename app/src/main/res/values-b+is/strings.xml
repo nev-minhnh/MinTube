@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Hætta við innskráningu</string>
+    <string name="sign_in_web_explanation">Skráðu þig inn á Google-reikninginn þinn. MinTube geymir aðeins vafrakökur YouTube-lotunnar, dulkóðaðar í þessu tæki.</string>
+    <string name="sign_in_web_failed">Ekki tókst að staðfesta innskráninguna. Athugaðu tenginguna og ýttu aftur á Halda áfram.</string>
+    <string name="sign_in_web_checking">Athugar YouTube-reikninginn þinn…</string>
+    <string name="channel_members_only">Aðeins fyrir meðlimi</string>
 </resources>

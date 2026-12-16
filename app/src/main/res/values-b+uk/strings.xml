@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Скасувати вхід</string>
+    <string name="sign_in_web_explanation">Увійдіть в обліковий запис Google. MinTube зберігає лише файли cookie сеансу YouTube, зашифровані на цьому пристрої.</string>
+    <string name="sign_in_web_failed">Не вдалося підтвердити вхід. Перевірте з’єднання й знову натисніть «Продовжити».</string>
+    <string name="sign_in_web_checking">Перевірка облікового запису YouTube…</string>
+    <string name="channel_members_only">Лише для учасників</string>
 </resources>

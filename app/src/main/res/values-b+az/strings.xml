@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Girişi ləğv et</string>
+    <string name="sign_in_web_explanation">Google hesabınıza daxil olun. MinTube yalnız YouTube sessiya kukilərini bu cihazda şifrələnmiş saxlayır.</string>
+    <string name="sign_in_web_failed">Girişi təsdiqləmək mümkün olmadı. Bağlantını yoxlayın, sonra yenidən Davam et düyməsinə toxunun.</string>
+    <string name="sign_in_web_checking">YouTube hesabınız yoxlanılır…</string>
+    <string name="channel_members_only">Yalnız üzvlər üçün</string>
 </resources>

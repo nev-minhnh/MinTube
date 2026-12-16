@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Anmeldung abbrechen</string>
+    <string name="sign_in_web_explanation">Melde dich in deinem Google-Konto an. MinTube speichert nur die Cookies der YouTube-Sitzung, verschlüsselt auf diesem Gerät.</string>
+    <string name="sign_in_web_failed">Die Anmeldung konnte nicht bestätigt werden. Prüfe die Verbindung und tippe noch einmal auf Weiter.</string>
+    <string name="sign_in_web_checking">YouTube-Konto wird geprüft…</string>
+    <string name="channel_members_only">Nur für Mitglieder</string>
 </resources>

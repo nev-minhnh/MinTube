@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Inloggen annuleren</string>
+    <string name="sign_in_web_explanation">Log in op je Google-account. MinTube bewaart alleen de cookies van de YouTube-sessie, versleuteld op dit apparaat.</string>
+    <string name="sign_in_web_failed">Kan inloggen niet verifiëren. Controleer je verbinding en tik nogmaals op Doorgaan.</string>
+    <string name="sign_in_web_checking">Je YouTube-account controleren…</string>
+    <string name="channel_members_only">Alleen voor leden</string>
 </resources>

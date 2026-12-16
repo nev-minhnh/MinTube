@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Ακύρωση σύνδεσης</string>
+    <string name="sign_in_web_explanation">Συνδεθείτε στον λογαριασμό σας Google. Το MinTube κρατά μόνο τα cookie της συνεδρίας YouTube, κρυπτογραφημένα σε αυτήν τη συσκευή.</string>
+    <string name="sign_in_web_failed">Δεν ήταν δυνατή η επαλήθευση της σύνδεσης. Ελέγξτε τη σύνδεση και πατήστε ξανά Συνέχεια.</string>
+    <string name="sign_in_web_checking">Έλεγχος του λογαριασμού YouTube…</string>
+    <string name="channel_members_only">Μόνο για μέλη</string>
 </resources>

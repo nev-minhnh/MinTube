@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">පුරනය අවලංගු කරන්න</string>
+    <string name="sign_in_web_explanation">ඔබේ Google ගිණුමට පුරන්න. MinTube YouTube සැසි කුකී පමණක් මෙම උපාංගයේ සංකේතනය කර තබා ගනී.</string>
+    <string name="sign_in_web_failed">පුරනය තහවුරු කළ නොහැකි විය. සම්බන්ධතාවය පරීක්ෂා කර නැවත ඉදිරියට තට්ටු කරන්න.</string>
+    <string name="sign_in_web_checking">ඔබේ YouTube ගිණුම පරීක්ෂා කරමින්…</string>
+    <string name="channel_members_only">සාමාජිකයින්ට පමණි</string>
 </resources>

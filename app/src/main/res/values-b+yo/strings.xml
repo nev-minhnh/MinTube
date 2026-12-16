@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Fagilé ìwọlé</string>
+    <string name="sign_in_web_explanation">Wọlé sí àkáǹtì Google rẹ. MinTube ń tọ́jú kúkì ìgbà YouTube nìkan, tí a ti fi kóòdù pa mọ́ lórí ẹ̀rọ yìí.</string>
+    <string name="sign_in_web_failed">A kò lè jẹ́rìí ìwọlé. Ṣàyẹ̀wò ìsopọ̀ rẹ, lẹ́yìn náà tẹ Tẹ̀síwájú lẹ́ẹ̀kan sí i.</string>
+    <string name="sign_in_web_checking">À ń ṣàyẹ̀wò àkáǹtì YouTube rẹ…</string>
+    <string name="channel_members_only">Àwọn ọmọ ẹgbẹ́ nìkan</string>
 </resources>

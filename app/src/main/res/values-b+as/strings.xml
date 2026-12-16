@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">ছাইন ইন বাতিল কৰক</string>
+    <string name="sign_in_web_explanation">আপোনাৰ Google একাউণ্টত ছাইন ইন কৰক। MinTube-এ কেৱল YouTube ছেছনৰ কুকিসমূহ এই ডিভাইচত এনক্ৰিপ্ট কৰি ৰাখে।</string>
+    <string name="sign_in_web_failed">ছাইন ইন সত্যাপন কৰিব পৰা নগ\'ল। সংযোগ পৰীক্ষা কৰক, তাৰ পিছত পুনৰ অব্যাহত ৰাখক টিপক।</string>
+    <string name="sign_in_web_checking">আপোনাৰ YouTube একাউণ্ট পৰীক্ষা কৰি আছে…</string>
+    <string name="channel_members_only">কেৱল সদস্যৰ বাবে</string>
 </resources>

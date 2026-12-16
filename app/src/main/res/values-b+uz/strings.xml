@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Kirishni bekor qilish</string>
+    <string name="sign_in_web_explanation">Google hisobingizga kiring. MinTube faqat YouTube seans cookie fayllarini shu qurilmada shifrlangan holda saqlaydi.</string>
+    <string name="sign_in_web_failed">Kirishni tasdiqlab bo‘lmadi. Ulanishni tekshiring, so‘ng yana Davom etish tugmasini bosing.</string>
+    <string name="sign_in_web_checking">YouTube hisobingiz tekshirilmoqda…</string>
+    <string name="channel_members_only">Faqat a’zolar uchun</string>
 </resources>

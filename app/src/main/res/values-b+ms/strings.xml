@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Batalkan log masuk</string>
+    <string name="sign_in_web_explanation">Log masuk ke akaun Google anda. MinTube hanya menyimpan kuki sesi YouTube, disulitkan pada peranti ini.</string>
+    <string name="sign_in_web_failed">Tidak dapat mengesahkan log masuk. Semak sambungan, kemudian ketik Teruskan sekali lagi.</string>
+    <string name="sign_in_web_checking">Menyemak akaun YouTube anda…</string>
+    <string name="channel_members_only">Ahli sahaja</string>
 </resources>

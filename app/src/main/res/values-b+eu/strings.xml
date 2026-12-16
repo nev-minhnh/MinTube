@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Utzi saioa hasteari</string>
+    <string name="sign_in_web_explanation">Hasi saioa Google-eko kontuan. MinTube-k YouTube-ko saioaren cookieak soilik gordetzen ditu, gailu honetan enkriptatuta.</string>
+    <string name="sign_in_web_failed">Ezin izan da saio-hasiera egiaztatu. Begiratu konexioa eta sakatu Egin aurrera berriro.</string>
+    <string name="sign_in_web_checking">YouTube-ko kontua egiaztatzen…</string>
+    <string name="channel_members_only">Kideentzat soilik</string>
 </resources>

@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Cealaigh síniú isteach</string>
+    <string name="sign_in_web_explanation">Sínigh isteach i do chuntas Google. Ní choinníonn MinTube ach fianáin sheisiún YouTube, criptithe ar an ngléas seo.</string>
+    <string name="sign_in_web_failed">Níorbh fhéidir an síniú isteach a fhíorú. Seiceáil do nasc, ansin tapáil Lean ar aghaidh arís.</string>
+    <string name="sign_in_web_checking">Do chuntas YouTube á sheiceáil…</string>
+    <string name="channel_members_only">Do bhaill amháin</string>
 </resources>

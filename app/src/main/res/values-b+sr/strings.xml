@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Откажи пријављивање</string>
+    <string name="sign_in_web_explanation">Пријавите се на Google налог. MinTube чува само колачиће YouTube сесије, шифроване на овом уређају.</string>
+    <string name="sign_in_web_failed">Пријављивање није потврђено. Проверите везу, па поново додирните Настави.</string>
+    <string name="sign_in_web_checking">Проверава се YouTube налог…</string>
+    <string name="channel_members_only">Само за чланове</string>
 </resources>

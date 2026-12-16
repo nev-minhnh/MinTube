@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Peruuta kirjautuminen</string>
+    <string name="sign_in_web_explanation">Kirjaudu Google-tilillesi. MinTube säilyttää vain YouTube-istunnon evästeet salattuina tällä laitteella.</string>
+    <string name="sign_in_web_failed">Kirjautumista ei voitu vahvistaa. Tarkista yhteys ja napauta Jatka uudelleen.</string>
+    <string name="sign_in_web_checking">Tarkistetaan YouTube-tiliä…</string>
+    <string name="channel_members_only">Vain jäsenille</string>
 </resources>

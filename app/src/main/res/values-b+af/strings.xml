@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Kanselleer aanmelding</string>
+    <string name="sign_in_web_explanation">Meld aan by jou Google-rekening. MinTube hou net die YouTube-sessiekoekies, geënkripteer op hierdie toestel.</string>
+    <string name="sign_in_web_failed">Kon nie die aanmelding verifieer nie. Gaan jou verbinding na en tik dan weer op Gaan voort.</string>
+    <string name="sign_in_web_checking">Gaan jou YouTube-rekening na…</string>
+    <string name="channel_members_only">Slegs lede</string>
 </resources>

@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Anulo identifikimin</string>
+    <string name="sign_in_web_explanation">Identifikohu në llogarinë tënde të Google. MinTube ruan vetëm kukit e sesionit të YouTube, të enkriptuara në këtë pajisje.</string>
+    <string name="sign_in_web_failed">Identifikimi nuk u verifikua. Kontrollo lidhjen dhe trokit sërish te Vazhdo.</string>
+    <string name="sign_in_web_checking">Po kontrollohet llogaria e YouTube…</string>
+    <string name="channel_members_only">Vetëm për anëtarët</string>
 </resources>

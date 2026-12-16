@@ -18,9 +18,9 @@ class SearchSuggestionsJsonpTest {
         override fun execute(request: HttpRequest) = HttpReply(200, body, emptyMap())
     }
 
-    @Test fun libraryAloneRejectsTheJsonpBody() {
-        // Documents the root cause: without the unwrap the read fails and degrades to no rows.
-        assertTrue(loadSearchSuggestions("how to", RequestContext(), replying(jsonp)).value.isNullOrEmpty())
+    @Test fun libraryAloneNowAcceptsTheJsonpBody() {
+        // MSC v1.0.1 unwraps JSONP itself; the app-side unwrap stays as a harmless guard.
+        assertEquals(listOf("how to tie a tie", "how to draw"), loadSearchSuggestions("how to", RequestContext(), replying(jsonp)).value)
     }
 
     @Test fun unwrappedJsonpYieldsServerSuggestions() {

@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Atšaukti prisijungimą</string>
+    <string name="sign_in_web_explanation">Prisijunkite prie „Google“ paskyros. „MinTube“ saugo tik „YouTube“ seanso slapukus, šifruotus šiame įrenginyje.</string>
+    <string name="sign_in_web_failed">Nepavyko patvirtinti prisijungimo. Patikrinkite ryšį ir vėl palieskite Tęsti.</string>
+    <string name="sign_in_web_checking">Tikrinama „YouTube“ paskyra…</string>
+    <string name="channel_members_only">Tik nariams</string>
 </resources>

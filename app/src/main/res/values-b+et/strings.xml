@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Tühista sisselogimine</string>
+    <string name="sign_in_web_explanation">Logi sisse oma Google\'i kontole. MinTube hoiab ainult YouTube\'i seansi küpsiseid, krüpteerituna selles seadmes.</string>
+    <string name="sign_in_web_failed">Sisselogimist ei õnnestunud kinnitada. Kontrolli ühendust ja puuduta uuesti Jätka.</string>
+    <string name="sign_in_web_checking">YouTube\'i konto kontrollimine…</string>
+    <string name="channel_members_only">Ainult liikmetele</string>
 </resources>

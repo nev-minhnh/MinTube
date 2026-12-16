@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Avbryt pålogging</string>
+    <string name="sign_in_web_explanation">Logg på Google-kontoen din. MinTube lagrer bare informasjonskapslene for YouTube-økten, kryptert på denne enheten.</string>
+    <string name="sign_in_web_failed">Kunne ikke bekrefte påloggingen. Sjekk tilkoblingen, og trykk på Fortsett igjen.</string>
+    <string name="sign_in_web_checking">Sjekker YouTube-kontoen din…</string>
+    <string name="channel_members_only">Bare for medlemmer</string>
 </resources>

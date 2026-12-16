@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">إلغاء تسجيل الدخول</string>
+    <string name="sign_in_web_explanation">سجّل الدخول إلى حساب Google. يحتفظ MinTube فقط بملفات تعريف ارتباط جلسة YouTube، مشفّرة على هذا الجهاز.</string>
+    <string name="sign_in_web_failed">تعذّر التحقق من تسجيل الدخول. تحقّق من الاتصال، ثم انقر على متابعة مرة أخرى.</string>
+    <string name="sign_in_web_checking">جارٍ التحقق من حساب YouTube…</string>
+    <string name="channel_members_only">للأعضاء فقط</string>
 </resources>

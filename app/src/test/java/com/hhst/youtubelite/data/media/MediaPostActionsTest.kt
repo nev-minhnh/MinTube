@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 class MediaPostActionsTest {
     private val identity = PostIdentity("UCauthor", "Ugkx_post")
-    private val native = RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=oauth; SID=oauth"), generation = 7)
+    private val native = RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fixture; SID=fixture"), generation = 7)
     private val web = native.copy(webSession = WebSession("SAPISID=fixture; SID=fixture"))
     private fun html(status: String = "INDIFFERENT", id: String = identity.postId, prefix: String = "") = """<script>var ytInitialData = {
       "backstagePostRenderer":{"postId":"$id","authorEndpoint":{"browseEndpoint":{"browseId":"UCauthor"}},

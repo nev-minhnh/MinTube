@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">ביטול הכניסה</string>
+    <string name="sign_in_web_explanation">יש להיכנס לחשבון Google. ‏MinTube שומרת רק את קובצי ה-Cookie של הסשן ב-YouTube, מוצפנים במכשיר הזה.</string>
+    <string name="sign_in_web_failed">לא ניתן לאמת את הכניסה. יש לבדוק את החיבור ולהקיש שוב על המשך.</string>
+    <string name="sign_in_web_checking">החשבון ב-YouTube נבדק…</string>
+    <string name="channel_members_only">לחברי מועדון בלבד</string>
 </resources>

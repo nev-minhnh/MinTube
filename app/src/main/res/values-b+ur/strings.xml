@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">سائن ان منسوخ کریں</string>
+    <string name="sign_in_web_explanation">اپنے Google اکاؤنٹ میں سائن ان کریں۔ MinTube صرف YouTube سیشن کی کوکیز اس آلے پر خفیہ کر کے رکھتا ہے۔</string>
+    <string name="sign_in_web_failed">سائن ان کی تصدیق نہیں ہو سکی۔ کنکشن چیک کریں، پھر دوبارہ جاری رکھیں پر تھپتھپائیں۔</string>
+    <string name="sign_in_web_checking">آپ کا YouTube اکاؤنٹ چیک ہو رہا ہے…</string>
+    <string name="channel_members_only">صرف اراکین کے لیے</string>
 </resources>

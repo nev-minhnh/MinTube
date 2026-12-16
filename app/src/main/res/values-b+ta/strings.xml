@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">உள்நுழைவை ரத்துசெய்</string>
+    <string name="sign_in_web_explanation">உங்கள் Google கணக்கில் உள்நுழையவும். MinTube YouTube அமர்வு குக்கீகளை மட்டும் இந்தச் சாதனத்தில் மறையாக்கி வைத்திருக்கும்.</string>
+    <string name="sign_in_web_failed">உள்நுழைவைச் சரிபார்க்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் தொடர்க என்பதைத் தட்டவும்.</string>
+    <string name="sign_in_web_checking">உங்கள் YouTube கணக்கைச் சரிபார்க்கிறது…</string>
+    <string name="channel_members_only">உறுப்பினர்களுக்கு மட்டும்</string>
 </resources>

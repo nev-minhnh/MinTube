@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Bolaykeun asup</string>
+    <string name="sign_in_web_explanation">Asup ka akun Google anjeun. MinTube ngan ukur nyimpen cookie sési YouTube, diénkripsi dina alat ieu.</string>
+    <string name="sign_in_web_failed">Teu bisa marios asup. Pariksa sambungan, teras ketok Teraskeun deui.</string>
+    <string name="sign_in_web_checking">Mariksa akun YouTube anjeun…</string>
+    <string name="channel_members_only">Ngan pikeun anggota</string>
 </resources>

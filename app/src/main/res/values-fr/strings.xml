@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Annuler la connexion</string>
+    <string name="sign_in_web_explanation">Connectez-vous à votre compte Google. MinTube ne conserve que les cookies de la session YouTube, chiffrés sur cet appareil.</string>
+    <string name="sign_in_web_failed">Impossible de vérifier la connexion. Vérifiez votre connexion réseau, puis appuyez de nouveau sur Continuer.</string>
+    <string name="sign_in_web_checking">Vérification de votre compte YouTube…</string>
+    <string name="channel_members_only">Réservé aux membres</string>
 </resources>

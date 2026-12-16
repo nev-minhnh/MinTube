@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Batalkan login</string>
+    <string name="sign_in_web_explanation">Login ke Akun Google Anda. MinTube hanya menyimpan cookie sesi YouTube, dienkripsi di perangkat ini.</string>
+    <string name="sign_in_web_failed">Tidak dapat memverifikasi login. Periksa koneksi, lalu ketuk Lanjutkan lagi.</string>
+    <string name="sign_in_web_checking">Memeriksa akun YouTube Anda…</string>
+    <string name="channel_members_only">Khusus anggota</string>
 </resources>

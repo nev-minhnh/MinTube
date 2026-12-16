@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Avbryt inloggning</string>
+    <string name="sign_in_web_explanation">Logga in på ditt Google-konto. MinTube sparar bara YouTube-sessionens cookies, krypterade på den här enheten.</string>
+    <string name="sign_in_web_failed">Det gick inte att verifiera inloggningen. Kontrollera anslutningen och tryck på Fortsätt igen.</string>
+    <string name="sign_in_web_checking">Kontrollerar ditt YouTube-konto…</string>
+    <string name="channel_members_only">Endast för medlemmar</string>
 </resources>

@@ -824,4 +824,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">取消登入</string>
+    <string name="sign_in_web_explanation">登入你的 Google 帳戶。MinTube 只會儲存 YouTube 工作階段 Cookie，並在此裝置上加密。</string>
+    <string name="sign_in_web_failed">無法驗證登入。請檢查網絡連線，然後再次輕按「繼續」。</string>
+    <string name="sign_in_web_checking">正在檢查你的 YouTube 帳戶…</string>
+    <string name="channel_members_only">只限會員</string>
 </resources>

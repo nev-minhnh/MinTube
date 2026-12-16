@@ -25,7 +25,7 @@ class MediaHistoryRecoveryTest {
                 state(reads.incrementAndGet() >= 2)
             } else { writes.incrementAndGet(); """{"responseContext":{}}""" }
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("test").body(body.toResponseBody()).build()
-        }.build()) { RequestContext("primary", "access", generation = 7) }
+        }.build()) { RequestContext("primary", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) }
         MediaLibraryRepository(client).setHistoryPaused(true)
         assertEquals(1, writes.get())
         assertEquals(2, reads.get())
@@ -40,7 +40,7 @@ class MediaHistoryRecoveryTest {
                 reads.incrementAndGet(); state(false)
             } else if (writes.incrementAndGet() == 1) """{"responseContext":{}}""" else """{"success":true}"""
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("test").body(body.toResponseBody()).build()
-        }.build()) { RequestContext("primary", "access", generation = 7) }
+        }.build()) { RequestContext("primary", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) }
         MediaLibraryRepository(client).setHistoryPaused(true)
         assertEquals(2, writes.get())
         assertEquals(2, reads.get())
@@ -55,7 +55,7 @@ class MediaHistoryRecoveryTest {
                 reads.incrementAndGet(); """{"contents":[]}"""
             } else { writes.incrementAndGet(); """{"responseContext":{}}""" }
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("test").body(body.toResponseBody()).build()
-        }.build()) { RequestContext("primary", "access", generation = 7) }
+        }.build()) { RequestContext("primary", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) }
         assertTrue(runCatching { MediaLibraryRepository(client).setHistoryPaused(true) }.exceptionOrNull() is UnconfirmedActionException)
         assertEquals(1, writes.get())
         assertEquals(2, reads.get())

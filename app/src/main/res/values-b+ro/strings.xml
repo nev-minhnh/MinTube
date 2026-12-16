@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Anulează conectarea</string>
+    <string name="sign_in_web_explanation">Conectează-te la contul Google. MinTube păstrează doar cookie-urile sesiunii YouTube, criptate pe acest dispozitiv.</string>
+    <string name="sign_in_web_failed">Conectarea nu a putut fi verificată. Verifică conexiunea, apoi atinge din nou Continuă.</string>
+    <string name="sign_in_web_checking">Se verifică contul YouTube…</string>
+    <string name="channel_members_only">Doar pentru membri</string>
 </resources>

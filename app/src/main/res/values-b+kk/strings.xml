@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Кіруден бас тарту</string>
+    <string name="sign_in_web_explanation">Google аккаунтыңызға кіріңіз. MinTube тек YouTube сеансының cookie файлдарын осы құрылғыда шифрланған күйде сақтайды.</string>
+    <string name="sign_in_web_failed">Кіруді растау мүмкін болмады. Байланысты тексеріп, «Жалғастыру» түймесін қайта түртіңіз.</string>
+    <string name="sign_in_web_checking">YouTube аккаунты тексерілуде…</string>
+    <string name="channel_members_only">Тек мүшелерге</string>
 </resources>

@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">መግባትን ሰርዝ</string>
+    <string name="sign_in_web_explanation">ወደ Google መለያዎ ይግቡ። MinTube የYouTube ክፍለ-ጊዜ ኩኪዎችን ብቻ በዚህ መሣሪያ ላይ በምስጠራ ያስቀምጣል።</string>
+    <string name="sign_in_web_failed">መግባቱን ማረጋገጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ፣ ከዚያ ቀጥል የሚለውን እንደገና መታ ያድርጉ።</string>
+    <string name="sign_in_web_checking">የYouTube መለያዎን በማረጋገጥ ላይ…</string>
+    <string name="channel_members_only">ለአባላት ብቻ</string>
 </resources>

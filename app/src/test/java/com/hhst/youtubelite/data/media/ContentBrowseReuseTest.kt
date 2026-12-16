@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 class ContentBrowseReuseTest {
-    private val identity = RequestContext("account", "token", generation = 7)
+    private val identity = RequestContext("account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=token; SID=token"), generation = 7)
     private val subscriptionBody = """{"contents":{"twoColumnBrowseResultsRenderer":{"tabs":[
         {"tabRenderer":{"title":"Ada","endpoint":{"browseEndpoint":{"browseId":"UCada","params":"channel-filter"}},
         "presentationStyle":{"style":"NEW_CONTENT"}}}]}},

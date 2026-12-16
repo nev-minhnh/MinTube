@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Cancelar inicio de sesión</string>
+    <string name="sign_in_web_explanation">Inicia sesión na túa conta de Google. MinTube só garda as cookies da sesión de YouTube, cifradas neste dispositivo.</string>
+    <string name="sign_in_web_failed">Non se puido verificar o inicio de sesión. Comproba a conexión e toca Continuar de novo.</string>
+    <string name="sign_in_web_checking">Comprobando a túa conta de YouTube…</string>
+    <string name="channel_members_only">Só para membros</string>
 </resources>

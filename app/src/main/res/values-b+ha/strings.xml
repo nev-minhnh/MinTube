@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Soke shiga</string>
+    <string name="sign_in_web_explanation">Shiga asusun Google ɗinka. MinTube yana adana kukis na zaman YouTube kawai, a ɓoye a wannan na\'urar.</string>
+    <string name="sign_in_web_failed">Ba a iya tabbatar da shigar ba. Duba haɗinka, sannan ka sake taɓa Ci gaba.</string>
+    <string name="sign_in_web_checking">Ana duba asusun YouTube ɗinka…</string>
+    <string name="channel_members_only">Membobi kawai</string>
 </resources>

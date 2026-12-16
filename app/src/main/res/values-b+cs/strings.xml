@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Zrušit přihlášení</string>
+    <string name="sign_in_web_explanation">Přihlaste se ke svému účtu Google. MinTube uchovává jen soubory cookie relace YouTube, šifrované v tomto zařízení.</string>
+    <string name="sign_in_web_failed">Přihlášení se nepodařilo ověřit. Zkontrolujte připojení a znovu klepněte na Pokračovat.</string>
+    <string name="sign_in_web_checking">Kontrola účtu YouTube…</string>
+    <string name="channel_members_only">Jen pro členy</string>
 </resources>

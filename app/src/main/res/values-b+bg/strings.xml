@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Отказ от влизането</string>
+    <string name="sign_in_web_explanation">Влезте в профила си в Google. MinTube пази само бисквитките на сесията в YouTube, шифровани на това устройство.</string>
+    <string name="sign_in_web_failed">Влизането не можа да бъде потвърдено. Проверете връзката и докоснете „Напред“ отново.</string>
+    <string name="sign_in_web_checking">Проверява се профилът ви в YouTube…</string>
+    <string name="channel_members_only">Само за членове</string>
 </resources>

@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Cancel·la l\'inici de sessió</string>
+    <string name="sign_in_web_explanation">Inicia la sessió al teu compte de Google. MinTube només desa les galetes de sessió de YouTube, xifrades en aquest dispositiu.</string>
+    <string name="sign_in_web_failed">No s\'ha pogut verificar l\'inici de sessió. Comprova la connexió i torna a tocar Continua.</string>
+    <string name="sign_in_web_checking">S\'està comprovant el compte de YouTube…</string>
+    <string name="channel_members_only">Només per a membres</string>
 </resources>

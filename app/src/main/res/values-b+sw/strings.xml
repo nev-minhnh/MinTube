@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Ghairi kuingia</string>
+    <string name="sign_in_web_explanation">Ingia katika akaunti yako ya Google. MinTube huhifadhi vidakuzi vya kipindi cha YouTube pekee, vilivyosimbwa kwenye kifaa hiki.</string>
+    <string name="sign_in_web_failed">Imeshindwa kuthibitisha kuingia. Angalia muunganisho, kisha uguse Endelea tena.</string>
+    <string name="sign_in_web_checking">Inakagua akaunti yako ya YouTube…</string>
+    <string name="channel_members_only">Wanachama pekee</string>
 </resources>

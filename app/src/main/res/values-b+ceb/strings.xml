@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Kanselaha ang pag-sign in</string>
+    <string name="sign_in_web_explanation">Pag-sign in sa imong Google account. Ang MinTube nagtipig lang sa YouTube session cookies, naka-encrypt niining device.</string>
+    <string name="sign_in_web_failed">Wala ma-verify ang pag-sign in. Susiha ang koneksyon, unya i-tap pag-usab ang Padayon.</string>
+    <string name="sign_in_web_checking">Gisusi ang imong YouTube account…</string>
+    <string name="channel_members_only">Para sa mga miyembro lang</string>
 </resources>

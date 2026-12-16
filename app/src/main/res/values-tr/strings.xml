@@ -820,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">Oturum açmayı iptal et</string>
+    <string name="sign_in_web_explanation">Google hesabınızda oturum açın. MinTube yalnızca YouTube oturum çerezlerini bu cihazda şifrelenmiş olarak saklar.</string>
+    <string name="sign_in_web_failed">Oturum açma doğrulanamadı. Bağlantınızı kontrol edip Devam\'a tekrar dokunun.</string>
+    <string name="sign_in_web_checking">YouTube hesabınız kontrol ediliyor…</string>
+    <string name="channel_members_only">Yalnızca üyelere özel</string>
 </resources>
