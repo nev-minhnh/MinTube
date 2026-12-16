@@ -109,6 +109,20 @@ class PublishedAgeTest {
         assertEquals(168L, parse("7 days ago")?.hours)
     }
 
+    /** Owner rule (v1.0.17): an exact age reads in years, months and days, largest first (365-day year, 30-day month). */
+    @Test fun exactAgesSplitIntoYearsMonthsAndDays() {
+        assertEquals(Triple(0, 4, 8), PublishedAges.compoundParts(128))
+        assertEquals(Triple(1, 0, 4), PublishedAges.compoundParts(369))
+        assertEquals(Triple(0, 0, 13), PublishedAges.compoundParts(13))
+        assertEquals(Triple(0, 1, 0), PublishedAges.compoundParts(30))
+        assertEquals(Triple(1, 1, 5), PublishedAges.compoundParts(400))
+        assertEquals(Triple(2, 0, 0), PublishedAges.compoundParts(730))
+        // Real dates carry their exact day count; YouTube's rounded text does not.
+        assertEquals(5L, parse("2026-11-18")?.exactDays)
+        assertEquals(399L, parse("October 20, 2025")?.exactDays)
+        assertEquals(null, parse("4 months ago")?.exactDays)
+    }
+
     @Test fun futureAndGarbage() {
         for (raw in listOf("2026-11-24T00:00:00Z", "2027-01-01", "Dec 31, 2026", null, "", "   ", "LIVE",
             "Scheduled for 11/25/26", "1.2M views", "Premieres in 2 hours", "5 days", "ago", "0 days ago", "not a date"))
