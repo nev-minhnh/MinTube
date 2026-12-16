@@ -17,7 +17,7 @@ class ChatWebSessionStore(private val store: AuthStore) {
         if (fields.size != 6 || fields[0] != native.accountId || fields[1] != native.onBehalfOfUser.orEmpty()) return null
         val session = WebSession(fields[2], fields[3].toInt())
         if (!session.signedIn) return null
-        native.copy(accessToken = null, webSession = session,
+        native.copy(webSession = session,
             onBehalfOfUser = fields[4].ifBlank { null }, visitor = fields[5].ifBlank { null }, visitorCookie = null)
     }.getOrNull()
 

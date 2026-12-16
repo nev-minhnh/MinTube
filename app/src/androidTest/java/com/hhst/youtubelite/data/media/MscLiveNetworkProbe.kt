@@ -115,7 +115,7 @@ class MscLiveNetworkProbe(
         try {
             context().also {
                 check(it.webSession == null && anonymousCookies(it.visitorCookie) && (allowSignedIn ||
-                    !it.signedIn && it.accountId == null && it.accessToken == null && it.onBehalfOfUser == null)) {
+                    !it.signedIn && it.accountId == null && it.webSession == null && it.onBehalfOfUser == null)) {
                     "live_probe_anonymous_identity_required"
                 }
                 sample?.let { sample -> synchronized(sample) { sample.profiles.add(if (it.signedIn) "oauth" else "anonymous") } }

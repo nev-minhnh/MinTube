@@ -48,7 +48,7 @@ class ContentRegionScopeTest {
     }
 
     @Test fun sessionContextsKeepTheLanguageButNeverTheRegionOverride() {
-        assertEquals("VN", ContentLocale.resolve(true, true, "", java.util.Locale.US).region)
+        assertEquals("VN", ContentLocale.resolve(true, "", java.util.Locale.US).region)
         for (context in listOf(MediaSession.snapshot(), MediaSession.freshContext(), MediaSession.snapshot().anonymous())) {
             assertEquals("vi", context.language)
             assertEquals(defaultRegion, context.region)

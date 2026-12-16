@@ -16,7 +16,7 @@ import org.junit.Test
 import java.util.concurrent.atomic.AtomicInteger
 
 class MediaSaveRecoveryPublicApiTest {
-    private val context = RequestContext("primary", "access", generation = 7)
+    private val context = RequestContext("primary", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
     private fun response(request: Request, body: String) = Response.Builder().request(request)
         .protocol(Protocol.HTTP_1_1).code(200).message("test").body(body.toResponseBody()).build()
     private fun choices(state: String?) = """{"contents":[{"addToPlaylistRenderer":{"playlists":[

@@ -63,14 +63,14 @@ class KoinWatchReadAndroidTest {
 
     @Test fun productionFactoryDoesNotShareAcrossAccountGenerationOrVisitorChanges() = runBlocking<Unit> {
         Loopback().use { fixture ->
-            fixture.context.set(RequestContext(accountId = "loopback-account-a", accessToken = "loopback-token-a",
+            fixture.context.set(RequestContext(accountId = "loopback-account-a", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=loopback-token-a; SID=loopback-token-a"),
                 visitor = "loopback-visitor", generation = -91))
             ProductionContentGraph(fixture.client).use { graph ->
                 graph.sources.watch.watchFresh(VIDEO)
                 val comments = graph.sources.comments()
                 comments.comments(CommentTarget.Video(VIDEO), CommentSort.Top, null)
                 assertEquals(1, fixture.openings.get())
-                fixture.context.updateAndGet { it.copy(accountId = "loopback-account-b", accessToken = "loopback-token-b") }
+                fixture.context.updateAndGet { it.copy(accountId = "loopback-account-b", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=loopback-token-b; SID=loopback-token-b")) }
                 comments.comments(CommentTarget.Video(VIDEO), CommentSort.Top, null)
                 assertEquals("Another account cannot reuse the previous opening", 2, fixture.openings.get())
                 fixture.context.updateAndGet { it.copy(generation = -90) }
@@ -85,7 +85,7 @@ class KoinWatchReadAndroidTest {
 
     @Test fun confirmedFeedbackInvalidatesBothWatchCachesButFailureKeepsTheOpening() = runBlocking<Unit> {
         Loopback().use { fixture ->
-            fixture.context.set(RequestContext(accountId = "loopback-account", accessToken = "loopback-token", generation = -92))
+            fixture.context.set(RequestContext(accountId = "loopback-account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=loopback-token; SID=loopback-token"), generation = -92))
             ProductionContentGraph(fixture.client).use { graph ->
                 val sources = graph.sources
                 sources.watch.watchFresh(VIDEO)

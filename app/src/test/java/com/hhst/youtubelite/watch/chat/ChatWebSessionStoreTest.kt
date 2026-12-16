@@ -8,19 +8,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ChatWebSessionStoreTest {
-    private val native = RequestContext(accountId = "123", accessToken = "oauth", generation = 7)
-    private val web = native.copy(accessToken = null, webSession = WebSession("SAPISID=test; SID=other", 2), visitor = "web-visitor")
+    private val native = RequestContext(accountId = "123", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=oauth; SID=oauth"), generation = 7)
+    private val web = native.copy(webSession = WebSession("SAPISID=test; SID=other", 2), visitor = "web-visitor")
 
     @Test fun chatUsesCookieAuthWithoutChangingNativeAuthAndSurvivesRestart() {
         val storage = MemoryAuthStore()
         ChatWebSessionStore(storage).save(native, web)
         val restored = requireNotNull(ChatWebSessionStore(storage).context(native))
-        assertNull(restored.accessToken)
+        assertNotEquals(native.webSession?.cookies, restored.webSession?.cookies)
         assertEquals("SAPISID=test; SID=other", restored.webSession?.cookies)
         assertEquals(2, restored.webSession?.accountIndex)
         assertEquals("web-visitor", restored.visitor)
         assertEquals(7L, restored.generation)
-        assertEquals("oauth", native.accessToken)
+        assertEquals("SAPISID=oauth; SID=oauth", native.webSession?.cookies)
     }
 
     @Test fun changingAccountAnonymousModeAndClearingNeverReuseTheSession() {
@@ -28,7 +28,7 @@ class ChatWebSessionStoreTest {
         store.save(native, web)
         assertNull(store.context(native.copy(accountId = "456")))
         assertNull(store.context(native.copy(onBehalfOfUser = "brand")))
-        assertNull(store.context(native.copy(accessToken = null)))
+        assertNull(store.context(native.copy(webSession = null)))
         store.clear()
         assertNull(store.context(native))
     }

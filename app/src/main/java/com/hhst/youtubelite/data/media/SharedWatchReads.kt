@@ -50,12 +50,12 @@ class SharedWatchReads(
     ): ReadResult<WatchPage> {
         // OAuth rotates without changing the account's capabilities. WEB cookies and
         // visitor identity do change those capabilities, even within one generation.
-        val web = context.webSession?.takeIf { context.accessToken == null && it.signedIn }
+        val web = context.webSession?.takeIf { it.signedIn }
         val webIdentity = web?.let {
             java.security.MessageDigest.getInstance("SHA-256").digest(it.cookies.toByteArray(Charsets.UTF_8))
                 .joinToString("") { byte -> "%02x".format(byte.toInt() and 255) } + ":" + it.accountIndex
         }
-        val key = Key(context.ledgerScope(), videoId, context.language, context.region, context.accessToken != null,
+        val key = Key(context.ledgerScope(), videoId, context.language, context.region, false,
             context.visitor, context.visitorCookie?.takeIf { !context.signedIn }, webIdentity)
         while (true) {
             val deferred: CompletableDeferred<ReadResult<WatchPage>>

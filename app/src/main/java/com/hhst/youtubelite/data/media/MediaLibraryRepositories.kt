@@ -160,7 +160,7 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
     }
 
     private fun subscriptionPage(filter: SubscriptionsFilter, channel: SubscribedChannel?, page: BrowsePage): SubscriptionsPage {
-        val videos = page.items.filter { it.kind == "video" }.map { item ->
+        val videos = page.items.filter { it.kind == "video" && !it.membersOnly }.map { item ->
             val video = item.feedVideo().let { it.copy(avatar = it.avatar ?: avatars?.cached(it.channelId)) }
             if (channel != null && (video.channelId.isBlank() || video.channelId == channel.channelId)) video.copy(channelId = channel.channelId,
                 author = video.author.ifBlank { channel.name }, avatar = video.avatar ?: channel.avatar) else video
@@ -198,7 +198,9 @@ class MediaSubscriptionsRepository(private val client: MediaClient,
         read: (RequestContext, HttpClient, SubscriptionsBrowse?) -> T): T {
         val attempt = client.readIdempotent { context, http ->
             if (!context.signedIn) throw MediaException(RequestError(RequestFailure.AUTH, "sign_in_required"))
-            if (context.accessToken == null) return@readIdempotent InitialRead.Value(read(context, http, null))
+            // Web-session reads are not shared between consumers (cookies can rotate between them);
+            // since MSC v1.0.1 every signed-in session is a web session.
+            if (context.webSession?.signedIn == true) return@readIdempotent InitialRead.Value(read(context, http, null))
             val ticket = initialBrowse.acquire(consumer, context)
             if (!ticket.owner) return@readIdempotent InitialRead.Waiting(ticket)
             val opened = try {
@@ -285,7 +287,7 @@ class MediaExploreRepository(private val client: MediaClient) : ExploreRepositor
     private fun BrowsePage.toExplorePage(category: ExploreCategory): ExplorePage {
         // Shelves stay carousels; the flat list keeps the fallback grid useful.
         val sections = groups.mapNotNull { group ->
-            val videos = group.items.filter { it.kind == "video" }.map(MediaItem::feedVideo)
+            val videos = group.items.filter { it.kind == "video" && !it.membersOnly }.map(MediaItem::feedVideo)
             val playlists = group.items.displayablePlaylists()
             ExploreSection(group.title, videos, group.nextKey, playlists = playlists)
                 .takeIf { videos.isNotEmpty() || playlists.isNotEmpty() || group.nextKey != null }

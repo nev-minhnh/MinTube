@@ -1,11 +1,10 @@
 package com.hhst.youtubelite.data.media
 
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccessToken
 import com.liskovsoft.youtubeapi.videoinfo.V2.Account
 import com.liskovsoft.youtubeapi.videoinfo.V2.AccountSession
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccountToken
+import com.liskovsoft.youtubeapi.videoinfo.V2.HttpClient
 import com.liskovsoft.youtubeapi.videoinfo.V2.RequestContext
-import com.liskovsoft.youtubeapi.videoinfo.V2.SignInClient
+import com.liskovsoft.youtubeapi.videoinfo.V2.WebSession
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -51,20 +50,21 @@ class MemoryAuthStore : AuthStore {
 data class MediaSessionIdentity(val generation: Long, val signedIn: Boolean)
 
 /**
- * A persisted refresh token yields access tokens
- * through [AccountToken]; [AccountSession] carries the account list and bumps the generation
- * on every identity change so in-flight reads from the previous identity are discarded.
- * Never persist or log access tokens beyond the auth keys below, and never log tokens at all.
+ * The signed-in identity is a YouTube web session (cookies + SESSION_INDEX), captured by
+ * [com.hhst.youtubelite.account.SignInActivity] and validated by [AccountSession.install]; MSC v1.0.1
+ * has no device-code/OAuth sign-in. [AccountSession] carries the account list and bumps the
+ * generation on every identity change so in-flight reads from the previous identity are discarded.
+ * Cookies live only in the encrypted [AuthStore] and are never logged.
  */
 object MediaSession {
-    internal const val KEY_CLIENT_ID = "auth:client_id"
-    internal const val KEY_CLIENT_SECRET = "auth:client_secret"
-    internal const val KEY_DEVICE_ID = "auth:device_id"
-    internal const val KEY_REFRESH_TOKEN = "auth:refresh_token"
-    internal const val KEY_ACCESS_TOKEN = "auth:access_token"
-    internal const val KEY_ACCESS_EXPIRES = "auth:access_expires"
+    internal const val KEY_WEB_COOKIES = "auth:web_cookies"
+    internal const val KEY_WEB_INDEX = "auth:web_index"
     internal const val KEY_ACCOUNT_ID = "auth:account_id"
+    internal const val KEY_PAGE_ID = "auth:page_id"
     internal const val KEY_ACCOUNTS = "auth:accounts"
+    /** Device-code (OAuth) credentials from MinTube 1.0.16 and older; wiped on start. */
+    private val LEGACY_KEYS = listOf("auth:client_id", "auth:client_secret", "auth:device_id",
+        "auth:refresh_token", "auth:access_token", "auth:access_expires")
     internal const val KEY_VISITOR = "visitor:identity"
     internal const val KEY_VISITOR_COOKIE = "visitor:cookie"
     internal const val KEY_VISITOR_PAIR = "visitor:pair"
@@ -74,10 +74,6 @@ object MediaSession {
     private val lock = Any()
     private var store: AuthStore? = null
     private var session = AccountSession()
-    private var token: AccountToken? = null
-    /** Access fields confirmed written to this store; guarded by [lock]. */
-    private var persistedAccess: AccessToken? = null
-    private var client: SignInClient? = null
     private var visitor: String? = null
     private var visitorCookie: String? = null
     private var visitorPairVerified = false
@@ -95,16 +91,10 @@ object MediaSession {
         _changes.value = MediaSessionIdentity(current.generation, current.signedIn)
     }
 
-    /** Test hook: the default [AccountToken] refreshes over the network. */
-    internal var tokenFactory: (AccessToken, SignInClient) -> AccountToken = { initial, signInClient ->
-        AccountToken(initial, signInClient)
-    }
-
     /** Rebuilds the session from the store; safe to call again (tests reset state this way). */
     fun initialize(store: AuthStore, privateMode: () -> Boolean = { false }) {
         synchronized(lock) {
             this.store = store
-            persistedAccess = null
             this.privateMode = privateMode
             contentLocale = null
             visitor = store.read(KEY_VISITOR)?.takeIf { it.isNotBlank() }
@@ -118,29 +108,29 @@ object MediaSession {
             }
             anonymousMode = store.read(KEY_ANONYMOUS_MODE) == "1"
             session = AccountSession()
-            token = null
-            client = null
-            val refresh = store.read(KEY_REFRESH_TOKEN)?.takeIf { it.isNotBlank() } ?: run {
-                changed()
-                return
-            }
-            val id = store.read(KEY_CLIENT_ID)
-            val secret = store.read(KEY_CLIENT_SECRET)
-            val device = store.read(KEY_DEVICE_ID)
-            if (id.isNullOrBlank() || secret.isNullOrBlank() || device.isNullOrBlank()) {
+            // An OAuth sign-in from an older version cannot be carried over: sign in again.
+            if (LEGACY_KEYS.any { !store.read(it).isNullOrBlank() }) {
+                LEGACY_KEYS.forEach { store.write(it, null) }
                 wipeLocked()
+            }
+            val cookies = store.read(KEY_WEB_COOKIES)?.takeIf { it.isNotBlank() }
+            val accountId = store.read(KEY_ACCOUNT_ID)?.takeIf { it.isNotBlank() }
+            val web = cookies?.let { runCatching { WebSession(it, store.read(KEY_WEB_INDEX)?.toIntOrNull() ?: 0) }.getOrNull() }
+            if (web == null || !web.signedIn || accountId == null) {
+                if (cookies != null) wipeLocked()
                 changed()
                 return
             }
-            val signInClient = SignInClient(id, secret, device)
-            val restored = AccessToken(store.read(KEY_ACCESS_TOKEN).orEmpty(), refresh,
-                store.read(KEY_ACCESS_EXPIRES)?.toLongOrNull() ?: 0L)
-            client = signInClient
-            token = tokenFactory(restored, signInClient)
-            session.replace(restored, decodeAccounts(store.read(KEY_ACCOUNTS).orEmpty(), store.read(KEY_ACCOUNT_ID)))
+            // Optimistic restore: requests are signed at once; [refreshAccounts] revalidates and
+            // brings the account list back in the background.
+            session.installOptimistic(web, accountId, store.read(KEY_PAGE_ID)?.takeIf { it.isNotBlank() })
+            restoredAccounts = decodeAccounts(store.read(KEY_ACCOUNTS).orEmpty(), accountId)
             changed()
         }
     }
+
+    /** Accounts persisted with the session, shown until [refreshAccounts] reloads them. */
+    @Volatile private var restoredAccounts: List<Account> = emptyList()
 
     /** Main-thread safe: the cached context, possibly holding a stale access token.
      *  The persisted anonymous mode forces the whole app (Home, Watch, library) onto
@@ -148,6 +138,9 @@ object MediaSession {
      *  It carries the content language but never the region override: player, watch/next,
      *  Shorts and download resolution keep MSC's default `gl`. Region-scoped discovery
      *  reads opt in through [withContentRegion]. */
+    /** A signed-in web session is kept, even while anonymous mode hides it from requests. */
+    fun hasStoredSession(): Boolean = synchronized(lock) { session.snapshot().signedIn }
+
     fun snapshot(): RequestContext = synchronized(lock) { session.snapshot().let {
         val base = when {
             anonymousMode -> it.anonymous().copy(visitor = visitor, visitorCookie = visitorCookie)
@@ -241,73 +234,81 @@ object MediaSession {
         java.security.MessageDigest.getInstance("SHA-256").digest("$visitor\u0000$cookie".toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it.toInt() and 255) }
     fun signedIn(): Boolean = snapshot().signedIn
-    fun accounts(): List<Account> = session.accounts()
-    fun signInClient(): SignInClient? = synchronized(lock) { client }
+    fun accounts(): List<Account> = session.accounts().ifEmpty { if (snapshot().signedIn) restoredAccounts else emptyList() }
     fun selectedAccount(): Account? {
         val current = snapshot().accountId
         return accounts().firstOrNull { it.id == current } ?: accounts().firstOrNull { it.selected }
     }
 
     /**
-     * Worker threads only ([MediaClient] resolves its context inside its pool): overlays a
-     * transparently refreshed access token. A refresh is not an identity change, so the
-     * generation never moves and in-flight reads stay valid.
+     * Worker threads only ([MediaClient] resolves its context inside its pool). Web sessions sign
+     * each request themselves, so there is no token to refresh: this is [snapshot].
      */
-    fun freshContext(): RequestContext {
-        val (current, active, anonymous) = synchronized(lock) { Triple(snapshot(), token, anonymousMode) }
-        active ?: return current
-        // The anonymous switch keeps credentials stored but must never attach them.
-        if (anonymous) return current
-        val fresh = active.token().requireValue()
-        return synchronized(lock) {
-            if (token !== active || snapshot().generation != current.generation) {
-                throw MediaException(com.liskovsoft.youtubeapi.videoinfo.V2.RequestError(
-                    com.liskovsoft.youtubeapi.videoinfo.V2.RequestFailure.AUTH, "session_changed"))
+    fun freshContext(): RequestContext = snapshot()
+
+    /**
+     * Validates a web sign-in (network: account list and active identity) and makes it the app's
+     * identity. Worker thread only. Ends the "On this device" switch.
+     */
+    fun completeWebSignIn(web: WebSession, http: HttpClient): RequestContext {
+        val target = synchronized(lock) { session }
+        val installed = target.install(web, http).requireValue()
+        synchronized(lock) {
+            if (session !== target) throw kotlinx.coroutines.CancellationException("Session changed")
+            if (anonymousMode) {
+                anonymousMode = false
+                identityEpoch += 1
+                store?.write(KEY_ANONYMOUS_MODE, null)
             }
-            store?.let { target ->
-                // Even an unchanged write decrypts the stored value to compare it.
-                // Publish the pair only after both writes succeed so failures retry.
-                if (persistedAccess?.accessToken != fresh.accessToken || persistedAccess?.expiresAtMs != fresh.expiresAtMs) {
-                    target.write(KEY_ACCESS_TOKEN, fresh.accessToken)
-                    target.write(KEY_ACCESS_EXPIRES, fresh.expiresAtMs.toString())
-                    persistedAccess = fresh
-                }
-            }
-            session.updateAccessToken(fresh.accessToken)
-            // Recovering a missing token changes signed-in presentation and local
-            // ownership, while ordinary token rotation leaves this value equal.
+            restoredAccounts = emptyList()
+            persistLocked(installed)
             changed()
-            current.copy(accessToken = fresh.accessToken)
+        }
+        return installed
+    }
+
+    /** Tests: a signed-in web session and its accounts, installed without the network. */
+    internal fun installForTests(web: WebSession, accounts: List<Account>) {
+        synchronized(lock) {
+            val selected = accounts.firstOrNull { it.selected } ?: accounts.first()
+            session.installOptimistic(web, selected.id, selected.pageId)
+            restoredAccounts = accounts.map { it.copy(selected = it.id == selected.id) }
+            if (anonymousMode) { anonymousMode = false; identityEpoch += 1; store?.write(KEY_ANONYMOUS_MODE, null) }
+            store?.write(KEY_ACCOUNTS, encodeAccounts(restoredAccounts))
+            persistLocked(session.snapshot())
+            changed()
         }
     }
 
-    fun completeSignIn(client: SignInClient, token: AccessToken, accounts: List<Account>) {
+    /** Revalidates the restored web session and reloads its accounts. Worker thread only. */
+    fun refreshAccounts(http: HttpClient) {
+        val (target, web) = synchronized(lock) { session to session.snapshot().webSession }
+        if (web == null || !web.signedIn) return
+        val result = target.update(web, http)
         synchronized(lock) {
-            persistedAccess = null
-            this.client = client
-            this.token = tokenFactory(token, client)
-            // Signing in always ends the "On this device" switch: the account is the identity.
-            if (anonymousMode) {
-                anonymousMode = false
-                store?.write(KEY_ANONYMOUS_MODE, null)
+            if (session !== target) return
+            val failure = result.error
+            if (failure != null) {
+                // Cookies YouTube no longer accepts sign the user out; a network failure keeps them.
+                if (failure.kind == com.liskovsoft.youtubeapi.videoinfo.V2.RequestFailure.AUTH) {
+                    session.clear(); restoredAccounts = emptyList(); wipeLocked(); changed()
+                }
+                return
             }
-            session.replace(token, accounts)
-            // Device-flow accounts sometimes arrive with no selection flag: anchor the first enabled one.
-            if (session.snapshot().accountId == null) accounts.firstOrNull { !it.disabled }?.let { session.select(it.id) }
+            restoredAccounts = emptyList()
+            persistLocked(session.snapshot())
             changed()
-            val selected = session.snapshot().accountId
-            store?.let { s ->
-                s.write(KEY_CLIENT_ID, client.clientId)
-                s.write(KEY_CLIENT_SECRET, client.clientSecret)
-                s.write(KEY_DEVICE_ID, client.deviceId)
-                s.write(KEY_REFRESH_TOKEN, token.refreshToken)
-                s.write(KEY_ACCESS_TOKEN, token.accessToken)
-                s.write(KEY_ACCESS_EXPIRES, token.expiresAtMs.toString())
-                s.write(KEY_ACCOUNT_ID, selected)
-                s.write(KEY_ACCOUNTS, encodeAccounts(accounts.map { it.copy(selected = it.id == selected) }))
-                persistedAccess = token
-            }
         }
+    }
+
+    private fun persistLocked(context: RequestContext) {
+        val s = store ?: return
+        val web = context.webSession ?: return
+        s.write(KEY_WEB_COOKIES, web.cookies)
+        s.write(KEY_WEB_INDEX, web.accountIndex.toString())
+        s.write(KEY_ACCOUNT_ID, context.accountId)
+        s.write(KEY_PAGE_ID, context.onBehalfOfUser)
+        s.write(KEY_ACCOUNTS, encodeAccounts(session.accounts().ifEmpty { restoredAccounts }))
     }
 
     fun updateAccounts(accounts: List<Account>, expectedGeneration: Long): Boolean = synchronized(lock) {
@@ -326,6 +327,7 @@ object MediaSession {
             store?.write(KEY_ANONYMOUS_MODE, null)
         }
         store?.write(KEY_ACCOUNT_ID, session.snapshot().accountId)
+        store?.write(KEY_PAGE_ID, session.snapshot().onBehalfOfUser)
         store?.write(KEY_ACCOUNTS, encodeAccounts(session.accounts()))
         changed()
         true
@@ -334,18 +336,16 @@ object MediaSession {
     fun signOut() {
         synchronized(lock) {
             session.clear()
-            token = null
-            persistedAccess = null
-            client = null
+            restoredAccounts = emptyList()
             wipeLocked()
             changed()
         }
     }
 
-    /** Drops account state; the client credentials and device id identify the install, not the account. */
+    /** Drops account state. */
     private fun wipeLocked() {
         val s = store ?: return
-        listOf(KEY_REFRESH_TOKEN, KEY_ACCESS_TOKEN, KEY_ACCESS_EXPIRES, KEY_ACCOUNT_ID, KEY_ACCOUNTS,
+        listOf(KEY_WEB_COOKIES, KEY_WEB_INDEX, KEY_ACCOUNT_ID, KEY_PAGE_ID, KEY_ACCOUNTS,
             com.hhst.youtubelite.watch.chat.ChatWebSessionStore.KEY)
             .forEach { s.write(it, null) }
     }

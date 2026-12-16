@@ -70,7 +70,7 @@ class ChatPostingShapeProbeAndroidTest {
                         headers["User-Agent"] = "com.google.android.youtube/21.03.36 (Linux; U; Android 16; US) gzip"
                     }
                     if (client != "WEB_GUEST") {
-                        context.accessToken?.let { headers["Authorization"] = "Bearer $it" }
+                        context.webSession?.headers()?.let(headers::putAll)
                         context.onBehalfOfUser?.let { requestContext.put("user", JSONObject().put("onBehalfOfUser", it)) }
                     }
                     val reply = transport.execute(HttpRequest("POST", "https://www.youtube.com/youtubei/v1/live_chat/get_live_chat", headers,

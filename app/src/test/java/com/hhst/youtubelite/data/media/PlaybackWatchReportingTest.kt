@@ -1,12 +1,11 @@
 package com.hhst.youtubelite.data.media
 
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccessToken
 import com.liskovsoft.youtubeapi.videoinfo.V2.Account
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpClient
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpReply
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpRequest
 import com.liskovsoft.youtubeapi.videoinfo.V2.PlayerTracking
-import com.liskovsoft.youtubeapi.videoinfo.V2.SignInClient
+import com.liskovsoft.youtubeapi.videoinfo.V2.WebSession
 import com.liskovsoft.youtubeapi.videoinfo.V2.WatchHistory
 import java.io.IOException
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -224,9 +223,7 @@ class PlaybackWatchReportingTest {
     }
 
     @Test fun signedInPlaybackReportsWatchTimeButLeavesLocalHistoryAlone() {
-        MediaSession.completeSignIn(SignInClient("id", "secret", "device"),
-            AccessToken("access", "refresh", 4_000_000_000_000),
-            listOf(Account("owner", "Owner", null, null, selected = true, disabled = false, pageId = null)))
+        MediaSession.installForTests(WebSession("SAPISID=test; SID=test", 0), listOf(Account("owner", "Owner", null, null, selected = true, disabled = false, pageId = null)))
         val reporting = reporting()
         reporting.publish(video("v1"))
         reporting.tick(PlaybackSample("v1", 10_000, 100_000, playing = true))

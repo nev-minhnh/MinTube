@@ -29,8 +29,8 @@ class ProductionPostActionsAndroidTest {
         val koin = GlobalContext.get()
         val previous = koin.get<ContentRepositories>()
         val fixtures = ContentSource.fixtures
-        val native = RequestContext(accountId = "account", accessToken = "fixture", generation = 7)
-        val web = native.copy(accessToken = null, webSession = WebSession("SAPISID=fixture; SID=fixture"))
+        val native = RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fixture; SID=fixture"), generation = 7)
+        val web = native.copy(webSession = WebSession("SAPISID=fixture; SID=fixture"))
         val writes = AtomicInteger()
         var rating = "INDIFFERENT"
         var selected = false

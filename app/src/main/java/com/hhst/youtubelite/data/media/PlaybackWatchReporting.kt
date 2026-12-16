@@ -33,9 +33,13 @@ data class ReportingVideo(
     val artwork: String,
     val tracking: PlayerTracking?,
     val sessionGeneration: Long? = null,
+    /** Card metadata kept with local history so it reads like any other card. */
+    val views: String = "",
+    val published: String = "",
 )
 
-fun WatchVideo.toReportingVideo() = ReportingVideo(id, title, channel, channelId, artwork, tracking, sessionGeneration)
+fun WatchVideo.toReportingVideo() = ReportingVideo(id, title, channel, channelId, artwork, tracking, sessionGeneration,
+    views = views, published = age)
 fun ShortDetail.toReportingVideo() = ReportingVideo(item.id, item.title, item.author, item.channelId, item.artwork, tracking, sessionGeneration)
 
 /**
@@ -230,7 +234,8 @@ class PlaybackWatchReporting(
                             video.artwork, "",
                             progress = if (sample.durationMs > 0)
                                 (sample.positionMs.toFloat() / sample.durationMs).coerceIn(0f, 1f) else null,
-                            section = "On this device"))
+                            section = "On this device", views = video.views,
+                            published = com.hhst.youtubelite.core.time.PublishedAges.stableText(video.published)))
                     }
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {

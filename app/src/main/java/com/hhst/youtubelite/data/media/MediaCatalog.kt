@@ -172,7 +172,8 @@ internal fun homeFeed(items: List<MediaItem>): List<FeedItem> {
             rail = ArrayList()
         }
     }
-    for (item in items) when (item.kind) {
+    // Members-only videos are hidden from feeds and search; the channel page tags them instead.
+    for (item in items) if (!item.membersOnly) when (item.kind) {
         "short" -> rail += item.feedVideo()
         "video" -> {
             flushRail()
@@ -207,7 +208,8 @@ class MediaSearchRepository(private val client: MediaClient,
         val direct = filterPanel?.takeIf { it.identity == identity && it.query == query && now() - it.at in 0..60_000 }
             ?.transition(filters)
         var page = loadSearch(query, context, direct, http = http).requireValue()
-        var anonymousFallback = page.anonymousFallback
+        // MSC v1.0.1 has no OAuth path and no anonymous AUTH fallback flag.
+        val anonymousFallback = false
         if (direct == null) {
             // Cold search / reset / unproven transition: each response carries cumulative params for the next option.
             val steps = listOfNotNull(
@@ -220,7 +222,6 @@ class MediaSearchRepository(private val client: MediaClient,
                     ?: page.filters.firstOrNull { !it.selected && SearchFilterParams.value(it.params, field) == code }
                 if (filter == null) { offered = false; break }
                 page = loadSearch(query, context, filter.params, http = http).requireValue()
-                anonymousFallback = anonymousFallback || page.anonymousFallback
             }
             // Signed-in responses can come without a filter panel: send YouTube's own params for the
             // whole selection instead of failing. If even that fails, the unfiltered page stays and the
@@ -228,7 +229,6 @@ class MediaSearchRepository(private val client: MediaClient,
             if (!offered) SearchFilterParams.build(filters.uploaded.code(), filters.type.code())?.let { params ->
                 runCatching { loadSearch(query, context, params, http = http).requireValue() }.getOrNull()?.let {
                     page = it
-                    anonymousFallback = anonymousFallback || it.anonymousFallback
                 }
             }
         }
@@ -277,14 +277,13 @@ class MediaSearchRepository(private val client: MediaClient,
     private fun filterIdentity(context: com.liskovsoft.youtubeapi.videoinfo.V2.RequestContext): FilterIdentity {
         val web = context.webSession
         val cookies = when {
-            context.accessToken != null -> null
             web?.signedIn == true -> web.cookies + "\u0000" + web.accountIndex
             else -> context.visitorCookie
         }
         val digest = cookies?.let { java.security.MessageDigest.getInstance("SHA-256").digest(it.toByteArray())
             .joinToString("") { byte -> "%02x".format(byte.toInt() and 255) } }
         return FilterIdentity(context.ledgerScope(),
-            context.accessToken != null, context.visitor, context.language, context.region, digest)
+            false, context.visitor, context.language, context.region, digest)
     }
 
     private fun FilterPanel.transition(target: SearchFilters): String? {
@@ -393,8 +392,8 @@ private fun com.liskovsoft.youtubeapi.videoinfo.V2.SearchPage.toSearchPage(query
         dontRecommendToken = dontRecommendToken()?.takeIf { signedIn },
         menuEndpoint = menuEndpoint?.takeIf { signedIn }?.let { FeedMenuEndpoint(it.panelId, it.params) },
         feedbackGeneration = context.generation.takeIf { signedIn })
-    return SearchPage(query, items.filter { it.kind == "video" }.map { it.result() },
+    return SearchPage(query, items.filter { it.kind == "video" && !it.membersOnly }.map { it.result() },
         items.filter { it.kind == "playlist" }.map(MediaItem::playlistSummary),
         items.filter { it.kind == "channel" }.map { SearchChannel(it.id, it.title.orEmpty(), "", "", it.thumbnail.orEmpty()) },
-        items.filter { it.kind == "short" }.map { it.result() }, nextKey)
+        items.filter { it.kind == "short" && !it.membersOnly }.map { it.result() }, nextKey)
 }

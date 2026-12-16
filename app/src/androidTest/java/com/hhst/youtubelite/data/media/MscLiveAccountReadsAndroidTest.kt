@@ -41,10 +41,10 @@ class MscLiveAccountReadsAndroidTest {
         val proxyPort = args.getString("liveProxyPort")?.toIntOrNull() ?: 7890
         report.put("experiment", "signed_in_account_reads").put("readOnly", true).put("rounds", rounds)
             .put("loginMissing", !initial.signedIn).put("profileChanged", false)
-            .put("profile", if (initial.accessToken != null) "oauth" else if (initial.signedIn) "unsupported_web" else "anonymous")
+            .put("profile", if (initial.webSession != null) "oauth" else if (initial.signedIn) "unsupported_web" else "anonymous")
         probe = MscLiveNetworkProbe(GlobalContext.get().get<OkHttpClient>(), proxyHost, proxyPort, allowSignedIn = true) {
             MediaSession.freshContext().also { current ->
-                if (!current.signedIn || current.accessToken.isNullOrBlank()) {
+                if (!current.signedIn || current.webSession == null) {
                     synchronized(report) { report.put("loginLost", true) }
                     throw MediaException(RequestError(RequestFailure.AUTH, "live_account_login_missing"))
                 }
@@ -54,7 +54,7 @@ class MscLiveAccountReadsAndroidTest {
                 }
             }
         }
-        if (!initial.signedIn || initial.accessToken.isNullOrBlank()) {
+        if (!initial.signedIn || initial.webSession == null) {
             report.put("outcome", if (!initial.signedIn) "loginMissing" else "profileUnsupported")
             save()
             assumeTrue("Signed-in OAuth session required; see msc-live-account-reads.json", false)

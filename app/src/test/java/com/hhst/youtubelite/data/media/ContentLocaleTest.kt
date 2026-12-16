@@ -18,26 +18,26 @@ class ContentLocaleTest {
 
     @After fun tearDown() = MediaSession.initialize(MemoryAuthStore())
 
-    @Test fun defaultsRequestEnglishContentFromVietnam() {
-        val locale = ContentLocale.resolve(englishContent = true, vietnamRegion = true, appLanguageTag = "vi",
+    @Test fun defaultsFollowTheAppLanguageFromVietnam() {
+        val locale = ContentLocale.resolve(vietnamRegion = true, appLanguageTag = "vi",
             system = Locale.forLanguageTag("ko-KR"))
-        assertEquals(ContentLocale("en", "VN", originalText = false), locale)
+        assertEquals(ContentLocale("vi", "VN", originalText = true), locale)
     }
 
     @Test fun englishOffFollowsTheVietnameseAppLanguage() {
-        val locale = ContentLocale.resolve(false, true, "vi", Locale.US)
+        val locale = ContentLocale.resolve(true, "vi", Locale.US)
         assertEquals("vi", locale.language)
         assertEquals("VN", locale.region)
         assertTrue(locale.originalText)
     }
 
     @Test fun englishOffWithoutAnAppLanguageFollowsTheSystemLocale() {
-        assertEquals("vi", ContentLocale.resolve(false, true, "", Locale.forLanguageTag("vi-VN")).language)
+        assertEquals("vi", ContentLocale.resolve(true, "", Locale.forLanguageTag("vi-VN")).language)
     }
 
     @Test fun anUnmappedLanguageFallsBackToEnglish() {
-        assertEquals("en", ContentLocale.resolve(false, true, "eo", Locale.US).language)
-        assertEquals("en", ContentLocale.resolve(false, true, "", Locale.forLanguageTag("haw-US")).language)
+        assertEquals("en", ContentLocale.resolve(true, "eo", Locale.US).language)
+        assertEquals("en", ContentLocale.resolve(true, "", Locale.forLanguageTag("haw-US")).language)
     }
 
     @Test fun appLanguageTagsMapToYoutubeInterfaceCodes() {
@@ -51,9 +51,9 @@ class ContentLocaleTest {
     }
 
     @Test fun vietnamOffUsesTheDeviceRegionThenUs() {
-        assertEquals("JP", ContentLocale.resolve(true, false, "", Locale.JAPAN).region)
-        assertEquals("US", ContentLocale.resolve(true, false, "", Locale.forLanguageTag("vi")).region)
-        assertEquals("US", ContentLocale.resolve(true, false, "", Locale.forLanguageTag("es-419")).region)
+        assertEquals("JP", ContentLocale.resolve(false, "", Locale.JAPAN).region)
+        assertEquals("US", ContentLocale.resolve(false, "", Locale.forLanguageTag("vi")).region)
+        assertEquals("US", ContentLocale.resolve(false, "", Locale.forLanguageTag("es-419")).region)
     }
 
     @Test fun sessionCarriesTheLocaleAndAChangeStartsANewGeneration() {

@@ -62,6 +62,13 @@ class App : Application(), Configuration.Provider {
         get<com.hhst.youtubelite.extension.ExtensionManager>().let { prefs ->
             com.hhst.youtubelite.ui.theme.AppAppearance.update(prefs.themeMode())
         }
+        // Revalidate the restored web session; cookies YouTube rejects sign the app out.
+        if (com.hhst.youtubelite.data.media.MediaSession.signedIn()) Promise.DEFAULT_SCOPE.launch {
+            runCatching {
+                com.hhst.youtubelite.data.media.MediaClient(get<okhttp3.OkHttpClient>())
+                    .readBackground { _, http -> com.hhst.youtubelite.data.media.MediaSession.refreshAccounts(http) }
+            }
+        }
         // Daily background update check follows the Updates toggle.
         Promise.DEFAULT_SCOPE.launch {
             runCatching { get<com.hhst.youtubelite.core.update.UpdateCenter>().reschedule() }

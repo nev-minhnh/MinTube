@@ -72,9 +72,8 @@ class NativeBootstrapAndroidTest {
         assertFalse(sessions.isCurrent(snapshot))
     }
     @Test fun nativeAuthenticationKeepsTheFullBootstrap() {
-        store.write(MediaSession.KEY_CLIENT_ID, "fixture"); store.write(MediaSession.KEY_CLIENT_SECRET, "fixture")
-        store.write(MediaSession.KEY_DEVICE_ID, "fixture"); store.write(MediaSession.KEY_REFRESH_TOKEN, "fixture")
-        store.write(MediaSession.KEY_ACCESS_TOKEN, "fixture"); store.write(MediaSession.KEY_ACCESS_EXPIRES, "9999999999999")
+        store.write(MediaSession.KEY_WEB_COOKIES, "SAPISID=fixture; SID=fixture"); store.write(MediaSession.KEY_WEB_INDEX, "0")
+        store.write(MediaSession.KEY_ACCOUNT_ID, "fixture")
         MediaSession.initialize(store)
         assertTrue(MediaSession.snapshot().signedIn)
         assertNull(sessions().captureNative(deadline()) { true })

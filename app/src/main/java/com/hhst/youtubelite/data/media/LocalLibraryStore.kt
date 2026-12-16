@@ -19,7 +19,7 @@ class LocalLibraryStore(private val store: AuthStore,
         val id: String? = null, val videoId: String? = null, val title: String? = null,
         val author: String? = null, val channelId: String? = null, val artwork: String? = null,
         val duration: String? = null, val progress: Float? = null, val section: String? = null,
-        val views: String? = null, val removeToken: String? = null,
+        val views: String? = null, val removeToken: String? = null, val published: String? = null,
     )
     @Serializable private data class StoredCollection(
         val id: String? = null, val title: String? = null, val description: String? = null,
@@ -32,8 +32,9 @@ class LocalLibraryStore(private val store: AuthStore,
     )
     private fun StoredEntry.toEntry() = HistoryEntry(
         id.orEmpty(), videoId.orEmpty(), title.orEmpty(), author.orEmpty(), channelId.orEmpty(),
-        artwork.orEmpty(), duration.orEmpty(), progress, section.orEmpty(), views.orEmpty(), removeToken)
-    private fun HistoryEntry.toStored() = StoredEntry(id, videoId, title, author, channelId, artwork, duration, progress, section, views, removeToken)
+        artwork.orEmpty(), duration.orEmpty(), progress, section.orEmpty(), views.orEmpty(), removeToken, published.orEmpty())
+    private fun HistoryEntry.toStored() = StoredEntry(id, videoId, title, author, channelId, artwork, duration, progress, section, views, removeToken,
+        published.ifBlank { null })
     private fun Data.toStored() = StoredData(history.map { it.toStored() },
         collections.map { StoredCollection(it.id, it.title, it.description, it.videos.map { entry -> entry.toStored() }) }, paused)
     private var loaded: Data? = null

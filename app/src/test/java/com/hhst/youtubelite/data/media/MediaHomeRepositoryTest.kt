@@ -30,7 +30,7 @@ class MediaHomeRepositoryTest {
         }.build()
         return MediaHomeRepository(MediaClient(http) { session })
     }
-    private fun signIn() { session = session.copy(accessToken = "access", accountId = "account") }
+    private fun signIn() { session = session.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), accountId = "account") }
 
     @Test fun anonymousFeedsNeverExposeFeedbackAndRejectForgedActions() = runBlocking {
         val repo = repository()
@@ -62,7 +62,7 @@ class MediaHomeRepositoryTest {
         val video = repo.loadHome("All").items.filterIsInstance<FeedItem.Video>().first()
         assertEquals("dismiss-token", video.notInterestedToken)
         repo.feedback(video, FeedMenuAction.NotInterested)
-        assertEquals("Bearer access", calls.single { it.url.encodedPath.endsWith("/feedback") }.header("Authorization"))
+        assertTrue(calls.single { it.url.encodedPath.endsWith("/feedback") }.header("Authorization").orEmpty().startsWith("SAPISIDHASH "))
         assertEquals(listOf("dismiss-target", "keep-target"), repo.loadHome("All").items.map { it.id })
     }
     @Test fun unconfirmedFeedbackFailsInsteadOfPretendingToHide() = runBlocking {

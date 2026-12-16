@@ -765,8 +765,6 @@
     <string name="qa1_history_paused_banner">Watch history is paused. Videos you watch on this device are not saved.</string>
     <string name="qa1_clear_history_device_body">Your watch history will be cleared on this device. This can\'t be undone.</string>
     <string name="qa2_local_history_and_playlists">Local history and playlists</string>
-    <string name="locale_translate_titles">Translate titles to English</string>
-    <string name="locale_translate_titles_summary">Off shows original titles, with views and dates in the app language</string>
     <string name="locale_trending_vietnam">Trending in Vietnam</string>
     <string name="locale_trending_vietnam_summary">Off uses your device region for trending and search</string>
     <string name="update_available_title">Update available</string>
@@ -822,4 +820,9 @@
     <string name="update_channel_name">App updates</string>
     <string name="update_notification_title">MinTube %1$s is available</string>
     <string name="update_notification_text">Tap to see what changed and install it</string>
+    <string name="sign_in_web_close">സൈൻ ഇൻ റദ്ദാക്കുക</string>
+    <string name="sign_in_web_explanation">നിങ്ങളുടെ Google അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യുക. MinTube YouTube സെഷൻ കുക്കികൾ മാത്രം ഈ ഉപകരണത്തിൽ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കുന്നു.</string>
+    <string name="sign_in_web_failed">സൈൻ ഇൻ പരിശോധിക്കാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും തുടരുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="sign_in_web_checking">നിങ്ങളുടെ YouTube അക്കൗണ്ട് പരിശോധിക്കുന്നു…</string>
+    <string name="channel_members_only">അംഗങ്ങൾക്ക് മാത്രം</string>
 </resources>

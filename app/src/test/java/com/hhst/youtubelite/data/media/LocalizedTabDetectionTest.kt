@@ -65,7 +65,7 @@ class LocalizedTabDetectionTest {
             val answer = if (requests.last() == "root") navigation else page
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200)
                 .message("OK").body(answer.toResponseBody()).build()
-        }.build(), { RequestContext(accessToken = "test-token", language = "vi", region = "VN") })
+        }.build(), { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test-token; SID=test-token"), language = "vi", region = "VN") })
         val repository = MediaChannelRepository(client, MediaPostRepository(client))
         val shorts = repository.shorts("UCowner")
         assertEquals(listOf("video123456"), shorts.shorts.map { it.id })
