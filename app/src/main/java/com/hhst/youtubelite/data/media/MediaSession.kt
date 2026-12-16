@@ -138,6 +138,9 @@ object MediaSession {
      *  It carries the content language but never the region override: player, watch/next,
      *  Shorts and download resolution keep MSC's default `gl`. Region-scoped discovery
      *  reads opt in through [withContentRegion]. */
+    /** A signed-in web session is kept, even while anonymous mode hides it from requests. */
+    fun hasStoredSession(): Boolean = synchronized(lock) { session.snapshot().signedIn }
+
     fun snapshot(): RequestContext = synchronized(lock) { session.snapshot().let {
         val base = when {
             anonymousMode -> it.anonymous().copy(visitor = visitor, visitorCookie = visitorCookie)
