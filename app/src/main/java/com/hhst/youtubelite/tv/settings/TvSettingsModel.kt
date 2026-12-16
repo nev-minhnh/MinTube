@@ -152,7 +152,6 @@ object TvSettingsCatalog {
             value = captionBackground))
 
         val content = TvSettingsSection.Content
-        toggle(content, PreferenceKeys.CONTENT_LANGUAGE_ENGLISH, R.string.locale_translate_titles, R.string.locale_translate_titles_summary)
         toggle(content, PreferenceKeys.TRENDING_REGION_VIETNAM, R.string.locale_trending_vietnam, R.string.locale_trending_vietnam_summary)
         toggle(content, PreferenceKeys.ENABLE_HIDE_SHORTS, R.string.settings_hide_shorts, R.string.settings_hide_shorts_summary)
 

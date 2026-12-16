@@ -1,12 +1,11 @@
 package com.hhst.youtubelite.data.media
 
-import com.liskovsoft.youtubeapi.videoinfo.V2.AccessToken
 import com.liskovsoft.youtubeapi.videoinfo.V2.Account
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpRequest
 import com.liskovsoft.youtubeapi.videoinfo.V2.HttpClient
 import com.liskovsoft.youtubeapi.videoinfo.V2.PlayerTracking
 import com.liskovsoft.youtubeapi.videoinfo.V2.RequestContext
-import com.liskovsoft.youtubeapi.videoinfo.V2.SignInClient
+import com.liskovsoft.youtubeapi.videoinfo.V2.WebSession
 import com.liskovsoft.youtubeapi.videoinfo.V2.WatchHistory
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicLong
@@ -34,9 +33,7 @@ class WatchTimeReporterTest {
         hangRequests = false
         fakeNow.set(0)
         MediaSession.initialize(MemoryAuthStore())
-        MediaSession.completeSignIn(SignInClient("id", "secret", "device"),
-            AccessToken("access", "refresh", 4_000_000_000_000),
-            listOf(Account("owner", "Owner", null, null, selected = true, disabled = false, pageId = null)))
+        MediaSession.installForTests(WebSession("SAPISID=test; SID=test", 0), listOf(Account("owner", "Owner", null, null, selected = true, disabled = false, pageId = null)))
         requests.clear()
     }
 

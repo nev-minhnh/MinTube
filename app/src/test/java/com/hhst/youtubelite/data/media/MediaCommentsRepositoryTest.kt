@@ -21,7 +21,7 @@ class MediaCommentsRepositoryTest {
             val transport = OkHttpClient.Builder().addInterceptor { chain ->
                 chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
             }.build()
-            val repository = MediaCommentsRepository(MediaClient(transport) { RequestContext(accessToken = "access", generation = 7) })
+            val repository = MediaCommentsRepository(MediaClient(transport) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) })
             val target = CommentTarget.Video("abcdefghijk")
             val page = repository.comments(target, CommentSort.Newest, null)
             assertEquals(listOf("newest-comment"), page.threads.map { it.id })
@@ -45,7 +45,7 @@ class MediaCommentsRepositoryTest {
             val transport = OkHttpClient.Builder().addInterceptor { chain ->
                 chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
             }.build()
-            val repository = MediaCommentsRepository(MediaClient(transport) { RequestContext(accessToken = "access", generation = 7) })
+            val repository = MediaCommentsRepository(MediaClient(transport) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) })
             val target = CommentTarget.Video("abcdefghijk")
             repository.comments(target, CommentSort.Top, null)
             repository.perform(CommentNavigationRequest.SubmitComment(target, "Hello"))
@@ -69,7 +69,7 @@ class MediaCommentsRepositoryTest {
             val transport = OkHttpClient.Builder().addInterceptor { chain ->
                 chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
             }.build()
-            val repository = MediaCommentsRepository(MediaClient(transport) { RequestContext(accessToken = "access", generation = 7) })
+            val repository = MediaCommentsRepository(MediaClient(transport) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) })
             val target = CommentTarget.Video("abcdefghijk")
             repository.comments(target, CommentSort.Newest, null)
             repository.perform(CommentNavigationRequest.SubmitComment(target, "Hello"))

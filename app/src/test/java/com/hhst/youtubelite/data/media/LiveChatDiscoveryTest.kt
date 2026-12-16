@@ -34,7 +34,7 @@ class LiveChatDiscoveryTest {
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("Reply")
                 .body(body.toResponseBody()).build()
         }.build()
-        return MediaWatchRepository(MediaClient(http) { RequestContext(accessToken = if (guest) null else "test", generation = 7) }) to calls
+        return MediaWatchRepository(MediaClient(http) { RequestContext(webSession = if (guest) null else com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test; SID=test"), generation = 7) }) to calls
     }
 
     @Test fun signedInLiveChatIsDiscoveredWithoutReplacingAccountMetadata() = runBlocking {

@@ -34,10 +34,10 @@ android {
         minSdk = 24
         targetSdk = 36
         // TV range: 2MMmmpp (phone builds stay below 2000000).
-        versionCode = 2010014
-        versionName = "1.0.14"
+        versionCode = 2010015
+        versionName = "1.0.15"
         buildConfigField("String", "DIAGNOSTIC_BUILD_ID", "\"$diagnosticBuildId\"")
-        buildConfigField("String", "DIAGNOSTIC_DEPENDENCIES", "\"Media3=${libs.versions.media3.get()};OkHttp=${libs.versions.okhttp.get()};kotlinx-serialization=${libs.versions.kotlinxSerialization.get()};UPnPCast=${libs.versions.upnpcast.get()};MSC=${libs.versions.msc.get()}\"")
+        buildConfigField("String", "DIAGNOSTIC_DEPENDENCIES", "\"Media3=${libs.versions.media3.get()};OkHttp=${libs.versions.okhttp.get()};kotlinx-serialization=${libs.versions.kotlinxSerialization.get()};UPnPCast=${libs.versions.upnpcast.get()};MSC=v1.0.1-vendored\"")
         testInstrumentationRunner = "com.hhst.youtubelite.ContentTestRunner"
     }
 
@@ -176,7 +176,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.msc)
+    implementation(project(":msc"))
     implementation(libs.guava)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

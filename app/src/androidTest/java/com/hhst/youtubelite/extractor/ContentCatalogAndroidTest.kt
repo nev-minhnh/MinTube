@@ -178,7 +178,7 @@ class ContentCatalogAndroidTest {
                     }
 
                     fun directTvBrowse(id: String, context: RequestContext, transport: HttpClient): ReadResult<BrowsePage> {
-                        val template = homeQuery(HomeSection.TRENDING, context)
+                        val template = homeQuery(HomeSection.GAMING, context)
                         val body = JSONObject(template.body).apply { put("browseId", id); remove("params") }
                         val reply = transport.execute(HttpRequest("POST", template.url, template.headers, body.toString()))
                         return if (reply.status in 200..299) ReadResult(browsePage(reply.body))
@@ -188,7 +188,6 @@ class ContentCatalogAndroidTest {
                     for (id in listOf("FEtrending", "FEexplore", "FEcharts")) {
                         observe("direct_$id", { directTvBrowse(id, anonymous, it) }, ::browse)
                     }
-                    observe("trending_HK", { loadHome(HomeSection.TRENDING, anonymous.copy(region = "HK"), http = it) }, ::browse)
                     observe("search", { loadSearch("blender open movie", anonymous, http = it) }) { page ->
                         items(page.items).put("hasContinuation", page.nextKey != null)
                     }

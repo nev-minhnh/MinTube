@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
 class MediaVideoActionsRetryTest {
-    private val initial = RequestContext(accountId = "primary", accessToken = "access", generation = 7)
+    private val initial = RequestContext(accountId = "primary", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
     private val ambiguous = """{"responseContext":{},"frameworkUpdates":{}}"""
     private fun response(request: Request, body: String, status: Int = 200) = Response.Builder()
         .request(request).protocol(Protocol.HTTP_1_1).code(status).message("test").body(body.toResponseBody()).build()
@@ -113,7 +113,7 @@ class MediaVideoActionsRetryTest {
         val writes = AtomicInteger()
         val actions = MediaVideoActions(client(context::get) { request ->
             if (request.url.encodedPath.endsWith("/next")) {
-                context.set(initial.copy(accountId = "other", accessToken = "other-access", generation = 8))
+                context.set(initial.copy(accountId = "other", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=other-access; SID=other-access"), generation = 8))
                 response(request, observation(false, false))
             } else { writes.incrementAndGet(); response(request, ambiguous) }
         })
@@ -232,7 +232,7 @@ class MediaVideoActionsRetryTest {
         val actions = MediaVideoActions(client)
         val old = async(Dispatchers.Default) { runCatching { actions.rate("abcdefghijk", VideoRating.Like, VideoRating.None) } }
         withTimeout(5_000) { entered.await() }
-        context.set(initial.copy(accountId = "other", accessToken = "other-access", generation = 8))
+        context.set(initial.copy(accountId = "other", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=other-access; SID=other-access"), generation = 8))
         try {
             withTimeout(1_000) { actions.rate("abcdefghijk", VideoRating.Dislike, VideoRating.None) }
         } finally { release.countDown() }

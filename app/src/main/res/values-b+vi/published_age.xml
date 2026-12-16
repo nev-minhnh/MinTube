@@ -20,4 +20,14 @@
     <plurals name="published_age_years">
         <item quantity="other">%1$d năm trước</item>
     </plurals>
+    <string name="published_age_compound">%1$s trước</string>
+    <plurals name="published_part_years">
+        <item quantity="other">%1$d năm</item>
+    </plurals>
+    <plurals name="published_part_months">
+        <item quantity="other">%1$d tháng</item>
+    </plurals>
+    <plurals name="published_part_days">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
 </resources>

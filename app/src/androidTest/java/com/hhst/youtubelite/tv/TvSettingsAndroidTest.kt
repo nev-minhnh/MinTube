@@ -11,14 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.requestFocus
 import androidx.test.platform.app.InstrumentationRegistry
-import com.hhst.youtubelite.account.domain.SignInUiState
 import com.hhst.youtubelite.extension.PreferenceKeys
-import com.hhst.youtubelite.tv.account.TAG_SIGN_IN_CANCEL
-import com.hhst.youtubelite.tv.account.TAG_SIGN_IN_CODE
-import com.hhst.youtubelite.tv.account.TAG_SIGN_IN_QR
-import com.hhst.youtubelite.tv.account.TAG_SIGN_IN_RETRY
-import com.hhst.youtubelite.tv.account.TAG_SIGN_IN_URL
-import com.hhst.youtubelite.tv.account.TvSignInScreen
 import com.hhst.youtubelite.tv.design.TvCanvas
 import com.hhst.youtubelite.tv.design.TvPanelOption
 import com.hhst.youtubelite.tv.settings.TAG_PANEL_LANGUAGE
@@ -97,13 +90,13 @@ class TvSettingsAndroidTest {
 
     @Test fun okFlipsAToggleThroughTheCallback() {
         hostSettings()
-        val key = "pref:${PreferenceKeys.CONTENT_LANGUAGE_ENGLISH}"
+        val key = "pref:${PreferenceKeys.TRENDING_REGION_VIETNAM}"
         focusRow(key)
         compose.press(Key.DirectionCenter)
-        assertEquals(listOf("toggle:${PreferenceKeys.CONTENT_LANGUAGE_ENGLISH}:false"), calls)
+        assertEquals(listOf("toggle:${PreferenceKeys.TRENDING_REGION_VIETNAM}:false"), calls)
         compose.awaitFocus(row(key))
         compose.press(Key.DirectionCenter)
-        assertEquals("toggle:${PreferenceKeys.CONTENT_LANGUAGE_ENGLISH}:true", calls.last())
+        assertEquals("toggle:${PreferenceKeys.TRENDING_REGION_VIETNAM}:true", calls.last())
     }
 
     @Test fun languagePanelFocusesTheCurrentChoiceAndReturnsFocusAfterAPick() {
@@ -142,38 +135,6 @@ class TvSettingsAndroidTest {
         compose.awaitFocus("$TAG_PANEL_SIGN_OUT-confirm")
         compose.press(Key.DirectionCenter)
         assertEquals(listOf("signOut"), calls)
-    }
-
-    @Test fun signInShowsLargeCodeUrlAndQrWithFocusedRetry() {
-        compose.setContent {
-            TvCanvas {
-                TvSignInScreen(SignInUiState.Ready("ABCD-EFGH", "https://www.youtube.com/activate"),
-                    onRetry = { calls += "retry" }, onCancel = { calls += "cancel" })
-            }
-        }
-        compose.onNodeWithTag(TAG_SIGN_IN_CODE).assertExists()
-        compose.onNodeWithTag(TAG_SIGN_IN_URL).assertExists()
-        compose.onNodeWithTag(TAG_SIGN_IN_QR).assertExists()
-        // Both buttons must be on screen at 1080p, not laid out past the page.
-        compose.onNodeWithTag(TAG_SIGN_IN_RETRY).assertIsDisplayed()
-        compose.onNodeWithTag(TAG_SIGN_IN_CANCEL).assertIsDisplayed()
-        compose.awaitFocus(TAG_SIGN_IN_RETRY)
-        compose.press(Key.DirectionCenter)
-        compose.press(Key.DirectionRight)
-        compose.press(Key.DirectionCenter)
-        assertEquals(listOf("retry", "cancel"), calls)
-    }
-
-    @Test fun expiredCodeOffersAFocusedTryAgain() {
-        compose.setContent {
-            TvCanvas {
-                TvSignInScreen(SignInUiState.Error("The sign-in code expired. Get a new one."),
-                    onRetry = { calls += "retry" }, onCancel = { calls += "cancel" })
-            }
-        }
-        compose.awaitFocus(TAG_SIGN_IN_RETRY)
-        compose.press(Key.DirectionCenter)
-        assertEquals(listOf("retry"), calls)
     }
 
     @Test fun verificationPageOpensTheCheckOrLeaves() {

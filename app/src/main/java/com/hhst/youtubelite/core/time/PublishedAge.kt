@@ -26,6 +26,8 @@ data class PublishedAge(
     val date: LocalDate? = null,
     /** Exact age in whole hours (rounded up) when the source carried a real date; null for YouTube's rounded text. */
     val exactHours: Long? = null,
+    /** Exact age in whole days when the source carried a real date; null for YouTube's rounded text. */
+    val exactDays: Long? = null,
 ) {
     /** [Today]: a date-only source dated today. [Date]: a real date older than 12 months. */
     enum class Unit { Second, Minute, Hour, Day, Week, Month, Year, Today, Date }
@@ -93,6 +95,16 @@ object PublishedAges {
         }
     } catch (_: java.time.format.DateTimeParseException) { null }
 
+    /**
+     * Text worth storing for later: a real date becomes ISO `yyyy-MM-dd`, so a card read months
+     * later still shows the right age; relative text ("3 days ago") is kept as it was.
+     */
+    fun stableText(raw: String?, now: Instant = Instant.now()): String {
+        val text = raw.orEmpty().trim()
+        val date = parse(text, now)?.takeIf { it.exactDays != null }?.date
+        return date?.toString() ?: text
+    }
+
     /** YouTube's own text in the largest exact unit too: "24 hours" reads 1 day, "7 days" 1 week, "30 days" 1 month. */
     private fun normalized(count: Int, unit: PublishedAge.Unit): PublishedAge = when {
         unit == PublishedAge.Unit.Hour && count % 24 == 0 -> normalized(count / 24, PublishedAge.Unit.Day)
@@ -140,10 +152,19 @@ object PublishedAges {
     }
 
     private fun ofDays(days: Long, published: LocalDate, hours: Long): PublishedAge = when {
-        days >= DATE_AFTER_DAYS -> PublishedAge(1, PublishedAge.Unit.Date, published, hours)
-        days % 30 == 0L -> PublishedAge((days / 30).toInt(), PublishedAge.Unit.Month, published, hours)
-        days % 7 == 0L -> PublishedAge((days / 7).toInt(), PublishedAge.Unit.Week, published, hours)
-        else -> PublishedAge(days.toInt(), PublishedAge.Unit.Day, published, hours)
+        days >= DATE_AFTER_DAYS -> PublishedAge(1, PublishedAge.Unit.Date, published, hours, days)
+        days % 30 == 0L -> PublishedAge((days / 30).toInt(), PublishedAge.Unit.Month, published, hours, days)
+        days % 7 == 0L -> PublishedAge((days / 7).toInt(), PublishedAge.Unit.Week, published, hours, days)
+        else -> PublishedAge(days.toInt(), PublishedAge.Unit.Day, published, hours, days)
+    }
+
+    /**
+     * Whole days split into the largest units first, a year being 365 days and a month 30:
+     * 128 days -> 0 y 4 m 8 d, 369 days -> 1 y 0 m 4 d. Zero parts are dropped when shown.
+     */
+    fun compoundParts(days: Long): Triple<Int, Int, Int> {
+        val d = days.coerceAtLeast(0)
+        return Triple((d / 365).toInt(), ((d % 365) / 30).toInt(), ((d % 365) % 30).toInt())
     }
 }
 
@@ -152,6 +173,18 @@ object PublishedAges {
 fun publishedAgeText(raw: String?): String {
     val age = remember(raw) { PublishedAges.parse(raw) }
     if (age == null) return raw.orEmpty()
+    // A real date (watch page, ISO sources): exact age in years, months and days, largest first
+    // ("4 months 8 days ago", "1 year 4 days ago"). YouTube's rounded text keeps its single unit.
+    val exactDays = age.exactDays
+    if (exactDays != null && exactDays >= 1 && age.unit != PublishedAge.Unit.Hour) {
+        val (years, months, days) = PublishedAges.compoundParts(exactDays)
+        val parts = listOfNotNull(
+            years.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.published_part_years, it, it) },
+            months.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.published_part_months, it, it) },
+            days.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.published_part_days, it, it) },
+        )
+        return stringResource(R.string.published_age_compound, parts.joinToString(" "))
+    }
     val plural = when (age.unit) {
         PublishedAge.Unit.Second -> return stringResource(R.string.published_just_now)
         PublishedAge.Unit.Today -> return stringResource(R.string.published_today)

@@ -34,6 +34,8 @@ data class ChannelVideo(
     val artwork: String,
     val live: Boolean = false,
     val homeShelf: Boolean = false,
+    /** Members-only upload: hidden from feeds and search, tagged here on its own channel. */
+    val membersOnly: Boolean = false,
 )
 
 data class ChannelPage(

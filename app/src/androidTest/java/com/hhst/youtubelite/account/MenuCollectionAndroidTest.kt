@@ -119,7 +119,7 @@ class MenuCollectionAndroidTest {
     @Test fun signedInHomeLoadsItsDeferredMenuWithoutWritingFeedback() = runBlocking(Dispatchers.IO) {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("network") == "1" && args.getString("menuCollection") == "1")
-        assertTrue("Device authorization has not completed", MediaSession.signedIn())
+        assertTrue("Sign in through the app first", MediaSession.signedIn())
         val panels = JSONArray()
         var panelReads = 0
         val http = GlobalContext.get().get<OkHttpClient>().newBuilder().addInterceptor { chain ->
@@ -239,15 +239,7 @@ class MenuCollectionAndroidTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val arguments = InstrumentationRegistry.getArguments()
         assumeTrue(arguments.getString("network") == "1" && arguments.getString("menuCollection") == "1")
-        if (!MediaSession.signedIn() && arguments.getString("awaitSignIn") == "1") {
-            val service = com.hhst.youtubelite.account.data.MediaSignInService(GlobalContext.get().get(),
-                com.hhst.youtubelite.data.media.PreferencesAuthStore(instrumentation.targetContext))
-            val code = service.loadCode()
-            File(instrumentation.targetContext.filesDir, "device-authorization-request.json").writeText(
-                JSONObject().put("url", code.verificationUrl).put("code", code.userCode).toString())
-            service.complete(service.poll(code))
-        }
-        assertTrue("Device authorization has not completed", MediaSession.signedIn())
+        assertTrue("Sign in through the app first", MediaSession.signedIn())
 
         val captured = LinkedHashMap<String, JSONObject>()
         val http = GlobalContext.get().get<OkHttpClient>().newBuilder().addInterceptor { chain ->
@@ -466,7 +458,7 @@ class MenuCollectionAndroidTest {
     @Test fun compareWatchReadContextsAndContinuationCapabilities() = runBlocking(Dispatchers.IO) {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("network") == "1" && args.getString("menuCollection") == "1")
-        assertTrue("Device authorization has not completed", MediaSession.signedIn())
+        assertTrue("Sign in through the app first", MediaSession.signedIn())
         val client = MediaClient(GlobalContext.get().get<OkHttpClient>(), MediaSession::freshContext)
 
         fun census(items: List<com.liskovsoft.youtubeapi.videoinfo.V2.MediaItem>) = JSONObject()
@@ -479,7 +471,7 @@ class MenuCollectionAndroidTest {
             .put("kinds", JSONArray(items.map { it.kind }.distinct()))
 
         val report = JSONObject()
-        val token = client.read { context, _ -> context.accessToken.orEmpty() }
+        val token = client.read { context, _ -> context.webSession?.cookies.orEmpty() }
         val tvFirst = client.read { context, http ->
             com.liskovsoft.youtubeapi.videoinfo.V2.loadWatch("GjjK6yD5I9I", context, http = http).value
         } ?: throw AssertionError("The signed-in watch read returned no page")
@@ -554,9 +546,9 @@ class MenuCollectionAndroidTest {
     @Test fun recordFeedbackEndpointShapesAcrossWatchContexts() = runBlocking(Dispatchers.IO) {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("network") == "1" && args.getString("menuCollection") == "1")
-        assertTrue("Device authorization has not completed", MediaSession.signedIn())
+        assertTrue("Sign in through the app first", MediaSession.signedIn())
         val client = MediaClient(GlobalContext.get().get<OkHttpClient>(), MediaSession::freshContext)
-        val token = client.read { context, _ -> context.accessToken.orEmpty() }
+        val token = client.read { context, _ -> context.webSession?.cookies.orEmpty() }
         var tvBody = ""
         client.read { context, http ->
             val capture = object : com.liskovsoft.youtubeapi.videoinfo.V2.HttpClient {

@@ -30,7 +30,7 @@ class MediaHomeRepositoryTest {
         }.build()
         return MediaHomeRepository(MediaClient(http) { session })
     }
-    private fun signIn() { session = session.copy(accessToken = "access", accountId = "account") }
+    private fun signIn() { session = session.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), accountId = "account") }
 
     @Test fun anonymousFeedsNeverExposeFeedbackAndRejectForgedActions() = runBlocking {
         val repo = repository()

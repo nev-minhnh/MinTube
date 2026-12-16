@@ -129,7 +129,7 @@ class WatchRatingFeedbackTest {
 
     private fun client(server: MockWebServer) = MediaClient(OkHttpClient.Builder().addInterceptor { chain ->
         chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
-    }.build()) { RequestContext(accountId = "account", accessToken = "access", generation = 7) }
+    }.build()) { RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) }
 
     @Test fun anActualWriteAndMatchingServerReadbackUpdateTheOrdinaryVideo() = runBlocking {
         MockWebServer().use { server ->

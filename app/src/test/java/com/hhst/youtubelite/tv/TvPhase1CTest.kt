@@ -2,7 +2,6 @@ package com.hhst.youtubelite.tv
 
 import com.hhst.youtubelite.extension.PreferenceKeys
 import com.hhst.youtubelite.player.sponsor.SponsorBlockManager.Segment
-import com.hhst.youtubelite.tv.account.TvSignInText
 import com.hhst.youtubelite.tv.settings.TvAccountChoice
 import com.hhst.youtubelite.tv.settings.TvAccountState
 import com.hhst.youtubelite.tv.settings.TvSettingAction
@@ -70,7 +69,6 @@ class TvSettingsCatalogTest {
 
     @Test fun togglesUsePhoneKeysAndDefaults() {
         val toggles = rows().filterIsInstance<TvSettingRow.Toggle>().associateBy { it.prefKey }
-        assertTrue(toggles.getValue(PreferenceKeys.CONTENT_LANGUAGE_ENGLISH).checked)
         assertTrue(toggles.getValue(PreferenceKeys.TRENDING_REGION_VIETNAM).checked)
         assertFalse(toggles.getValue(PreferenceKeys.DEARROW_TITLES).checked)
         TvSettingsCatalog.SPONSOR_KEYS.forEach { (key, _) -> assertTrue(key in toggles) }
@@ -79,9 +77,9 @@ class TvSettingsCatalogTest {
     }
 
     @Test fun storedValuesWinOverDefaults() {
-        val toggles = rows(mapOf(PreferenceKeys.CONTENT_LANGUAGE_ENGLISH to false))
+        val toggles = rows(mapOf(PreferenceKeys.TRENDING_REGION_VIETNAM to false))
             .filterIsInstance<TvSettingRow.Toggle>().associateBy { it.prefKey }
-        assertFalse(toggles.getValue(PreferenceKeys.CONTENT_LANGUAGE_ENGLISH).checked)
+        assertFalse(toggles.getValue(PreferenceKeys.TRENDING_REGION_VIETNAM).checked)
     }
 
     @Test fun glowAndPhoneOnlySettingsAreHidden() {
@@ -126,15 +124,6 @@ class TvSettingsCatalogTest {
         assertEquals(1f, TvSettingsCatalog.nearestCaptionScale(1.1f))
         assertEquals(2f, TvSettingsCatalog.nearestCaptionScale(3f))
         assertEquals(0.75f, TvSettingsCatalog.nearestCaptionScale(0.5f))
-    }
-}
-
-class TvSignInTextTest {
-    @Test fun displayUrlDropsSchemeAndWww() {
-        assertEquals("youtube.com/activate", TvSignInText.displayUrl("https://www.youtube.com/activate"))
-        assertEquals("youtube.com/activate", TvSignInText.displayUrl("http://youtube.com/activate/"))
-        assertEquals("google.com/device", TvSignInText.displayUrl("https://www.google.com/device"))
-        assertEquals(TvSignInText.DEFAULT_URL, TvSignInText.displayUrl(" "))
     }
 }
 

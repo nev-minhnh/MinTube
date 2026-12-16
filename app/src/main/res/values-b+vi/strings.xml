@@ -765,8 +765,6 @@
     <string name="qa1_history_paused_banner">Lịch sử xem đang tạm dừng. Các video bạn xem trên thiết bị này sẽ không được lưu.</string>
     <string name="qa1_clear_history_device_body">Lịch sử xem trên thiết bị này sẽ bị xóa. Bạn không thể hoàn tác thao tác này.</string>
     <string name="qa2_local_history_and_playlists">Lịch sử và danh sách phát trên máy</string>
-    <string name="locale_translate_titles">Dịch tiêu đề sang tiếng Anh</string>
-    <string name="locale_translate_titles_summary">Tắt để xem tiêu đề gốc, lượt xem và ngày theo ngôn ngữ ứng dụng</string>
     <string name="locale_trending_vietnam">Thịnh hành tại Việt Nam</string>
     <string name="locale_trending_vietnam_summary">Tắt để dùng khu vực của thiết bị cho thịnh hành và tìm kiếm</string>
     <string name="tv_loading_more">Đang tải thêm…</string>
@@ -922,4 +920,9 @@
     <string name="tv_settings_display">Hiển thị</string>
     <string name="tv_settings_ui_scale">Cỡ giao diện</string>
     <string name="tv_settings_ui_scale_summary">Thu nhỏ chữ và bố cục để mọi thứ vừa màn hình, như mã đăng nhập</string>
+    <string name="sign_in_web_close">Hủy đăng nhập</string>
+    <string name="sign_in_web_explanation">Đăng nhập tài khoản Google của bạn. MinTube chỉ giữ cookie phiên YouTube, được mã hóa trên thiết bị này.</string>
+    <string name="sign_in_web_failed">Không thể xác minh đăng nhập. Hãy kiểm tra kết nối rồi nhấn Tiếp tục lần nữa.</string>
+    <string name="sign_in_web_checking">Đang kiểm tra tài khoản YouTube…</string>
+    <string name="channel_members_only">Dành cho hội viên</string>
 </resources>

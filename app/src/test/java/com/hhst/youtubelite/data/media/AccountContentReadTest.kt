@@ -34,7 +34,7 @@ class AccountContentReadTest {
         }
         Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
             .body(response.toResponseBody("application/json".toMediaType())).build()
-    }.build()) { RequestContext(accountId = "test-account", accessToken = "test-token", generation = 7) }
+    }.build()) { RequestContext(accountId = "test-account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=test-token; SID=test-token"), generation = 7) }
 
     @Test fun watchMetadataDoesNotDependOnPlayerDetails() = runBlocking {
         val page = MediaWatchRepository(client).watch("aqz-KE-bpKQ")

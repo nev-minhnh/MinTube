@@ -120,7 +120,7 @@ class MediaCommentsPagingAndroidTest {
         val transport = OkHttpClient.Builder().readTimeout(30, TimeUnit.SECONDS).eventListener(listener).addInterceptor { chain ->
             chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
         }.build()
-        return MediaCommentsRepository(MediaClient(transport) { RequestContext(accessToken = "fixture-access", generation = 7) })
+        return MediaCommentsRepository(MediaClient(transport) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fixture-access; SID=fixture-access"), generation = 7) })
     }
 
     private suspend fun awaitThread(vm: CommentsViewModel, predicate: (com.hhst.youtubelite.comments.domain.CommentThread) -> Boolean) =

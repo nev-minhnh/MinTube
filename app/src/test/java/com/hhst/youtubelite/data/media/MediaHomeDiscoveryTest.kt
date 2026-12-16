@@ -60,7 +60,7 @@ class MediaHomeDiscoveryTest {
     }
 
     @Test fun signedInEmptyHomeStaysInItsOwnState() = runBlocking {
-        session = session.copy(accessToken = "access", accountId = "account")
+        session = session.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), accountId = "account")
         assertTrue(repository().loadHome("All").items.isEmpty())
         assertEquals(1, requests.size)
     }
@@ -88,7 +88,7 @@ class MediaHomeDiscoveryTest {
     }
 
     @Test fun authenticatedIdentityRejectsPublicContinuationsWithoutNetworkIo() = runBlocking {
-        session = session.copy(accessToken = "access", accountId = "account")
+        session = session.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), accountId = "account")
         assertTrue(runCatching { repository().loadHome("All", "discovery:any") }.exceptionOrNull() is CancellationException)
         assertTrue(requests.isEmpty())
     }

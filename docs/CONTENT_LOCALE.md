@@ -28,13 +28,14 @@ non-English videos translated to English when YouTube has a translation.
 - So one list request cannot return original titles together with localized view counts and dates.
 
 ## Settings (Settings > General, under Language)
-- **Translate titles to English** (`content_language_english`, default ON): ON is `hl=en`, as before.
-  OFF is `hl` = the app language (otherwise the system locale), mapped to YouTube codes
-  (`vi`, `zh-CN`/`zh-TW`, `iw`, `no`, ...), with English for languages YouTube lacks. OFF also
-  makes the watch page prefer the player's original title and description.
+- **Language**: `hl` is always the app language (otherwise the system locale), mapped to YouTube codes
+  (`vi`, `zh-CN`/`zh-TW`, `iw`, `no`, ...), with English for languages YouTube lacks; the watch page
+  prefers the player's original title and description. MinTube 1.0.17 removed the old
+  "Translate titles to English" switch (`content_language_english`, which forced `hl=en`); the
+  vendored MediaServiceCore (`msc/`) now reads Vietnamese and Indonesian view counts and ages.
 - **Trending in Vietnam** (`trending_region_vietnam`, default ON): ON is `gl=VN`; OFF is the device country, else `US`.
   This region applies only to the reads listed under "gl scope" below.
-- Both keys are in `PreferenceKeys.DEFAULTS`, so backup and restore include them.
+- The key is in `PreferenceKeys.DEFAULTS`, so backup and restore include them.
 
 **gl scope (v1.0.1):** the region override applies only to Home (signed-in feed and signed-out
 discovery/trending), Explore, search with its filters and metadata repair, and search suggestions.

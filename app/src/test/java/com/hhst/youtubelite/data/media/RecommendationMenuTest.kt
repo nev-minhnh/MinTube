@@ -23,7 +23,7 @@ class RecommendationMenuTest {
         {"listItemViewModel":{"rendererContext":{"commandContext":{"onTap":{"innertubeCommand":{"feedbackEndpoint":{
         "feedbackToken":"channel-token","uiActions":{"hideEnclosingContainerUis":[]}}}}}}}}
     ]}}}}}"""
-    private var session = RequestContext(accountId = "a", accessToken = "access", generation = 7)
+    private var session = RequestContext(accountId = "a", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
     private val calls = mutableListOf<Request>()
     private val client = MediaClient(OkHttpClient.Builder().addInterceptor { chain ->
         val request = chain.request()

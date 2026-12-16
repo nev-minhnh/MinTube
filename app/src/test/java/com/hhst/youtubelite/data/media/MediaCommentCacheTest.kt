@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 class MediaCommentCacheTest {
     private val target = CommentTarget.Video("abcdefghijk")
-    private val context = RequestContext(accessToken = "token", generation = 7)
+    private val context = RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=token; SID=token"), generation = 7)
 
     private fun comment(prefix: String, id: String = "parent") = """{"commentRenderer":{
         "commentId":"$id","voteCount":{"simpleText":"10"},"contentText":{"simpleText":"Comment"},

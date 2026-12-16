@@ -66,7 +66,7 @@ class ContentBrowseReuseTest {
     }
 
     @Test fun aLandingFromAnotherIdentityOrRepositoryCannotSupplyEndpoints() = runBlocking {
-        val changes = listOf(identity.copy(accountId = "other"), identity.copy(accessToken = "new-token"),
+        val changes = listOf(identity.copy(accountId = "other"), identity.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=new-token; SID=new-token")),
             identity.copy(generation = 8), identity.copy(visitor = "other"), identity.copy(language = "de"))
         for (changed in changes) {
             val h = Harness(identity) { _, body -> 200 to if (body.contains("\"params\"")) rows else channelBody }
@@ -125,7 +125,7 @@ class ContentBrowseReuseTest {
     }
 
     @Test fun identitiesChannelParamsAndCursorsNeverJoinTheGlobalInitialRead() = runBlocking {
-        val changes = listOf(identity.copy(accountId = "other"), identity.copy(accessToken = "new-token"),
+        val changes = listOf(identity.copy(accountId = "other"), identity.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=new-token; SID=new-token")),
             identity.copy(generation = 8), identity.copy(visitor = "other"), identity.copy(region = "DE"),
             identity.copy(onBehalfOfUser = "brand"))
         for (changed in changes) {
@@ -147,7 +147,7 @@ class ContentBrowseReuseTest {
     }
 
     @Test fun cookieDirectoryKeepsItsIndependentGuideRequest() = runBlocking {
-        val h = Harness(identity.copy(accessToken = null, webSession = WebSession("SAPISID=fixture"))) { path, _ ->
+        val h = Harness(identity.copy(webSession = WebSession("SAPISID=fixture"))) { path, _ ->
             200 to if (path.endsWith("guide")) """{"guideEntryRenderer":{"title":{"simpleText":"Ada"},
                 "navigationEndpoint":{"browseEndpoint":{"browseId":"UCada"}}}}""" else subscriptionBody
         }

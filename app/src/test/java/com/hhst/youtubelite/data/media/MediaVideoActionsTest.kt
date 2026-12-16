@@ -42,7 +42,7 @@ class MediaVideoActionsTest {
             override fun getSharedPreferences(name: String?, mode: Int) = unusedPreferences
         }, "unused-library")
         val sources = ContentRepositories(MediaClient(transport) {
-            RequestContext(accountId = "account", accessToken = "access", generation = 7)
+            RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
         }, kv = preferences, sharedWatchReads = SharedWatchReads())
         assertEquals(VideoRating.None, sources.watch.watch("abcdefghijk").video.rating)
         sources.videoActions.rate("abcdefghijk", VideoRating.Like, VideoRating.None)
@@ -54,7 +54,7 @@ class MediaVideoActionsTest {
 
     private fun client(server: MockWebServer) = MediaClient(OkHttpClient.Builder().addInterceptor { chain ->
         chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
-    }.build()) { RequestContext(accountId = "account", accessToken = "access", generation = 7) }
+    }.build()) { RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) }
 
     @Test fun removingEitherRatingUsesTheNeutralEndpointAndConfirmsTheServerState() = runBlocking {
         for (previous in listOf(VideoRating.Like, VideoRating.Dislike)) {

@@ -163,12 +163,8 @@ class MediaClient private constructor(
             if (session.generation != current.generation)
                 throw MediaException(RequestError(RequestFailure.AUTH, "session_changed"))
             val builder = Request.Builder().url(request.url)
-            request.headers.forEach { (name, value) ->
-                val header = if (name.equals("Authorization", true) &&
-                    value == "Bearer ${session.accessToken}" && current.accessToken != null)
-                    "Bearer ${current.accessToken}" else value
-                builder.header(name, header)
-            }
+            // Web sessions sign each request themselves (SAPISIDHASH); no bearer token to rotate.
+            request.headers.forEach { (name, value) -> builder.header(name, value) }
             val bodyStarted = AtomicBoolean(false)
             val body = if (request.method == "POST") request.body.toRequestBody(
                 (request.headers.entries.firstOrNull { it.key.equals("Content-Type", true) }?.value

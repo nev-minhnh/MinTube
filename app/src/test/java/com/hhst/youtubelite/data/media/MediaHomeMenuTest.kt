@@ -17,7 +17,7 @@ class MediaHomeMenuTest {
     private fun response(token: String) = """{"content":{"engagementPanelSectionListRenderer":{"content":{"listViewModel":{"listItems":[{"listItemViewModel":{"rendererContext":{"commandContext":{"onTap":{"innertubeCommand":{"feedbackEndpoint":{"feedbackToken":"$token","uiActions":{"hideEnclosingContainer":true}}}}}}}}]}}}}}"""
 
     @Test fun successfulCapabilitiesAreCachedBrieflyAndNeverSharedAcrossCardsOrIdentities() = runBlocking {
-        var session = RequestContext(accountId = "a", accessToken = "access", generation = 7)
+        var session = RequestContext(accountId = "a", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7)
         var now = 10L
         val requests = mutableListOf<Request>()
         val http = OkHttpClient.Builder().addInterceptor { chain ->
@@ -48,7 +48,7 @@ class MediaHomeMenuTest {
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
                 .body((if (++calls == 1) "{}" else response("retry-token")).toResponseBody("application/json".toMediaType())).build()
         }.build()
-        val repo = MediaHomeRepository(MediaClient(http) { RequestContext(accessToken = "access", generation = 7) })
+        val repo = MediaHomeRepository(MediaClient(http) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) })
         assertTrue(runCatching { repo.menu(video()) }.exceptionOrNull() is MediaException)
         assertEquals("retry-token", repo.menu(video()).notInterestedToken)
         assertEquals(2, calls)

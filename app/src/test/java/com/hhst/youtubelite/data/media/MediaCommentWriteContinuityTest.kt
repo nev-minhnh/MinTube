@@ -27,7 +27,7 @@ class MediaCommentWriteContinuityTest {
             repeat(4) { server.enqueue(MockResponse().setBody("""{"actionResults":[{"status":"STATUS_SUCCEEDED"}]}""")) }
             val client = MediaClient(OkHttpClient.Builder().addInterceptor { chain ->
                 chain.proceed(chain.request().newBuilder().url(server.url(chain.request().url.encodedPath)).build())
-            }.build()) { RequestContext(accessToken = "access", generation = 7) }
+            }.build()) { RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=access; SID=access"), generation = 7) }
             val repository = MediaCommentsRepository(client)
             val target = CommentTarget.Video("abcdefghijk")
             val original = repository.comments(target, CommentSort.Top, null).threads.single()

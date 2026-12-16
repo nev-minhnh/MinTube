@@ -49,7 +49,7 @@ internal class HomeDiscovery(
                 when {
                     source.pending.kind == HomeCatalog.MusicCharts && item.kind == "playlist" && !item.title.isNullOrBlank() ->
                         FeedItem.Playlist(item.playlistSummary())
-                    source.pending.kind != HomeCatalog.MusicCharts && item.kind == "video" ->
+                    source.pending.kind != HomeCatalog.MusicCharts && item.kind == "video" && !item.membersOnly ->
                         item.feedVideo().copy(notInterestedToken = null, dontRecommendToken = null, menuEndpoint = null)
                     else -> null
                 }

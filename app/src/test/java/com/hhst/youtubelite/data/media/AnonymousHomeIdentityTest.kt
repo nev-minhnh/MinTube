@@ -31,7 +31,7 @@ class AnonymousHomeIdentityTest {
         assertEquals("paired", first.visitor)
         assertTrue(first.visitorCookie!!.contains("VISITOR_INFO1_LIVE=new"))
         assertEquals(first, anonymousHomeContext(first, http, verified = true))
-        anonymousHomeContext(RequestContext(accessToken = "account"), http)
+        anonymousHomeContext(RequestContext(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=account; SID=account")), http)
         assertEquals(1, calls)
     }
 

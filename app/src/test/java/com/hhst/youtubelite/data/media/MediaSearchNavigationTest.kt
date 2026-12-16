@@ -79,10 +79,10 @@ class MediaSearchNavigationTest {
     }
 
     @Test fun queryExpiryAndEveryRequestIdentityDimensionPreventPanelReuse() = runBlocking {
-        val initial = RequestContext(accountId = "account", accessToken = "token", visitor = "visitor", generation = 7)
+        val initial = RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=token; SID=token"), visitor = "visitor", generation = 7)
         val changed = listOf(
             initial.copy(accountId = "other"), initial.copy(onBehalfOfUser = "channel"), initial.copy(generation = 8),
-            initial.copy(accessToken = null), initial.copy(visitor = "other"), initial.copy(language = "zh"), initial.copy(region = "CN"),
+            initial.copy(webSession = null), initial.copy(visitor = "other"), initial.copy(language = "zh"), initial.copy(region = "CN"),
         )
         for (context in changed) {
             val f = Fixture(initial)
@@ -113,9 +113,9 @@ class MediaSearchNavigationTest {
     }
 
     @Test fun oauthTokenRotationPreservesTheSameProfileButAnAnonymousAuthFallbackDoesNot() = runBlocking {
-        val f = Fixture(RequestContext(accountId = "account", accessToken = "old", visitor = "visitor"))
+        val f = Fixture(RequestContext(accountId = "account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=old; SID=old"), visitor = "visitor"))
         f.repository.search("q", SearchFilters())
-        f.context = f.context.copy(accessToken = "fresh")
+        f.context = f.context.copy(webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fresh; SID=fresh"))
         f.repository.search("q", SearchFilters(type = SearchResultType.Playlists))
         assertEquals(listOf(null, "|Playlist"), f.params)
         assertEquals("Bearer fresh", f.authorizations.last())
