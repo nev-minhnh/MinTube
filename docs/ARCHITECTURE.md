@@ -11,7 +11,7 @@ Conventions
 ## 1. Overview
 
 ### 1.1 Stack and module
-- One Gradle module `:app` (`settings.gradle.kts:29` `rootProject.name="litube"`; `include(":app")`). Kotlin 2.2.20, AGP 8.10.1, Compose BOM 2025.06.01, Media3 1.10.1, Room 2.8.4, Koin 4.1.0, WorkManager 2.10.5, OkHttp 4.12.0, coroutines 1.10.2 (`gradle/libs.versions.toml`, report 06 s1.1). JDK 17 target, CI builds on JDK 21.
+- One Gradle module `:app` (`settings.gradle.kts:29` `rootProject.name="litube"`; `include(":app")`). Kotlin 2.2.20, AGP 8.10.1, Compose BOM 2025.06.01, Media3 1.11.1, Room 2.8.4, Koin 4.1.0, WorkManager 2.10.5, OkHttp 5.4.0, coroutines 1.10.2 (`gradle/libs.versions.toml`, report 06 s1.1). JDK 17 target, CI builds on JDK 21.
 - Kotlin namespace/package `com.hhst.youtubelite` (`app/build.gradle.kts:28`); `applicationId = "com.hhst.litube"` (`:32`) -> MinTube target `com.nevminhnh.mintube`. compileSdk/target 36, minSdk 24, versionCode 400 (`:29,33-36`).
 - UI: Jetpack Compose with Material3 **plus** an in-house design system (`J/ui/design`, `J/ui/theme`, `J/ui/components`). Images come from the in-house `YoutubeThumb` over `core/YoutubeThumbnail` - **not Coil** (`coil-core` is declared at `app/build.gradle.kts:197` but only `J/core/YoutubeThumbnail.kt` references it; `J/ui/design/Artwork.kt:15` delegates to `YoutubeThumb`). Report 02 calling `Artwork` "a Coil wrapper" is wrong (verified).
 - Backend: Koin (single module `J/di/AppModule.kt`, started in `J/App.kt`), `MediaClient`/`MediaSession` (YouTube InnerTube via the pinned `MediaServiceCore` fork from JitPack), Media3 `PlaybackEngine`, Room-based downloader, Cast V2 + DLNA.

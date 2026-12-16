@@ -140,5 +140,13 @@ jobs:
             printf '%s %s\n\nMinTube is a fork of Litube 4.0.0 by HydeYYHH (GPL-3.0).\n' "$PRODUCT" "$tag" > "$notes"
           fi
           printf '\n\nSHA-256: `%s`\n' "$(cut -d' ' -f1 "dist/$ASSET.apk.sha256")" >> "$notes"
-          gh release create "$tag" "dist/$ASSET.apk" "dist/$ASSET.apk.sha256" \
-            --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TITLE" --notes-file "$notes" --verify-tag --latest="$LATEST"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Release made by hand on github.com (e.g. from a phone: "Draft a new release" with a
+            # new tag). Attach the signed APK and replace its title/notes with the repo's own.
+            gh release upload "$tag" "dist/$ASSET.apk" "dist/$ASSET.apk.sha256" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TITLE" --notes-file "$notes" \
+              --draft=false --latest="$LATEST"
+          else
+            gh release create "$tag" "dist/$ASSET.apk" "dist/$ASSET.apk.sha256" \
+              --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TITLE" --notes-file "$notes" --verify-tag --latest="$LATEST"
+          fi

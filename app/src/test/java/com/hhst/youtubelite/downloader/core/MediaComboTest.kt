@@ -12,6 +12,18 @@ import org.junit.Test
 import java.io.File
 
 class MediaComboTest {
+    companion object {
+        /**
+         * Media3 1.11 decides whether ParsableByteArray enforces its read limits by checking
+         * Build.FINGERPRINT, which is null in plain JVM tests and fails the class initializer.
+         * Setting the switch explicitly skips that check; false matches what the app sees on a device.
+         */
+        @JvmStatic @org.junit.BeforeClass
+        @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+        fun enforceMedia3ParserLimits() {
+            androidx.media3.common.util.ParsableByteArray.setShouldEnforceLimitOnLegacyMethods(false)
+        }
+    }
 
     @Test
     fun avcAacMp4_roundTripExtractMux() {
