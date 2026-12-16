@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Չեղարկել մուտքը</string>
+    <string name="sign_in_web_explanation">Մուտք գործեք ձեր Google հաշիվ։ MinTube-ը պահում է միայն YouTube-ի սեանսի քուքիները՝ գաղտնագրված այս սարքում։</string>
+    <string name="sign_in_web_failed">Չհաջողվեց հաստատել մուտքը։ Ստուգեք կապը, ապա նորից հպեք Շարունակել։</string>
+    <string name="sign_in_web_checking">Ստուգվում է ձեր YouTube հաշիվը…</string>
+    <string name="channel_members_only">Միայն անդամների համար</string>
 </resources>

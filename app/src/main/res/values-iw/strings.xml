@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">ביטול הכניסה</string>
+    <string name="sign_in_web_explanation">יש להיכנס לחשבון Google. ‏MinTube שומרת רק את קובצי ה-Cookie של הסשן ב-YouTube, מוצפנים במכשיר הזה.</string>
+    <string name="sign_in_web_failed">לא ניתן לאמת את הכניסה. יש לבדוק את החיבור ולהקיש שוב על המשך.</string>
+    <string name="sign_in_web_checking">החשבון ב-YouTube נבדק…</string>
+    <string name="channel_members_only">לחברי מועדון בלבד</string>
 </resources>

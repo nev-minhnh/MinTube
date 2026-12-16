@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Canslo mewngofnodi</string>
+    <string name="sign_in_web_explanation">Mewngofnodwch i\'ch cyfrif Google. Dim ond cwcis sesiwn YouTube y mae MinTube yn eu cadw, wedi\'u hamgryptio ar y ddyfais hon.</string>
+    <string name="sign_in_web_failed">Methu dilysu\'r mewngofnodi. Gwiriwch eich cysylltiad, yna tapiwch Parhau eto.</string>
+    <string name="sign_in_web_checking">Yn gwirio eich cyfrif YouTube…</string>
+    <string name="channel_members_only">Aelodau yn unig</string>
 </resources>

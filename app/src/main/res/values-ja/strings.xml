@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">ログインをキャンセル</string>
+    <string name="sign_in_web_explanation">Google アカウントにログインしてください。MinTube は YouTube セッションの Cookie のみを、この端末に暗号化して保存します。</string>
+    <string name="sign_in_web_failed">ログインを確認できませんでした。接続を確認して、もう一度 [続行] をタップしてください。</string>
+    <string name="sign_in_web_checking">YouTube アカウントを確認しています…</string>
+    <string name="channel_members_only">メンバー限定</string>
 </resources>

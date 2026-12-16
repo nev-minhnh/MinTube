@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">ننوتل لغوه کړئ</string>
+    <string name="sign_in_web_explanation">خپل Google حساب ته ننوځئ. MinTube یوازې د YouTube ناستې کوکيز په دې وسیله کې کوډ شوي ساتي.</string>
+    <string name="sign_in_web_failed">ننوتل تایید نشول. خپل اتصال وګورئ، بیا بیا په دوام ټک وکړئ.</string>
+    <string name="sign_in_web_checking">ستاسو د YouTube حساب کتل کیږي…</string>
+    <string name="channel_members_only">یوازې د غړو لپاره</string>
 </resources>

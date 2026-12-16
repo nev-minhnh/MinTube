@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Jooji gelitaanka</string>
+    <string name="sign_in_web_explanation">Gal akoonkaaga Google. MinTube waxay kaydisaa kaliya kukiyada fadhiga YouTube, oo qarsoon qalabkan.</string>
+    <string name="sign_in_web_failed">Lama xaqiijin karin gelitaanka. Hubi xiriirka, kadibna mar kale taabo Sii wad.</string>
+    <string name="sign_in_web_checking">Waxaa la hubinayaa akoonkaaga YouTube…</string>
+    <string name="channel_members_only">Xubnaha oo keliya</string>
 </resources>

@@ -29,7 +29,7 @@ class MediaDesiredStateTimeoutOwnershipTest {
     @Test(timeout = 15_000)
     fun aTimedOutReadCannotReplaceTheNextReadsFreshWriteCapability() = runBlocking {
         val identity = PostIdentity("UCauthor", "Ugkx_post")
-        val context = RequestContext("account", "oauth", generation = 7)
+        val context = RequestContext("account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=oauth; SID=oauth"), generation = 7)
         val web = context.copy(webSession = WebSession("SAPISID=fixture; SID=fixture"))
         val reads = AtomicInteger()
         val webLookups = AtomicInteger()

@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Ghairi kuingia</string>
+    <string name="sign_in_web_explanation">Ingia katika akaunti yako ya Google. MinTube huhifadhi vidakuzi vya kipindi cha YouTube pekee, vilivyosimbwa kwenye kifaa hiki.</string>
+    <string name="sign_in_web_failed">Imeshindwa kuthibitisha kuingia. Angalia muunganisho, kisha uguse Endelea tena.</string>
+    <string name="sign_in_web_checking">Inakagua akaunti yako ya YouTube…</string>
+    <string name="channel_members_only">Wanachama pekee</string>
 </resources>

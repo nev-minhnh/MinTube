@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Zrušit přihlášení</string>
+    <string name="sign_in_web_explanation">Přihlaste se ke svému účtu Google. MinTube uchovává jen soubory cookie relace YouTube, šifrované v tomto zařízení.</string>
+    <string name="sign_in_web_failed">Přihlášení se nepodařilo ověřit. Zkontrolujte připojení a znovu klepněte na Pokračovat.</string>
+    <string name="sign_in_web_checking">Kontrola účtu YouTube…</string>
+    <string name="channel_members_only">Jen pro členy</string>
 </resources>

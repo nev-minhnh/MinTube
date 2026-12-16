@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Нэвтрэхийг цуцлах</string>
+    <string name="sign_in_web_explanation">Google бүртгэлдээ нэвтэрнэ үү. MinTube зөвхөн YouTube-ийн сешний күүкиг энэ төхөөрөмж дээр шифрлэн хадгална.</string>
+    <string name="sign_in_web_failed">Нэвтрэлтийг баталгаажуулж чадсангүй. Холболтоо шалгаад Үргэлжлүүлэх дээр дахин товшино уу.</string>
+    <string name="sign_in_web_checking">YouTube бүртгэлийг шалгаж байна…</string>
+    <string name="channel_members_only">Зөвхөн гишүүдэд</string>
 </resources>

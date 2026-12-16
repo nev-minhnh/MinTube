@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">လက်မှတ်ထိုးဝင်ခြင်း ပယ်ဖျက်ရန်</string>
+    <string name="sign_in_web_explanation">သင့် Google အကောင့်သို့ လက်မှတ်ထိုးဝင်ပါ။ MinTube သည် YouTube စက်ရှင် ကွတ်ကီးများကိုသာ ဤစက်တွင် ကုဒ်ဝှက်၍ သိမ်းထားသည်။</string>
+    <string name="sign_in_web_failed">လက်မှတ်ထိုးဝင်မှုကို အတည်မပြုနိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ရှေ့ဆက်ရန်ကို ထပ်နှိပ်ပါ။</string>
+    <string name="sign_in_web_checking">သင့် YouTube အကောင့်ကို စစ်ဆေးနေသည်…</string>
+    <string name="channel_members_only">အဖွဲ့ဝင်များအတွက်သာ</string>
 </resources>

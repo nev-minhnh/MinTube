@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Bejelentkezés megszakítása</string>
+    <string name="sign_in_web_explanation">Jelentkezzen be Google-fiókjába. A MinTube csak a YouTube-munkamenet sütijeit tárolja, titkosítva ezen az eszközön.</string>
+    <string name="sign_in_web_failed">Nem sikerült ellenőrizni a bejelentkezést. Ellenőrizze a kapcsolatot, majd koppintson újra a Folytatás gombra.</string>
+    <string name="sign_in_web_checking">YouTube-fiók ellenőrzése…</string>
+    <string name="channel_members_only">Csak tagoknak</string>
 </resources>

@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">ยกเลิกการลงชื่อเข้าใช้</string>
+    <string name="sign_in_web_explanation">ลงชื่อเข้าใช้บัญชี Google ของคุณ MinTube เก็บเฉพาะคุกกี้เซสชัน YouTube ที่เข้ารหัสไว้ในอุปกรณ์นี้</string>
+    <string name="sign_in_web_failed">ยืนยันการลงชื่อเข้าใช้ไม่ได้ ตรวจสอบการเชื่อมต่อ แล้วแตะดำเนินการต่ออีกครั้ง</string>
+    <string name="sign_in_web_checking">กำลังตรวจสอบบัญชี YouTube ของคุณ…</string>
+    <string name="channel_members_only">สำหรับสมาชิกเท่านั้น</string>
 </resources>

@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Bolaykeun asup</string>
+    <string name="sign_in_web_explanation">Asup ka akun Google anjeun. MinTube ngan ukur nyimpen cookie sési YouTube, diénkripsi dina alat ieu.</string>
+    <string name="sign_in_web_failed">Teu bisa marios asup. Pariksa sambungan, teras ketok Teraskeun deui.</string>
+    <string name="sign_in_web_checking">Mariksa akun YouTube anjeun…</string>
+    <string name="channel_members_only">Ngan pikeun anggota</string>
 </resources>

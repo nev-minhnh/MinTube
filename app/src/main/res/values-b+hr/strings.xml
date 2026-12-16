@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Odustani od prijave</string>
+    <string name="sign_in_web_explanation">Prijavite se na svoj Google račun. MinTube čuva samo kolačiće YouTube sesije, šifrirane na ovom uređaju.</string>
+    <string name="sign_in_web_failed">Prijava nije potvrđena. Provjerite vezu, a zatim ponovno dodirnite Nastavi.</string>
+    <string name="sign_in_web_checking">Provjera YouTube računa…</string>
+    <string name="channel_members_only">Samo za članove</string>
 </resources>

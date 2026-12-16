@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 /** App repository -> MSC -> MediaClient -> actual loopback sockets; no public requests. */
 class ContentBrowseReuseAndroidTest {
-    private val identity = RequestContext("account", "fixture-token", generation = 7)
+    private val identity = RequestContext("account", webSession = com.liskovsoft.youtubeapi.videoinfo.V2.WebSession("SAPISID=fixture-token; SID=fixture-token"), generation = 7)
     private val subscriptions = """{"contents":{"twoColumnBrowseResultsRenderer":{"tabs":[{"tabRenderer":{
         "title":"Ada","endpoint":{"browseEndpoint":{"browseId":"UCada","params":"channel-filter"}},
         "presentationStyle":{"style":"NEW_CONTENT"}}}]}},"videoRenderer":{"videoId":"abcdefghijk","title":{"simpleText":"Video"}}}"""

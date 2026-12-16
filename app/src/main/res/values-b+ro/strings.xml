@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Anulează conectarea</string>
+    <string name="sign_in_web_explanation">Conectează-te la contul Google. MinTube păstrează doar cookie-urile sesiunii YouTube, criptate pe acest dispozitiv.</string>
+    <string name="sign_in_web_failed">Conectarea nu a putut fi verificată. Verifică conexiunea, apoi atinge din nou Continuă.</string>
+    <string name="sign_in_web_checking">Se verifică contul YouTube…</string>
+    <string name="channel_members_only">Doar pentru membri</string>
 </resources>

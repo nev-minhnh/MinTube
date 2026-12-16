@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Кирүүнү жокко чыгаруу</string>
+    <string name="sign_in_web_explanation">Google аккаунтуңузга кириңиз. MinTube YouTube сеансынын cookie файлдарын гана ушул түзмөктө шифрленген түрдө сактайт.</string>
+    <string name="sign_in_web_failed">Кирүүнү ырастоо мүмкүн болгон жок. Байланышты текшерип, «Улантуу» баскычын кайра басыңыз.</string>
+    <string name="sign_in_web_checking">YouTube аккаунтуңуз текшерилүүдө…</string>
+    <string name="channel_members_only">Мүчөлөр үчүн гана</string>
 </resources>

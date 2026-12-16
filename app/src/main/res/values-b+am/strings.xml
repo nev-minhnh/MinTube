@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">መግባትን ሰርዝ</string>
+    <string name="sign_in_web_explanation">ወደ Google መለያዎ ይግቡ። MinTube የYouTube ክፍለ-ጊዜ ኩኪዎችን ብቻ በዚህ መሣሪያ ላይ በምስጠራ ያስቀምጣል።</string>
+    <string name="sign_in_web_failed">መግባቱን ማረጋገጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ፣ ከዚያ ቀጥል የሚለውን እንደገና መታ ያድርጉ።</string>
+    <string name="sign_in_web_checking">የYouTube መለያዎን በማረጋገጥ ላይ…</string>
+    <string name="channel_members_only">ለአባላት ብቻ</string>
 </resources>

@@ -924,4 +924,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">取消登录</string>
+    <string name="sign_in_web_explanation">登录你的 Google 账号。MinTube 只保存 YouTube 会话 Cookie，并在本设备上加密。</string>
+    <string name="sign_in_web_failed">无法验证登录。请检查网络连接，然后再次点按“继续”。</string>
+    <string name="sign_in_web_checking">正在检查你的 YouTube 账号…</string>
+    <string name="channel_members_only">仅限会员</string>
 </resources>

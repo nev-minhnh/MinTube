@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Atcelt pierakstīšanos</string>
+    <string name="sign_in_web_explanation">Pierakstieties savā Google kontā. MinTube saglabā tikai YouTube sesijas sīkfailus, šifrētus šajā ierīcē.</string>
+    <string name="sign_in_web_failed">Neizdevās pārbaudīt pierakstīšanos. Pārbaudiet savienojumu un vēlreiz pieskarieties Turpināt.</string>
+    <string name="sign_in_web_checking">Notiek YouTube konta pārbaude…</string>
+    <string name="channel_members_only">Tikai dalībniekiem</string>
 </resources>

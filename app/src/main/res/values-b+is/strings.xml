@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Hætta við innskráningu</string>
+    <string name="sign_in_web_explanation">Skráðu þig inn á Google-reikninginn þinn. MinTube geymir aðeins vafrakökur YouTube-lotunnar, dulkóðaðar í þessu tæki.</string>
+    <string name="sign_in_web_failed">Ekki tókst að staðfesta innskráninguna. Athugaðu tenginguna og ýttu aftur á Halda áfram.</string>
+    <string name="sign_in_web_checking">Athugar YouTube-reikninginn þinn…</string>
+    <string name="channel_members_only">Aðeins fyrir meðlimi</string>
 </resources>

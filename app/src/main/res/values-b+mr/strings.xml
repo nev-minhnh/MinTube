@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">साइन इन रद्द करा</string>
+    <string name="sign_in_web_explanation">तुमच्या Google खात्यात साइन इन करा. MinTube फक्त YouTube सत्राच्या कुकी या डिव्हाइसवर एन्क्रिप्ट करून ठेवते.</string>
+    <string name="sign_in_web_failed">साइन इन सत्यापित करता आले नाही. कनेक्शन तपासा, मग पुन्हा सुरू ठेवा वर टॅप करा.</string>
+    <string name="sign_in_web_checking">तुमचे YouTube खाते तपासत आहे…</string>
+    <string name="channel_members_only">फक्त सदस्यांसाठी</string>
 </resources>

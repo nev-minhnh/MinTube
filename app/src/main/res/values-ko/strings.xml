@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">로그인 취소</string>
+    <string name="sign_in_web_explanation">Google 계정에 로그인하세요. MinTube는 YouTube 세션 쿠키만 이 기기에 암호화하여 저장합니다.</string>
+    <string name="sign_in_web_failed">로그인을 확인할 수 없습니다. 연결을 확인한 후 계속을 다시 탭하세요.</string>
+    <string name="sign_in_web_checking">YouTube 계정 확인 중…</string>
+    <string name="channel_members_only">멤버십 전용</string>
 </resources>

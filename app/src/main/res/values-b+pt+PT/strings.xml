@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Cancelar início de sessão</string>
+    <string name="sign_in_web_explanation">Inicie sessão na sua Conta Google. O MinTube guarda apenas os cookies da sessão do YouTube, encriptados neste dispositivo.</string>
+    <string name="sign_in_web_failed">Não foi possível validar o início de sessão. Verifique a ligação e toque novamente em Continuar.</string>
+    <string name="sign_in_web_checking">A verificar a sua conta do YouTube…</string>
+    <string name="channel_members_only">Só para membros</string>
 </resources>

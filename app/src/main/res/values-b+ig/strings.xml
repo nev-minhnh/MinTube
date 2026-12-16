@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Kagbuo ịbanye</string>
+    <string name="sign_in_web_explanation">Banye na akaụntụ Google gị. MinTube na-edebe naanị kuki nnọkọ YouTube, ezoro ezo na ngwaọrụ a.</string>
+    <string name="sign_in_web_failed">Enweghị ike ịkwado ịbanye. Lelee njikọ gị, wee pịa Gaa n\'ihu ọzọ.</string>
+    <string name="sign_in_web_checking">Na-enyocha akaụntụ YouTube gị…</string>
+    <string name="channel_members_only">Naanị ndị otu</string>
 </resources>

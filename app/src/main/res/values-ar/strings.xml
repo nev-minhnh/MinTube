@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">إلغاء تسجيل الدخول</string>
+    <string name="sign_in_web_explanation">سجّل الدخول إلى حساب Google. يحتفظ MinTube فقط بملفات تعريف ارتباط جلسة YouTube، مشفّرة على هذا الجهاز.</string>
+    <string name="sign_in_web_failed">تعذّر التحقق من تسجيل الدخول. تحقّق من الاتصال، ثم انقر على متابعة مرة أخرى.</string>
+    <string name="sign_in_web_checking">جارٍ التحقق من حساب YouTube…</string>
+    <string name="channel_members_only">للأعضاء فقط</string>
 </resources>

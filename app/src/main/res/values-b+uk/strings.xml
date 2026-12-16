@@ -920,4 +920,9 @@
     <string name="tv_settings_display">Display</string>
     <string name="tv_settings_ui_scale">Interface size</string>
     <string name="tv_settings_ui_scale_summary">Makes text and layout smaller so everything fits on screen, such as the sign-in code</string>
+    <string name="sign_in_web_close">Скасувати вхід</string>
+    <string name="sign_in_web_explanation">Увійдіть в обліковий запис Google. MinTube зберігає лише файли cookie сеансу YouTube, зашифровані на цьому пристрої.</string>
+    <string name="sign_in_web_failed">Не вдалося підтвердити вхід. Перевірте з’єднання й знову натисніть «Продовжити».</string>
+    <string name="sign_in_web_checking">Перевірка облікового запису YouTube…</string>
+    <string name="channel_members_only">Лише для учасників</string>
 </resources>
