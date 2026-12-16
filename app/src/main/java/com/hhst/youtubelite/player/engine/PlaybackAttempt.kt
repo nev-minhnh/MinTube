@@ -94,6 +94,16 @@ internal class PlaybackAttempt(val videoId: String) {
         return true
     }
 
+    var hlsFallbackAttempted = false
+        private set
+
+    /** One switch to the issued HLS manifest per attempt after a refused direct read. */
+    fun tryHlsFallback(): Boolean {
+        if (hlsFallbackAttempted) return false
+        hlsFallbackAttempted = true
+        return true
+    }
+
     fun recordRecovery(fields: Map<String, Any?>) {
         recoveryHistory.addLast(fields.toMap())
         while (recoveryHistory.size > MAX_HISTORY) recoveryHistory.removeFirst()
