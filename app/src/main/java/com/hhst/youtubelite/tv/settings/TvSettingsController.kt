@@ -206,7 +206,7 @@ class TvSettingsController(private val activity: ComponentActivity) {
             val snapshot = MediaSession.snapshot()
             val onDevice = MediaSession.anonymousMode()
             val accounts = MediaSession.accounts().filterNot { it.disabled }
-            val stored = snapshot.signedIn || onDevice && MediaSession.signInClient() != null
+            val stored = snapshot.signedIn || onDevice && MediaSession.hasStoredSession()
             if (!stored) return TvAccountState()
             val selected = MediaSession.selectedAccount()
             return TvAccountState(
